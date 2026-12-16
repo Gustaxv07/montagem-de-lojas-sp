@@ -6,13 +6,11 @@ window.SITE_CONFIG = {
   nomeEmpresa: "SP Montagem de Lojas",
   subtituloMarca: "Instalações Comerciais • Itaquera, SP e Região",
 
-  // 2. Número do WhatsApp (atualmente configurado com seu número de teste — pode trocar depois!)
-  whatsappNumero: "5511941269187",
+  // 2. Número do WhatsApp do seu pai (somente números, com 55 + DDD)
+  whatsappNumero: "5511982051563",
 
-  // 3. URL do Web App do Google Apps Script (veja COMO-PUBLICAR.md)
-  // Deixe vazio ("") enquanto não publicar o script — o site ainda funciona
-  // perfeitamente abrindo o orçamento completo no WhatsApp!
-  googleSheetsWebAppUrl: "",
+  // 3. URL do Web App do Google Apps Script (integração automática com o Google Sheets)
+  googleSheetsWebAppUrl: "https://script.google.com/macros/s/AKfycbwyGp2ANBCBOVKBuOWIyfczEObWhw-4XJKT4H8RawnGVqCKaI3yY_07PISkeLneCEvL/exec",
 
   // 4. Cidade base e áreas atendidas
   cidadeBase: "Itaquera — São Paulo, SP",
