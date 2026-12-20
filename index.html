@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -19,205 +19,240 @@
 <body>
   <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
 
-  <!-- Barra Superior Compacta -->
-  <header class="topbar" id="topo">
-    <div class="container topbar-inner">
-      <a href="#inicio" class="brand">
+  <!-- Cabeçalho Principal com Abas -->
+  <header class="app-header" id="topo">
+    <div class="container header-inner">
+      <button type="button" class="brand" data-go-tab="catalogo" aria-label="Voltar para a aba Catálogo">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 32 32" fill="none">
-            <rect x="2.5" y="2.5" width="27" height="27" stroke="currentColor" stroke-width="2" />
-            <line x1="2.5" y1="10" x2="29.5" y2="10" stroke="currentColor" stroke-width="1.4" />
-            <line x1="2.5" y1="18" x2="29.5" y2="18" stroke="currentColor" stroke-width="1.4" />
-            <path d="M10 10V15.5H23.5L26 13" stroke="#C84B24" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" />
+            <rect x="2.5" y="2.5" width="27" height="27" rx="4" stroke="currentColor" stroke-width="2" />
+            <line x1="2.5" y1="10.5" x2="29.5" y2="10.5" stroke="currentColor" stroke-width="1.3" opacity="0.45" />
+            <line x1="2.5" y1="19" x2="29.5" y2="19" stroke="currentColor" stroke-width="1.3" opacity="0.45" />
+            <path d="M10 10.5V16H22.5L25 13.5" stroke="#C84B24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </span>
         <div class="brand-text">
           <strong class="brand-name" data-brand-name>SP Montagem de Lojas</strong>
-          <span class="brand-sub" data-brand-sub>Instalações Comerciais • Itaquera, SP e Região</span>
+          <span class="brand-sub" data-cidade-base>Itaquera — São Paulo, SP</span>
         </div>
-      </a>
+      </button>
 
-      <nav class="nav-links" aria-label="Navegação principal">
-        <a href="#catalogo">Catálogo</a>
-        <a href="#simulador">Simulador</a>
-        <a href="#orcamento" class="nav-cta">Orçamento</a>
+      <!-- Navegação em Abas (Desktop) -->
+      <nav class="app-tabs" id="desktopTabs" role="tablist" aria-label="Abas principais do aplicativo">
+        <button
+          type="button"
+          class="app-tab active"
+          role="tab"
+          id="tab-btn-catalogo"
+          aria-selected="true"
+          aria-controls="view-catalogo"
+          data-app-tab="catalogo"
+        >
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <rect x="3" y="3" width="6" height="6" rx="1.2" />
+            <rect x="11" y="3" width="6" height="6" rx="1.2" />
+            <rect x="3" y="11" width="6" height="6" rx="1.2" />
+            <rect x="11" y="11" width="6" height="6" rx="1.2" />
+          </svg>
+          <span>Catálogo</span>
+        </button>
+
+        <button
+          type="button"
+          class="app-tab"
+          role="tab"
+          id="tab-btn-simulador"
+          aria-selected="false"
+          aria-controls="view-simulador"
+          data-app-tab="simulador"
+        >
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <rect x="3" y="3" width="14" height="14" rx="1.5" />
+            <line x1="3" y1="8" x2="17" y2="8" />
+            <line x1="3" y1="13" x2="17" y2="13" />
+            <circle cx="8" cy="8" r="1.2" fill="currentColor" />
+            <circle cx="13" cy="13" r="1.2" fill="currentColor" />
+          </svg>
+          <span>Simulador</span>
+        </button>
+
+        <button
+          type="button"
+          class="app-tab"
+          role="tab"
+          id="tab-btn-guia"
+          aria-selected="false"
+          aria-controls="view-guia"
+          data-app-tab="guia"
+        >
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M4 4.5A1.5 1.5 0 015.5 3H16v13.5H5.5A1.5 1.5 0 004 18V4.5z" />
+            <path d="M4 16.5A1.5 1.5 0 015.5 15H16" />
+          </svg>
+          <span>Guia &amp; Kits</span>
+        </button>
+
+        <button
+          type="button"
+          class="app-tab"
+          role="tab"
+          id="tab-btn-orcamento"
+          aria-selected="false"
+          aria-controls="view-orcamento"
+          data-app-tab="orcamento"
+        >
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M4 4h12v11H7l-3 2.5V4z" stroke-linejoin="round" />
+            <line x1="7" y1="8" x2="13" y2="8" />
+            <line x1="7" y1="11.5" x2="11" y2="11.5" />
+          </svg>
+          <span>Orçamento</span>
+          <span class="tab-pill-badge" id="desktopQuoteBadge" hidden>0</span>
+        </button>
       </nav>
 
-      <div class="topbar-actions">
+      <!-- Botão Rápido da Lista -->
+      <div class="header-actions">
         <button
           type="button"
           class="cart-trigger"
           id="openCartBtn"
-          aria-label="Abrir lista de orçamento"
+          aria-label="Abrir lista rápida de orçamento"
           aria-expanded="false"
           aria-controls="cartDrawer"
         >
-          <span>Lista</span>
-          <span class="cart-badge" id="cartCount">[0]</span>
-        </button>
-
-        <button
-          type="button"
-          class="menu-toggle"
-          id="menuToggleBtn"
-          aria-label="Abrir menu de navegação"
-          aria-expanded="false"
-          aria-controls="mobileNav"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <line x1="3" y1="6" x2="21" y2="6" />
-            <line x1="3" y1="12" x2="21" y2="12" />
-            <line x1="3" y1="18" x2="21" y2="18" />
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M3 4h2l1.6 8.2a1.5 1.5 0 001.47 1.2h6.86a1.5 1.5 0 001.46-1.16L17.5 7H5.7" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="8.5" cy="16.5" r="1.2" fill="currentColor" />
+            <circle cx="14.5" cy="16.5" r="1.2" fill="currentColor" />
           </svg>
+          <span class="cart-trigger-label">Lista</span>
+          <span class="cart-badge" id="cartCount">0</span>
         </button>
       </div>
     </div>
-
-    <!-- Menu Mobile Enxuto -->
-    <nav id="mobileNav" class="mobile-nav" aria-label="Navegação mobile" hidden>
-      <div class="container mobile-nav-inner">
-        <a href="#catalogo" class="mobile-nav-link"><span>01</span>Catálogo de Ganchos e Preços</a>
-        <a href="#simulador" class="mobile-nav-link"><span>02</span>Simulador de Painel &amp; Bitolas</a>
-        <a href="#orcamento" class="mobile-nav-link mobile-nav-cta"><span>03</span>Fechar Orçamento no WhatsApp →</a>
-      </div>
-    </nav>
   </header>
 
-  <main id="conteudo-principal">
-    <!-- Hero Compacto + Prancha Técnica do Encaixe -->
-    <section id="inicio" class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="hero-kicker">
-            <span class="kicker-pill">GANCHOS PARA PAINEL CANALETADO</span>
-            <span class="kicker-loc" data-cidade-base>Itaquera — São Paulo, SP</span>
-          </p>
-
-          <h1>
-            Ganchos de painel canaletado, do unitário ao atacado.
-          </h1>
-
-          <p class="hero-lead">
-            Aramados em aço com <strong>encaixe universal para canaleta padrão MDF/PVC</strong>: simples (3,8mm e 4,76mm), duplo com porta-preço, reforçado 6mm, RT/cascata, ponteiras PVC e travas antifurto Stop Lock.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#catalogo" class="btn btn-primary btn-lg">
-              Ver catálogo e lotes
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M4 10h12M11 5l5 5-5 5" />
-              </svg>
-            </a>
-            <a href="#simulador" class="btn btn-secondary btn-lg">
-              Calcular meu painel
-            </a>
+  <main id="conteudo-principal" class="app-main">
+    <!-- ============================================================
+         ABA 1: CATÁLOGO DE GANCHOS (LIMPO E DIRETO)
+         ============================================================ -->
+    <section
+      id="view-catalogo"
+      class="app-view active"
+      role="tabpanel"
+      aria-labelledby="tab-btn-catalogo"
+      data-view="catalogo"
+    >
+      <div class="container">
+        <!-- Faixa Introdutória Leve -->
+        <div class="view-intro">
+          <div class="view-intro-copy">
+            <h1>Ganchos para Painel Canaletado</h1>
+            <p class="view-subtitle">
+              Encaixe universal MDF/PVC · Unitário ou atacado (25 a 500 un.) · Saída de <span data-cidade-base>Itaquera — São Paulo, SP</span>
+            </p>
           </div>
-
-          <div class="spec-strip" aria-label="Especificações principais">
-            <div class="spec-item">
-              <span class="mono-label">ENCAIXE PADRÃO</span>
-              <strong>Canaleta MDF / PVC</strong>
-            </div>
-            <div class="spec-item">
-              <span class="mono-label">ARAME REAL</span>
-              <strong>3,8 · 4,76 · 6,0 mm</strong>
-            </div>
-            <div class="spec-item">
-              <span class="mono-label">LOTE ATACADO</span>
-              <strong>Unitário ou 25 a 500 un.</strong>
-            </div>
+          <div class="view-intro-actions">
+            <button type="button" class="btn btn-secondary" data-go-tab="simulador">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <rect x="3" y="3" width="14" height="14" rx="1.5" />
+                <line x1="3" y1="8.5" x2="17" y2="8.5" />
+                <line x1="3" y1="13" x2="17" y2="13" />
+              </svg>
+              <span>Calcular meu painel</span>
+            </button>
           </div>
         </div>
 
-        <!-- Prancha Técnica Interativa do Encaixe na Canaleta -->
-        <aside class="hero-blueprint" aria-label="Corte técnico do encaixe na canaleta">
-          <div class="blueprint-head">
-            <span class="mono-label" id="heroProfileCode">CORTE 01 // GANCHO SIMPLES Ø4,76MM</span>
-            <div class="profile-switcher" id="heroProfileSwitch" role="group" aria-label="Perfil técnico no desenho">
-              <button type="button" class="mini-pill active" data-hero-profile="simples" aria-pressed="true">Simples</button>
-              <button type="button" class="mini-pill" data-hero-profile="duplo" aria-pressed="false">Duplo</button>
-              <button type="button" class="mini-pill" data-hero-profile="reforcado" aria-pressed="false">Reforçado 6mm</button>
-            </div>
-          </div>
-
-          <div class="blueprint-canvas" id="heroSvgMount"></div>
-
-          <div class="blueprint-foot">
-            <span class="mono-label" id="heroProfileSpec">CARGA: 3–5 KG · ZINCADO / EPÓXI / CROMADO</span>
-            <a href="#simulador" class="blueprint-link" id="heroCompareBitolasLink">Comparar bitolas →</a>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- 01 // Catálogo Compacto com Preços Unitário x Atacado -->
-    <section id="catalogo" class="section section-surface">
-      <div class="container">
-        <div class="catalog-top">
-          <div class="section-head-compact">
-            <span class="section-index">01 // CATÁLOGO DE GANCHOS E ACESSÓRIOS</span>
-            <h2>Escolha modelo, tamanho, acabamento e lote</h2>
-          </div>
-
-          <div class="catalog-controls">
-            <div class="filter-bar" id="categoryTabs" role="group" aria-label="Filtrar por linha de gancho">
-              <button type="button" class="filter-btn active" aria-pressed="true" data-category="todos">Todos (8)</button>
-              <button type="button" class="filter-btn" aria-pressed="false" data-category="simples">Simples &amp; Reforçado</button>
-              <button type="button" class="filter-btn" aria-pressed="false" data-category="exposicao">Duplo &amp; RT/Cascata</button>
-              <button type="button" class="filter-btn" aria-pressed="false" data-category="acessorios">Travas &amp; Ponteiras</button>
+        <!-- Barra de Busca, Categorias e Lote -->
+        <div class="catalog-toolbar">
+          <div class="toolbar-top">
+            <div class="search-wrap">
+              <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="9" cy="9" r="5.5" />
+                <line x1="13.2" y1="13.2" x2="17" y2="17" stroke-linecap="round" />
+              </svg>
+              <input
+                type="search"
+                id="catalogSearch"
+                class="search-input"
+                placeholder="Buscar por modelo, uso ou bitola (ex: celular, 6mm, trava)..."
+                aria-label="Buscar ganchos e acessórios"
+              />
             </div>
 
-            <div class="quick-pack-bar" aria-label="Aplicar lote em todo o catálogo">
-              <span class="mono-label">VER PREÇO PARA:</span>
-              <div class="pack-pills" id="globalPackSwitch" role="group" aria-label="Quantidade padrão do catálogo">
-                <button type="button" class="mini-pill" data-global-pack="1" aria-pressed="false">Unitário</button>
-                <button type="button" class="mini-pill" data-global-pack="50" aria-pressed="false">Pct 50</button>
-                <button type="button" class="mini-pill active" data-global-pack="100" aria-pressed="true">Pct 100</button>
-                <button type="button" class="mini-pill" data-global-pack="200" aria-pressed="false">Pct 200</button>
-                <button type="button" class="mini-pill" data-global-pack="500" aria-pressed="false">Pct 500</button>
+            <div class="pack-bar" aria-label="Simular faixa de preço por lote">
+              <span class="toolbar-label">Lote:</span>
+              <div class="pack-pills" id="globalPackSwitch" role="group" aria-label="Quantidade padrão de lote">
+                <button type="button" class="pill-btn" data-global-pack="1" aria-pressed="false">1 un.</button>
+                <button type="button" class="pill-btn" data-global-pack="50" aria-pressed="false">50 un.</button>
+                <button type="button" class="pill-btn active" data-global-pack="100" aria-pressed="true">100 un.</button>
+                <button type="button" class="pill-btn" data-global-pack="200" aria-pressed="false">200 un.</button>
+                <button type="button" class="pill-btn" data-global-pack="500" aria-pressed="false">500 un.</button>
               </div>
             </div>
           </div>
+
+          <div class="toolbar-bottom">
+            <div class="category-chips" id="categoryTabs" role="group" aria-label="Filtrar por categoria">
+              <button type="button" class="chip-btn active" aria-pressed="true" data-category="todos">Todos (8)</button>
+              <button type="button" class="chip-btn" aria-pressed="false" data-category="simples">Simples &amp; Reforçado</button>
+              <button type="button" class="chip-btn" aria-pressed="false" data-category="exposicao">Duplo, RT &amp; Cascata</button>
+              <button type="button" class="chip-btn" aria-pressed="false" data-category="acessorios">Travas &amp; Ponteiras</button>
+            </div>
+
+            <span class="catalog-meta" id="catalogMetaText">
+              Referência de atacado em SP · Clique no produto para escolher medida e cor
+            </span>
+          </div>
         </div>
 
-        <p class="catalog-disclaimer">
-          <span>Faixas de <strong>referência de mercado em SP</strong> (com desconto progressivo para atacado). Adicione à lista e fechamos o melhor preço no WhatsApp.</span>
-          <span class="mobile-swipe-hint">Deslize os cards para o lado →</span>
-        </p>
-
+        <!-- Grid Limpo de Produtos (Sem dropdowns poluindo!) -->
         <div class="catalog-grid" id="catalogGrid" aria-live="polite"></div>
+
+        <!-- Estado vazio de busca -->
+        <div class="empty-state" id="catalogEmptyState" hidden>
+          <p>Nenhum modelo encontrado para essa busca.</p>
+          <button type="button" class="btn btn-secondary" id="resetSearchBtn">Mostrar todos os modelos</button>
+        </div>
       </div>
     </section>
 
-    <!-- 02 // Bancada Técnica Compacta (Apenas 2 Abas Limpas) -->
-    <section id="simulador" class="section">
+    <!-- ============================================================
+         ABA 2: SIMULADOR DE PAINEL CANALETADO
+         ============================================================ -->
+    <section
+      id="view-simulador"
+      class="app-view"
+      role="tabpanel"
+      aria-labelledby="tab-btn-simulador"
+      data-view="simulador"
+      hidden
+    >
       <div class="container">
-        <div class="workbench-header">
-          <div class="section-head-compact">
-            <span class="section-index">02 // FERRAMENTAS TÉCNICAS DO CANALETADO</span>
-            <h2>Calcule quantos ganchos cabem ou compare bitolas</h2>
+        <div class="view-intro">
+          <div class="view-intro-copy">
+            <h1>Simulador de Painel Canaletado</h1>
+            <p class="view-subtitle">
+              Informe o tamanho da sua parede e das embalagens para calcular o lote exato de ganchos.
+            </p>
           </div>
-
-          <div class="segmented-tabs" id="benchTabs" role="tablist" aria-label="Alternar ferramenta técnica">
-            <button type="button" class="seg-tab active" role="tab" id="tab-simulador" aria-selected="true" aria-controls="panel-simulador" data-bench-tab="simulador">
-              Simulador de Painel
-            </button>
-            <button type="button" class="seg-tab" role="tab" id="tab-bitolas" aria-selected="false" aria-controls="panel-bitolas" data-bench-tab="bitolas">
-              Bitolas &amp; Combos Prontos
-            </button>
+          <div class="view-intro-actions">
+            <button type="button" class="btn btn-ghost" data-go-tab="catalogo">← Voltar ao Catálogo</button>
           </div>
         </div>
 
-        <!-- Aba 1: Simulador Visual de Painel Canaletado -->
-        <div class="bench-panel" id="panel-simulador" role="tabpanel" aria-labelledby="tab-simulador">
-          <div class="sim-layout">
-            <div class="sim-controls">
-              <div class="sim-preset-row">
-                <span class="mono-label">CHAPAS PADRÃO (1,22M):</span>
+        <div class="sim-layout">
+          <!-- Controles -->
+          <div class="panel-card sim-controls">
+            <div class="control-block">
+              <div class="block-header">
+                <span class="field-kicker">Tamanho padrão de chapa (1,22m)</span>
                 <div class="preset-pills" id="panelPresetGroup">
-                  <button type="button" class="mini-pill" data-panel-preset="1.22,1.22">1 chapa</button>
-                  <button type="button" class="mini-pill active" data-panel-preset="2.44,1.22">2 chapas</button>
-                  <button type="button" class="mini-pill" data-panel-preset="3.66,2.44">Parede 3,66×2,44</button>
+                  <button type="button" class="pill-btn" data-panel-preset="1.22,1.22">1 chapa</button>
+                  <button type="button" class="pill-btn active" data-panel-preset="2.44,1.22">2 chapas</button>
+                  <button type="button" class="pill-btn" data-panel-preset="3.66,2.44">Parede 3,66×2,44</button>
                 </div>
               </div>
 
@@ -244,7 +279,10 @@
                   </div>
                 </div>
               </div>
+            </div>
 
+            <div class="control-block">
+              <span class="field-kicker">Tamanho médio da cartela / produto</span>
               <div class="control-pair">
                 <div class="field">
                   <div class="field-label-row">
@@ -262,10 +300,13 @@
                   <input type="range" id="cardHeightRange" min="10" max="36" step="2" value="18" />
                 </div>
               </div>
+            </div>
 
+            <div class="control-block">
+              <span class="field-kicker">Configuração do gancho</span>
               <div class="control-triple">
                 <div class="field">
-                  <label for="simHookType">Modelo de gancho</label>
+                  <label for="simHookType">Modelo</label>
                   <select id="simHookType">
                     <option value="simples-padrao">Simples Padrão (4,76mm)</option>
                     <option value="simples-leve">Simples Leve (3,8mm)</option>
@@ -275,7 +316,7 @@
                 </div>
 
                 <div class="field">
-                  <label for="simHookSize">Comprimento</label>
+                  <label for="simHookSize">Medida</label>
                   <select id="simHookSize">
                     <option value="10 cm">10 cm</option>
                     <option value="15 cm" selected>15 cm</option>
@@ -286,7 +327,7 @@
                 </div>
 
                 <div class="field">
-                  <label for="simHookFinish">Acabamento</label>
+                  <label for="simHookFinish">Cor / Acab.</label>
                   <select id="simHookFinish">
                     <option value="Zincado">Zincado</option>
                     <option value="Branco Epóxi">Branco Epóxi</option>
@@ -299,7 +340,7 @@
               <div class="check-inline-row">
                 <label class="check-chip" for="simAddStopLock">
                   <input type="checkbox" id="simAddStopLock" />
-                  <span>+ Travas Stop Lock</span>
+                  <span>+ Travas Stop Lock + Chave</span>
                 </label>
                 <label class="check-chip" for="simAddPonteira">
                   <input type="checkbox" id="simAddPonteira" checked />
@@ -308,29 +349,94 @@
               </div>
             </div>
 
-            <div class="sim-preview">
-              <div class="blueprint-head">
-                <span class="mono-label" id="simBadgeTitle">PAINEL CANALETADO · CANALETA 10 CM</span>
-                <span class="mono-label" id="simBadgeDims">2,44m × 1,22m</span>
-              </div>
+            <div class="smart-tip" id="simSmartTip" hidden></div>
+          </div>
 
-              <div class="blueprint-canvas blueprint-canvas-sim" id="simSvgMount"></div>
+          <!-- Prévia Visual & Métricas -->
+          <div class="panel-card sim-preview">
+            <div class="preview-head">
+              <span class="mono-label">PRÉVIA DO PAINEL (CANALETA 10 CM)</span>
+              <span class="mono-readout" id="simBadgeDims">2,44 m × 1,22 m</span>
+            </div>
 
-              <div class="sim-metrics" id="simMetricsGrid" aria-live="polite"></div>
+            <div class="blueprint-canvas" id="simSvgMount"></div>
 
-              <div class="sim-footer-bar">
-                <p class="helper-note" id="simEstimateNote"></p>
+            <div class="sim-metrics" id="simMetricsGrid" aria-live="polite"></div>
+
+            <div class="sim-footer-bar">
+              <p class="helper-note" id="simEstimateNote"></p>
+              <div class="sim-footer-actions">
                 <button type="button" class="btn btn-primary" id="addSimToCartBtn">
-                  Adicionar lote ao orçamento
+                  + Adicionar lote à lista
+                </button>
+                <button type="button" class="btn btn-secondary" data-go-tab="orcamento">
+                  Ir para Orçamento
                 </button>
               </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Aba 2: Comparador de Bitolas & Combos Prontos -->
-        <div class="bench-panel" id="panel-bitolas" role="tabpanel" aria-labelledby="tab-bitolas" hidden>
-          <div class="bitolas-layout">
+    <!-- ============================================================
+         ABA 3: GUIA TÉCNICO, KITS PRONTOS & DÚVIDAS (COM SUB-ABAS)
+         ============================================================ -->
+    <section
+      id="view-guia"
+      class="app-view"
+      role="tabpanel"
+      aria-labelledby="tab-btn-guia"
+      data-view="guia"
+      hidden
+    >
+      <div class="container">
+        <div class="view-intro">
+          <div class="view-intro-copy">
+            <h1>Guia Técnico &amp; Kits Prontos</h1>
+            <p class="view-subtitle">
+              Compare espessuras de arame, veja o corte do encaixe ou escolha um kit pronto por segmento.
+            </p>
+          </div>
+
+          <div class="sub-tabs" id="guideSubTabs" role="tablist" aria-label="Conteúdo do Guia">
+            <button type="button" class="sub-tab active" role="tab" id="subtab-kits" aria-selected="true" aria-controls="guide-panel-kits" data-guide-tab="kits">
+              Kits Prontos
+            </button>
+            <button type="button" class="sub-tab" role="tab" id="subtab-bitolas" aria-selected="false" aria-controls="guide-panel-bitolas" data-guide-tab="bitolas">
+              Bitolas &amp; Encaixe
+            </button>
+            <button type="button" class="sub-tab" role="tab" id="subtab-faq" aria-selected="false" aria-controls="guide-panel-faq" data-guide-tab="faq">
+              Dúvidas Frequentes
+            </button>
+          </div>
+        </div>
+
+        <!-- Sub-aba 3.1: Kits Prontos -->
+        <div class="guide-panel" id="guide-panel-kits" role="tabpanel" aria-labelledby="subtab-kits">
+          <div class="combos-grid" id="combosGrid"></div>
+        </div>
+
+        <!-- Sub-aba 3.2: Bitolas & Encaixe Técnico -->
+        <div class="guide-panel" id="guide-panel-bitolas" role="tabpanel" aria-labelledby="subtab-bitolas" hidden>
+          <div class="guide-tech-grid">
+            <!-- Corte Técnico Interativo -->
+            <div class="panel-card tech-blueprint-card">
+              <div class="preview-head">
+                <span class="mono-label" id="heroProfileCode">CORTE 01 // GANCHO SIMPLES Ø4,76MM</span>
+                <div class="profile-switcher" id="heroProfileSwitch" role="group" aria-label="Alternar corte técnico">
+                  <button type="button" class="pill-btn active" data-hero-profile="simples" aria-pressed="true">Simples</button>
+                  <button type="button" class="pill-btn" data-hero-profile="duplo" aria-pressed="false">Duplo</button>
+                  <button type="button" class="pill-btn" data-hero-profile="reforcado" aria-pressed="false">Reforçado 6mm</button>
+                </div>
+              </div>
+              <div class="blueprint-canvas" id="heroSvgMount"></div>
+              <div class="preview-foot">
+                <span class="mono-label" id="heroProfileSpec">CARGA: 3–5 KG · ZINCADO / EPÓXI / CROMADO</span>
+              </div>
+            </div>
+
+            <!-- Comparador de Bitolas -->
             <div class="bitola-column">
               <div class="bitola-selector" id="gaugeSelector" role="group" aria-label="Selecionar espessura do arame">
                 <button type="button" class="gauge-btn" data-gauge="leve" aria-pressed="false">
@@ -346,54 +452,24 @@
                   <strong>Reforçado</strong>
                 </button>
               </div>
-
-              <div class="bitola-card" id="gaugeDetailMount" aria-live="polite"></div>
-            </div>
-
-            <div class="combos-column">
-              <div class="combos-head">
-                <span class="mono-label">KITS PRONTOS DE ATACADO (1 CLIQUE)</span>
-                <h3>Combos mais pedidos por ramo</h3>
-              </div>
-              <div class="combos-stack" id="combosGrid"></div>
+              <div class="panel-card bitola-card" id="gaugeDetailMount" aria-live="polite"></div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- 03 // Orçamento Integrado + 4 Dúvidas Essenciais -->
-    <section id="orcamento" class="section section-surface section-quote">
-      <div class="container quote-grid">
-        <div class="quote-left">
-          <div class="section-head-compact">
-            <span class="section-index">03 // FECHAR ORÇAMENTO</span>
-            <h2>Sua lista de ganchos</h2>
-          </div>
-
-          <div class="inline-cart-box">
-            <div class="inline-cart-header">
-              <span class="mono-label" id="inlineCartCountLabel">0 ITENS NA LISTA</span>
-              <button type="button" class="text-action-btn" id="clearCartInlineBtn" hidden>Limpar lista</button>
-            </div>
-
-            <div id="inlineCartList" class="inline-cart-list" aria-live="polite"></div>
-            <div id="inlineCartEstimate" class="inline-cart-estimate" hidden></div>
-          </div>
-
-          <!-- Dúvidas rápidas em acordeão compacto (sem seção extra!) -->
-          <div class="compact-faq" id="faq">
-            <span class="mono-label">DÚVIDAS RÁPIDAS</span>
+        <!-- Sub-aba 3.3: Dúvidas Frequentes -->
+        <div class="guide-panel" id="guide-panel-faq" role="tabpanel" aria-labelledby="subtab-faq" hidden>
+          <div class="faq-list">
             <details open>
               <summary>Serve em qualquer painel canaletado (MDF ou PVC)?</summary>
               <p>
-                Sim. A chapa traseira em "L" segue o <strong>padrão universal de canaleta (passo 10 cm)</strong> compatível com painéis de MDF 18mm (com ou sem perfil plástico/alumínio) e painéis em PVC. Para cargas pesadas com gancho 6mm, recomendamos usar perfil de alumínio na canaleta.
+                Sim. A chapa traseira em "L" segue o <strong>padrão universal de canaleta (passo 10 cm)</strong> compatível com painéis de MDF 18mm (com ou sem friso plástico/alumínio) e painéis em PVC. Para cargas pesadas ou ganchos longos (25–30 cm), recomendamos usar <strong>friso de alumínio</strong> na canaleta para proteger o MDF.
               </p>
             </details>
             <details>
               <summary>Qual a diferença prática entre arame 3,8mm, 4,76mm e 6,0mm?</summary>
               <p>
-                <strong>3,8–4,0mm (Leve):</strong> acessórios leves e bijuterias até 2 kg. <strong>4,2–4,76mm (Padrão):</strong> o mais usado em celulares, papelaria e variedades (3–5 kg). <strong>5,0–6,0mm (Reforçado):</strong> ferramentas, autopeças e pet shop (8–12 kg) sem entortar a haste.
+                <strong>3,8–4,0mm (Leve):</strong> bijuterias e miudezas até 2 kg. <strong>4,2–4,76mm (Padrão):</strong> o mais usado em lojas de celulares, papelaria e variedades (3–5 kg). <strong>5,0–6,0mm (Reforçado):</strong> ferramentas, autopeças e pet shop (8–12 kg) sem entortar a haste.
               </p>
             </details>
             <details>
@@ -410,115 +486,234 @@
             </details>
           </div>
         </div>
+      </div>
+    </section>
 
-        <form id="quoteForm" class="quote-form" novalidate>
-          <div class="form-head">
-            <span class="mono-label">COTAÇÃO DIRETA · SEM COMPROMISSO</span>
-            <h3>Receber preço fechado no WhatsApp</h3>
-            <p>Registramos seu pedido para nossa equipe e abrimos o resumo pronto no WhatsApp.</p>
+    <!-- ============================================================
+         ABA 4: ORÇAMENTO & FECHAMENTO NO WHATSAPP
+         ============================================================ -->
+    <section
+      id="view-orcamento"
+      class="app-view"
+      role="tabpanel"
+      aria-labelledby="tab-btn-orcamento"
+      data-view="orcamento"
+      hidden
+    >
+      <div class="container">
+        <div class="view-intro">
+          <div class="view-intro-copy">
+            <h1>Fechar Orçamento</h1>
+            <p class="view-subtitle">
+              Revise sua lista de ganchos e envie o resumo direto para nosso WhatsApp com preço fechado.
+            </p>
+          </div>
+          <div class="view-intro-actions">
+            <button type="button" class="btn btn-secondary" data-go-tab="catalogo">+ Adicionar mais itens</button>
+          </div>
+        </div>
+
+        <div class="quote-grid">
+          <!-- Coluna Esquerda: Lista de Itens -->
+          <div class="panel-card quote-list-card">
+            <div class="quote-card-head">
+              <div>
+                <h2>Sua lista</h2>
+                <span class="mono-label" id="inlineCartCountLabel">0 ITENS NA LISTA</span>
+              </div>
+              <button type="button" class="text-action-btn" id="clearCartInlineBtn" hidden>Limpar lista</button>
+            </div>
+
+            <div id="inlineCartList" class="inline-cart-list" aria-live="polite"></div>
+            <div id="inlineCartEstimate" class="cart-estimate-bar" hidden></div>
           </div>
 
-          <div class="form-row">
-            <div class="field">
-              <label for="nome">Seu Nome *</label>
-              <input type="text" id="nome" name="nome" maxlength="100" autocomplete="name" placeholder="Ex: Carlos Silva" required />
+          <!-- Coluna Direita: Formulário de Contato -->
+          <form id="quoteForm" class="panel-card quote-form" novalidate>
+            <div class="form-head">
+              <span class="field-kicker">Cotação direta · Sem compromisso</span>
+              <h2>Dados para enviar no WhatsApp</h2>
             </div>
-            <div class="field">
-              <label for="whatsapp">WhatsApp (com DDD) *</label>
-              <input type="tel" id="whatsapp" name="whatsapp" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required />
-            </div>
-          </div>
 
-          <div class="form-row">
-            <div class="field">
-              <label for="cidade">Cidade / Bairro *</label>
-              <input type="text" id="cidade" name="cidade" maxlength="100" autocomplete="address-level2" placeholder="Ex: Itaquera - SP, Brás, Santos..." required />
+            <div class="form-row">
+              <div class="field">
+                <label for="nome">Seu Nome *</label>
+                <input type="text" id="nome" name="nome" maxlength="100" autocomplete="name" placeholder="Ex: Carlos Silva" required />
+              </div>
+              <div class="field">
+                <label for="whatsapp">WhatsApp (com DDD) *</label>
+                <input type="tel" id="whatsapp" name="whatsapp" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required />
+              </div>
             </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="cidade">Cidade / Bairro *</label>
+                <input type="text" id="cidade" name="cidade" maxlength="100" autocomplete="address-level2" placeholder="Ex: Itaquera - SP, Brás, Santos..." required />
+              </div>
+              <div class="field">
+                <label for="segmento">Ramo da Loja *</label>
+                <select id="segmento" name="segmento" required>
+                  <option value="">Selecione...</option>
+                  <option value="Celulares e Acessórios">Celulares e Acessórios</option>
+                  <option value="Variedades, Papelaria e Presentes">Variedades, Papelaria e Presentes</option>
+                  <option value="Ferragens, Ferramentas e Autopeças">Ferragens, Ferramentas e Autopeças</option>
+                  <option value="Pet Shop">Pet Shop</option>
+                  <option value="Moda, Esportes e Calçados">Moda, Esportes e Calçados</option>
+                  <option value="Farmácia, Cosméticos e Conveniência">Farmácia, Cosméticos e Conveniência</option>
+                  <option value="Revenda / Distribuidor">Revenda / Distribuidor</option>
+                  <option value="Outro segmento">Outro segmento</option>
+                </select>
+              </div>
+            </div>
+
             <div class="field">
-              <label for="segmento">Ramo da Loja *</label>
-              <select id="segmento" name="segmento" required>
-                <option value="">Selecione...</option>
-                <option value="Celulares e Acessórios">Celulares e Acessórios</option>
-                <option value="Variedades, Papelaria e Presentes">Variedades, Papelaria e Presentes</option>
-                <option value="Ferragens, Ferramentas e Autopeças">Ferragens, Ferramentas e Autopeças</option>
-                <option value="Pet Shop">Pet Shop</option>
-                <option value="Moda, Esportes e Calçados">Moda, Esportes e Calçados</option>
-                <option value="Farmácia, Cosméticos e Conveniência">Farmácia, Cosméticos e Conveniência</option>
-                <option value="Revenda / Distribuidor">Revenda / Distribuidor</option>
-                <option value="Outro segmento">Outro segmento</option>
+              <label for="tipoServico">Tipo de Compra / Entrega *</label>
+              <select id="tipoServico" name="tipoServico" required>
+                <option value="Atacado de Ganchos (Lote 50 a 500+ un.)">Atacado de Ganchos (Lote 50 a 500+ un.)</option>
+                <option value="Varejo / Reposição (Unitário ou Pct 25)">Varejo / Reposição (Unitário ou Pct 25)</option>
+                <option value="Retirada em Itaquera (SP) / Entrega SP">Retirada em Itaquera (SP) / Entrega Região SP</option>
+                <option value="Envio para Outra Cidade (Correios / Transportadora)">Envio para Outra Cidade (Correios / Transportadora)</option>
+                <option value="Kit Completo p/ Painel Canaletado">Kit Completo p/ Painel Canaletado (Ganchos + Travas)</option>
               </select>
             </div>
-          </div>
 
-          <div class="field">
-            <label for="tipoServico">Tipo de Compra / Entrega *</label>
-            <select id="tipoServico" name="tipoServico" required>
-              <option value="Atacado de Ganchos (Lote 50 a 500+ un.)">Atacado de Ganchos (Lote 50 a 500+ un.)</option>
-              <option value="Varejo / Reposição (Unitário ou Pct 25)">Varejo / Reposição (Unitário ou Pct 25)</option>
-              <option value="Retirada em Itaquera (SP) / Entrega SP">Retirada em Itaquera (SP) / Entrega Região SP</option>
-              <option value="Envio para Outra Cidade (Correios / Transportadora)">Envio para Outra Cidade (Correios / Transportadora)</option>
-              <option value="Kit Completo p/ Painel Canaletado">Kit Completo p/ Painel Canaletado (Ganchos + Travas)</option>
-            </select>
-          </div>
+            <div class="field">
+              <label for="observacoes">Observações (tamanhos extras, cores ou CEP)</label>
+              <textarea
+                id="observacoes"
+                name="observacoes"
+                rows="3"
+                maxlength="1500"
+                placeholder="Ex: Retirada em Itaquera ou entrega CEP 08210-000..."
+              ></textarea>
+            </div>
 
-          <div class="field">
-            <label for="observacoes">Observações (tamanhos, cores ou CEP para frete)</label>
-            <textarea
-              id="observacoes"
-              name="observacoes"
-              rows="3"
-              maxlength="1500"
-              placeholder="Ex: Preciso de 100 ganchos duplos 15cm brancos + 100 travas Stop Lock vermelhas. Retirada em Itaquera ou entrega CEP 08210-000..."
-            ></textarea>
-          </div>
+            <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
 
-          <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+            <button type="submit" class="btn btn-whatsapp btn-lg btn-block" id="submitQuoteBtn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.031 2C6.51 2 2.02 6.49 2.02 12.01c0 1.76.46 3.48 1.33 4.99L2 22l5.15-1.35a9.97 9.97 0 004.88 1.25h.004c5.52 0 10.01-4.49 10.01-10.01A9.97 9.97 0 0019.12 4.9 9.94 9.94 0 0012.03 2zm5.84 14.17c-.24.69-1.43 1.32-1.97 1.4-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.9-4.29-5.05-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4.002.57.01.18.009.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.07.12.07.72-.17 1.41z" />
+              </svg>
+              <span>Enviar orçamento no WhatsApp</span>
+            </button>
 
-          <button type="submit" class="btn btn-whatsapp btn-lg btn-block" id="submitQuoteBtn">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12.031 2C6.51 2 2.02 6.49 2.02 12.01c0 1.76.46 3.48 1.33 4.99L2 22l5.15-1.35a9.97 9.97 0 004.88 1.25h.004c5.52 0 10.01-4.49 10.01-10.01A9.97 9.97 0 0019.12 4.9 9.94 9.94 0 0012.03 2zm5.84 14.17c-.24.69-1.43 1.32-1.97 1.4-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.9-4.29-5.05-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4.002.57.01.18.009.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.07.12.07.72-.17 1.41z" />
-            </svg>
-            <span>Enviar orçamento no WhatsApp</span>
-          </button>
-
-          <p class="form-privacy">
-            Atendimento direto — <span data-horario>Segunda a Sábado, das 08h às 18h</span>.
-          </p>
-        </form>
+            <p class="form-privacy">
+              Atendimento direto — <span data-horario>Segunda a Sábado, das 08h às 18h</span>.
+            </p>
+          </form>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- Rodapé Compacto -->
-  <footer class="footer">
+  <!-- Rodapé Discreto -->
+  <footer class="app-footer">
     <div class="container footer-inner">
-      <div class="footer-brand">
+      <div class="footer-left">
         <strong data-brand-name>SP Montagem de Lojas</strong>
-        <span class="footer-sep" aria-hidden="true">·</span>
-        <span>Especialista em Ganchos para Painel Canaletado</span>
-        <p data-regioes>Itaquera, Zona Leste, Centro de SP, Grande São Paulo e Litoral (Santos e região)</p>
+        <span aria-hidden="true">·</span>
+        <span data-regioes>Itaquera, Zona Leste, Centro de SP, Grande São Paulo e Litoral</span>
       </div>
       <div class="footer-right">
-        <span class="mono-label" data-cidade-base>Itaquera — São Paulo, SP</span>
         <span data-horario>Segunda a Sábado, das 08h às 18h</span>
       </div>
     </div>
   </footer>
 
-  <!-- Barra Discreta Mobile de Orçamento -->
-  <div class="mobile-cart-bar" id="mobileCartBar" hidden>
-    <div class="mobile-cart-bar-inner">
-      <div class="mobile-cart-meta">
-        <strong id="mobileCartBarCount">0 itens na lista</strong>
-        <span id="mobileCartBarUnits">0 peças</span>
+  <!-- Barra de Abas Inferior (Mobile App-Style) -->
+  <nav class="mobile-tabbar" id="mobileTabs" role="tablist" aria-label="Navegação mobile por abas">
+    <button type="button" class="mobile-tab active" role="tab" aria-selected="true" data-app-tab="catalogo">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <rect x="3" y="3" width="6" height="6" rx="1.2" />
+        <rect x="11" y="3" width="6" height="6" rx="1.2" />
+        <rect x="3" y="11" width="6" height="6" rx="1.2" />
+        <rect x="11" y="11" width="6" height="6" rx="1.2" />
+      </svg>
+      <span>Catálogo</span>
+    </button>
+
+    <button type="button" class="mobile-tab" role="tab" aria-selected="false" data-app-tab="simulador">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <rect x="3" y="3" width="14" height="14" rx="1.5" />
+        <line x1="3" y1="8" x2="17" y2="8" />
+        <line x1="3" y1="13" x2="17" y2="13" />
+        <circle cx="8" cy="8" r="1.2" fill="currentColor" />
+        <circle cx="13" cy="13" r="1.2" fill="currentColor" />
+      </svg>
+      <span>Simulador</span>
+    </button>
+
+    <button type="button" class="mobile-tab" role="tab" aria-selected="false" data-app-tab="guia">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <path d="M4 4.5A1.5 1.5 0 015.5 3H16v13.5H5.5A1.5 1.5 0 004 18V4.5z" />
+        <path d="M4 16.5A1.5 1.5 0 015.5 15H16" />
+      </svg>
+      <span>Guia</span>
+    </button>
+
+    <button type="button" class="mobile-tab" role="tab" aria-selected="false" data-app-tab="orcamento">
+      <span class="mobile-tab-icon-wrap">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M4 4h12v11H7l-3 2.5V4z" stroke-linejoin="round" />
+          <line x1="7" y1="8" x2="13" y2="8" />
+          <line x1="7" y1="11.5" x2="11" y2="11.5" />
+        </svg>
+        <span class="mobile-tab-badge" id="mobileQuoteBadge" hidden>0</span>
+      </span>
+      <span>Orçamento</span>
+    </button>
+  </nav>
+
+  <!-- Modal / Folha de Configuração Rápida do Produto -->
+  <div class="modal-backdrop" id="productModal" hidden>
+    <div class="config-sheet" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+      <div class="sheet-header">
+        <div>
+          <span class="card-tag" id="productModalBadge"></span>
+          <h3 id="productModalTitle">Configurar gancho</h3>
+        </div>
+        <button type="button" class="icon-close" id="closeProductModalBtn" aria-label="Fechar configurador">&times;</button>
       </div>
-      <button type="button" class="btn btn-primary mobile-cart-open-btn" id="mobileCartOpenBtn">
-        Ver lista
-      </button>
+
+      <div class="sheet-body">
+        <div class="sheet-preview-row">
+          <div class="sheet-svg-box" id="productModalSvg"></div>
+          <p class="sheet-use" id="productModalUse"></p>
+        </div>
+
+        <div class="sheet-section">
+          <span class="field-kicker">1. Escolha a medida / modelo</span>
+          <div class="option-pills" id="modalSizeOptions" role="group" aria-label="Medida do produto"></div>
+        </div>
+
+        <div class="sheet-section">
+          <span class="field-kicker">2. Acabamento / Cor</span>
+          <div class="option-pills" id="modalFinishOptions" role="group" aria-label="Acabamento do produto"></div>
+        </div>
+
+        <div class="sheet-section">
+          <div class="sheet-qty-head">
+            <span class="field-kicker">3. Quantidade / Lote (desconto progressivo)</span>
+            <label class="custom-qty-inline" for="modalCustomQty">
+              <span>Outro:</span>
+              <input type="number" id="modalCustomQty" min="1" max="99999" inputmode="numeric" value="100" />
+            </label>
+          </div>
+          <div class="tier-grid" id="modalPackOptions" role="group" aria-label="Lotes com desconto"></div>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <div class="sheet-price-summary" id="productModalPrice"></div>
+        <button type="button" class="btn btn-primary btn-lg" id="modalAddToCartBtn">
+          + Adicionar à lista
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- Gaveta Lateral da Lista de Orçamento -->
+  <!-- Gaveta Lateral Rápida da Lista -->
   <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
   <aside
     class="cart-drawer"
@@ -530,19 +725,19 @@
   >
     <div class="drawer-header">
       <div>
-        <h3 id="drawerTitle">Lista de Ganchos</h3>
-        <span id="drawerSubtitle" class="mono-label">0 itens selecionados</span>
+        <h3 id="drawerTitle">Sua Lista</h3>
+        <span id="drawerSubtitle" class="mono-label">0 itens</span>
       </div>
-      <button type="button" class="icon-close" id="closeCartBtn" aria-label="Fechar lista de orçamento">&times;</button>
+      <button type="button" class="icon-close" id="closeCartBtn" aria-label="Fechar lista">&times;</button>
     </div>
     <div class="drawer-body" id="drawerCartList"></div>
     <div class="drawer-footer">
-      <div class="drawer-estimate" id="drawerEstimate" hidden></div>
+      <div class="cart-estimate-bar" id="drawerEstimate" hidden></div>
       <button type="button" class="btn btn-primary btn-lg btn-block" id="goToQuoteBtn">
-        Ir para o WhatsApp / Dados
+        Fechar orçamento no WhatsApp →
       </button>
       <button type="button" class="btn btn-ghost btn-block" id="clearCartDrawerBtn" hidden>
-        Limpar todos os itens
+        Limpar lista
       </button>
     </div>
   </aside>
@@ -550,8 +745,8 @@
   <!-- Modal de Confirmação após Envio -->
   <div class="modal-backdrop" id="successModal" hidden>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="successModalTitle">
-      <div class="modal-head-tag">ORÇAMENTO PREPARADO</div>
-      <h3 id="successModalTitle">Resumo pronto para enviar no WhatsApp</h3>
+      <div class="modal-head-tag">ORÇAMENTO PRONTO</div>
+      <h3 id="successModalTitle">Resumo preparado para o WhatsApp</h3>
       <p id="successModalText">
         Clique no botão abaixo para abrir a conversa com todos os ganchos, medidas e quantidades já preenchidos.
       </p>

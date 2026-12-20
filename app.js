@@ -48,7 +48,13 @@
       .replace(/'/g, "&#39;");
   }
 
-  // Proteção contra Formula Injection no Google Sheets
+  function normalizeText(value) {
+    return String(value ?? "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
   function sanitizeSheetCell(value) {
     const str = String(value ?? "");
     const trimmedStart = str.replace(/^\s+/, "");
@@ -135,6 +141,23 @@
     Vermelho: 1.0,
   };
 
+  const FINISH_SWATCH = {
+    Zincado: "#A8B0B8",
+    "Branco Epóxi": "#FFFFFF",
+    "Preto Epóxi": "#1F2328",
+    Cromado: "linear-gradient(135deg, #F5F7FA 0%, #9CA3AF 55%, #E5E7EB 100%)",
+    "Vermelho (Padrão)": "#C84B24",
+    Preto: "#1F2328",
+    Branco: "#FFFFFF",
+    Transparente: "linear-gradient(135deg, #FFFFFF 0%, #DCE8EE 100%)",
+    Vermelho: "#C84B24",
+  };
+
+  function getSwatchStyle(finish) {
+    const bg = FINISH_SWATCH[finish] || "#A8B0B8";
+    return `background:${bg};`;
+  }
+
   function getVolumeFactor(qty) {
     if (qty >= 500) return 0.58;
     if (qty >= 200) return 0.64;
@@ -143,10 +166,6 @@
     if (qty >= 25) return 0.88;
     if (qty >= 10) return 0.92;
     return 1.0;
-  }
-
-  function getDiscountPct(qty) {
-    return Math.round((1 - getVolumeFactor(qty)) * 100);
   }
 
   function chooseSuggestedPack(neededQty) {
@@ -158,56 +177,38 @@
   }
 
   // ============================================================
-  // 4. DESENHOS TÉCNICOS SVG (ESPECÍFICOS DE GANCHOS CANALETADO)
+  // 4. DESENHOS TÉCNICOS SVG
   // ============================================================
   const HERO_PROFILE_DATA = {
     simples: {
       code: "CORTE 01 // GANCHO SIMPLES Ø4,76MM",
-      spec: "CARGA: 3–5 KG · TAMANHOS 5 A 30 CM · ENCAIXE UNIVERSAL",
+      spec: "CARGA: 3–5 KG · TAMANHOS 5 A 30 CM · ENCAIXE UNIVERSAL MDF/PVC",
       svg: `
         <svg viewBox="0 0 460 228" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Corte técnico lateral do gancho simples 4,76mm encaixado na canaleta em L do painel canaletado">
-          <!-- Parede / Painel Canaletado MDF 18mm em corte -->
-          <rect x="44" y="24" width="38" height="176" fill="#E8E1D3" stroke="#17181A" stroke-width="1.6"/>
-          <!-- Canaleta em L fresada -->
-          <path d="M82 62 H64 V48 H56 V74 H82" fill="#FAF8F4" stroke="#17181A" stroke-width="1.4"/>
-          <path d="M82 146 H64 V132 H56 V158 H82" fill="#FAF8F4" stroke="#17181A" stroke-width="1.4"/>
-          <!-- Cota passo 100mm -->
-          <line x1="26" y1="62" x2="26" y2="146" stroke="#52555C" stroke-width="1"/>
-          <line x1="21" y1="62" x2="31" y2="62" stroke="#52555C" stroke-width="1"/>
-          <line x1="21" y1="146" x2="31" y2="146" stroke="#52555C" stroke-width="1"/>
-          <text x="19" y="106" text-anchor="middle" fill="#52555C" font-family="JetBrains Mono, monospace" font-size="9" transform="rotate(-90 19 106)">PASSO 100 mm</text>
-
-          <!-- Chapa de encaixe em L -->
-          <path d="M62 52 V69 H86 V106 H80 V74 H68" fill="#1F4E5F" fill-opacity="0.22" stroke="#17181A" stroke-width="2" stroke-linejoin="miter"/>
-          <!-- Ponto de solda -->
+          <rect x="44" y="24" width="38" height="176" fill="#E8E1D3" stroke="#15171A" stroke-width="1.6"/>
+          <path d="M82 62 H64 V48 H56 V74 H82" fill="#FAF9F6" stroke="#15171A" stroke-width="1.4"/>
+          <path d="M82 146 H64 V132 H56 V158 H82" fill="#FAF9F6" stroke="#15171A" stroke-width="1.4"/>
+          <line x1="26" y1="62" x2="26" y2="146" stroke="#565C65" stroke-width="1"/>
+          <line x1="21" y1="62" x2="31" y2="62" stroke="#565C65" stroke-width="1"/>
+          <line x1="21" y1="146" x2="31" y2="146" stroke="#565C65" stroke-width="1"/>
+          <text x="19" y="106" text-anchor="middle" fill="#565C65" font-family="JetBrains Mono, monospace" font-size="9" transform="rotate(-90 19 106)">PASSO 100 mm</text>
+          <path d="M62 52 V69 H86 V106 H80 V74 H68" fill="#1F4E5F" fill-opacity="0.22" stroke="#15171A" stroke-width="2" stroke-linejoin="miter"/>
           <circle cx="86" cy="92" r="3.5" fill="#C84B24"/>
-
-          <!-- Haste arame 4,76mm com ponta inclinada 30 graus -->
-          <path d="M86 92 H344 L366 72" stroke="#17181A" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M86 92 H344 L366 72" stroke="#15171A" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M86 92 H344 L366 72" stroke="#9AA3AB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-
-          <!-- Ponteira PVC opcional destacada -->
           <path d="M356 81 L368 70" stroke="#C84B24" stroke-width="7" stroke-linecap="round"/>
-
-          <!-- Cota comprimento útil -->
-          <line x1="86" y1="130" x2="366" y2="130" stroke="#52555C" stroke-width="1"/>
-          <line x1="86" y1="124" x2="86" y2="136" stroke="#52555C" stroke-width="1"/>
-          <line x1="366" y1="124" x2="366" y2="136" stroke="#52555C" stroke-width="1"/>
-          <text x="226" y="145" text-anchor="middle" fill="#17181A" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">COMPRIMENTO: 50 a 300 mm (5 a 30 cm)</text>
-
-          <!-- Chamadas técnicas -->
+          <line x1="86" y1="130" x2="366" y2="130" stroke="#565C65" stroke-width="1"/>
+          <line x1="86" y1="124" x2="86" y2="136" stroke="#565C65" stroke-width="1"/>
+          <line x1="366" y1="124" x2="366" y2="136" stroke="#565C65" stroke-width="1"/>
+          <text x="226" y="145" text-anchor="middle" fill="#15171A" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">COMPRIMENTO: 50 a 300 mm (5 a 30 cm)</text>
           <line x1="72" y1="48" x2="112" y2="28" stroke="#1F4E5F" stroke-width="1"/>
           <text x="116" y="31" fill="#183E4C" font-family="JetBrains Mono, monospace" font-size="9">ENCAIXE EM "L" (MDF / PVC)</text>
-
-          <line x1="226" y1="88" x2="226" y2="54" stroke="#52555C" stroke-width="1"/>
-          <text x="226" y="48" text-anchor="middle" fill="#17181A" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">ARAME AÇO Ø 4,76 mm</text>
-
+          <line x1="226" y1="88" x2="226" y2="54" stroke="#565C65" stroke-width="1"/>
+          <text x="226" y="48" text-anchor="middle" fill="#15171A" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">ARAME AÇO Ø 4,76 mm</text>
           <line x1="368" y1="68" x2="394" y2="46" stroke="#C84B24" stroke-width="1"/>
-          <text x="396" y="44" fill="#A23715" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">PONTA 30°</text>
-          <text x="396" y="55" fill="#52555C" font-family="JetBrains Mono, monospace" font-size="8">+ PVC / LOCK</text>
-
-          <!-- Legenda inferior -->
-          <text x="226" y="196" text-anchor="middle" fill="#52555C" font-family="JetBrains Mono, monospace" font-size="8.5">SOLDA RESISTENTE · NÃO ESCORREGA NA CANALETA</text>
+          <text x="396" y="44" fill="#A53816" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">PONTA 30°</text>
+          <text x="396" y="55" fill="#565C65" font-family="JetBrains Mono, monospace" font-size="8">+ PVC / LOCK</text>
+          <text x="226" y="196" text-anchor="middle" fill="#565C65" font-family="JetBrains Mono, monospace" font-size="8.5">SOLDA RESISTENTE · NÃO ESCORREGA NA CANALETA</text>
         </svg>`,
     },
     duplo: {
@@ -215,32 +216,21 @@
       spec: "CARGA: 4–6 KG · VISOR 4×6 CM · IDEAL P/ AUTO-SERVIÇO E CELULARES",
       svg: `
         <svg viewBox="0 0 460 228" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Corte técnico lateral do gancho duplo com haste superior para porta-etiqueta de preço no painel canaletado">
-          <rect x="44" y="24" width="38" height="176" fill="#E8E1D3" stroke="#17181A" stroke-width="1.6"/>
-          <path d="M82 62 H64 V48 H56 V74 H82" fill="#FAF8F4" stroke="#17181A" stroke-width="1.4"/>
-          <path d="M82 146 H64 V132 H56 V158 H82" fill="#FAF8F4" stroke="#17181A" stroke-width="1.4"/>
-
-          <!-- Chapa de encaixe -->
-          <path d="M62 52 V69 H86 V116 H80 V74 H68" fill="#1F4E5F" fill-opacity="0.22" stroke="#17181A" stroke-width="2"/>
-
-          <!-- Haste superior (porta-etiqueta) -->
+          <rect x="44" y="24" width="38" height="176" fill="#E8E1D3" stroke="#15171A" stroke-width="1.6"/>
+          <path d="M82 62 H64 V48 H56 V74 H82" fill="#FAF9F6" stroke="#15171A" stroke-width="1.4"/>
+          <path d="M82 146 H64 V132 H56 V158 H82" fill="#FAF9F6" stroke="#15171A" stroke-width="1.4"/>
+          <path d="M62 52 V69 H86 V116 H80 V74 H68" fill="#1F4E5F" fill-opacity="0.22" stroke="#15171A" stroke-width="2"/>
           <path d="M86 78 H332 L346 68" stroke="#1F4E5F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Visor Porta-Preço frontal -->
           <rect x="342" y="42" width="52" height="36" rx="2" fill="#FFFFFF" stroke="#C84B24" stroke-width="2"/>
-          <line x1="350" y1="54" x2="386" y2="54" stroke="#17181A" stroke-width="1.6"/>
-          <text x="368" y="69" text-anchor="middle" fill="#A23715" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">R$ 29</text>
-
-          <!-- Haste inferior (produto) -->
-          <path d="M86 108 H338 L356 92" stroke="#17181A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="350" y1="54" x2="386" y2="54" stroke="#15171A" stroke-width="1.6"/>
+          <text x="368" y="69" text-anchor="middle" fill="#A53816" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">R$ 29</text>
+          <path d="M86 108 H338 L356 92" stroke="#15171A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M86 108 H338 L356 92" stroke="#9AA3AB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-
-          <!-- Blister ilustrativo pendurado -->
-          <rect x="190" y="114" width="66" height="44" rx="2" fill="#E7F0F3" stroke="#1F4E5F" stroke-width="1.2" stroke-dasharray="3 2"/>
+          <rect x="190" y="114" width="66" height="44" rx="2" fill="#ECF4F6" stroke="#1F4E5F" stroke-width="1.2" stroke-dasharray="3 2"/>
           <text x="223" y="140" text-anchor="middle" fill="#183E4C" font-family="JetBrains Mono, monospace" font-size="8.5">BLISTER</text>
-
-          <!-- Chamadas -->
           <text x="210" y="66" text-anchor="middle" fill="#183E4C" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">HASTE SUPERIOR (ETIQUETA)</text>
-          <text x="226" y="182" text-anchor="middle" fill="#17181A" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">TAMANHOS: 10 · 15 · 20 · 25 · 30 CM</text>
-          <text x="226" y="200" text-anchor="middle" fill="#52555C" font-family="JetBrains Mono, monospace" font-size="8.5">PREÇO VISÍVEL ACIMA DO PRODUTO · COMPATÍVEL C/ STOP LOCK</text>
+          <text x="226" y="182" text-anchor="middle" fill="#15171A" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">TAMANHOS: 10 · 15 · 20 · 25 · 30 CM</text>
+          <text x="226" y="200" text-anchor="middle" fill="#565C65" font-family="JetBrains Mono, monospace" font-size="8.5">PREÇO VISÍVEL ACIMA DO PRODUTO · COMPATÍVEL C/ STOP LOCK</text>
         </svg>`,
     },
     reforcado: {
@@ -248,33 +238,20 @@
       spec: "CARGA: 8–12 KG · CHAPA ALTA SOLDADA · FERRAGENS E PET SHOP",
       svg: `
         <svg viewBox="0 0 460 228" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Corte técnico lateral do gancho reforçado com arame grosso de 6mm e chapa ampliada no painel canaletado">
-          <rect x="44" y="24" width="38" height="176" fill="#E8E1D3" stroke="#17181A" stroke-width="1.6"/>
-          <path d="M82 62 H64 V48 H56 V74 H82" fill="#FAF8F4" stroke="#17181A" stroke-width="1.4"/>
-          <path d="M82 146 H64 V132 H56 V158 H82" fill="#FAF8F4" stroke="#17181A" stroke-width="1.4"/>
-
-          <!-- Perfil de alumínio destacado na canaleta -->
-          <path d="M82 62 H64 V48 H56 V74 H82" stroke="#1F4E5F" stroke-width="2.6"/>
-
-          <!-- Chapa reforçada mais longa -->
-          <path d="M60 51 V70 H88 V134 H80 V75 H66" fill="#C84B24" fill-opacity="0.22" stroke="#17181A" stroke-width="2.2"/>
-          <!-- Mão francesa / reforço soldado -->
-          <path d="M88 124 L132 95" stroke="#17181A" stroke-width="3.6" stroke-linecap="round"/>
-
-          <!-- Haste grossa 6mm -->
-          <path d="M88 94 H346 L370 72" stroke="#17181A" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="44" y="24" width="38" height="176" fill="#E8E1D3" stroke="#15171A" stroke-width="1.6"/>
+          <path d="M82 62 H64 V48 H56 V74 H82" fill="#FAF9F6" stroke="#1F4E5F" stroke-width="2.6"/>
+          <path d="M82 146 H64 V132 H56 V158 H82" fill="#FAF9F6" stroke="#15171A" stroke-width="1.4"/>
+          <path d="M60 51 V70 H88 V134 H80 V75 H66" fill="#C84B24" fill-opacity="0.22" stroke="#15171A" stroke-width="2.2"/>
+          <path d="M88 124 L132 95" stroke="#15171A" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M88 94 H346 L370 72" stroke="#15171A" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M88 94 H346 L370 72" stroke="#B5BDC4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-
-          <!-- Chamadas -->
           <line x1="72" y1="48" x2="112" y2="28" stroke="#1F4E5F" stroke-width="1"/>
-          <text x="116" y="31" fill="#183E4C" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">RECOMENDADO PERFIL ALUMÍNIO</text>
-
+          <text x="116" y="31" fill="#183E4C" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">RECOMENDADO FRISO ALUMÍNIO</text>
           <line x1="230" y1="88" x2="230" y2="56" stroke="#C84B24" stroke-width="1.2"/>
-          <text x="230" y="50" text-anchor="middle" fill="#A23715" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">ARAME GROSSO Ø 5,0 – 6,0 MM</text>
-
-          <line x1="112" y1="114" x2="148" y2="146" stroke="#52555C" stroke-width="1"/>
-          <text x="152" y="150" fill="#17181A" font-family="JetBrains Mono, monospace" font-size="8.8">CHAPA REFORÇADA + SOLDA DUPLA</text>
-
-          <text x="230" y="194" text-anchor="middle" fill="#52555C" font-family="JetBrains Mono, monospace" font-size="8.5">SUPORTA FERRAMENTAS, COLEIRAS PESADAS E AUTOPEÇAS SEM ENVERGAR</text>
+          <text x="230" y="50" text-anchor="middle" fill="#A53816" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">ARAME GROSSO Ø 5,0 – 6,0 MM</text>
+          <line x1="112" y1="114" x2="148" y2="146" stroke="#565C65" stroke-width="1"/>
+          <text x="152" y="150" fill="#15171A" font-family="JetBrains Mono, monospace" font-size="8.8">CHAPA REFORÇADA + SOLDA DUPLA</text>
+          <text x="230" y="194" text-anchor="middle" fill="#565C65" font-family="JetBrains Mono, monospace" font-size="8.5">SUPORTA FERRAMENTAS, COLEIRAS PESADAS E AUTOPEÇAS SEM ENVERGAR</text>
         </svg>`,
     },
   };
@@ -282,93 +259,89 @@
   const PRODUCT_SVGS = {
     simplesPadrao: `
       <svg viewBox="0 0 220 92" fill="none" aria-hidden="true">
-        <rect x="22" y="14" width="16" height="64" fill="#E8E1D3" stroke="#17181A" stroke-width="1.4"/>
-        <path d="M38 30 H30 V24 H26 V36 H38" fill="#FAF8F4" stroke="#17181A" stroke-width="1.2"/>
-        <path d="M30 26 V34 H42 V54 H38 V36 H32" fill="#1F4E5F" fill-opacity="0.25" stroke="#17181A" stroke-width="1.5"/>
-        <path d="M42 46 H178 L192 34" stroke="#17181A" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="22" y="14" width="16" height="64" fill="#E8E1D3" stroke="#15171A" stroke-width="1.4"/>
+        <path d="M38 30 H30 V24 H26 V36 H38" fill="#FAF9F6" stroke="#15171A" stroke-width="1.2"/>
+        <path d="M30 26 V34 H42 V54 H38 V36 H32" fill="#1F4E5F" fill-opacity="0.25" stroke="#15171A" stroke-width="1.5"/>
+        <path d="M42 46 H178 L192 34" stroke="#15171A" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M42 46 H178 L192 34" stroke="#9AA3AB" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="115" y="76" text-anchor="middle" fill="#52555C" font-family="JetBrains Mono, monospace" font-size="8.5">Ø 4,2–4,76mm · 5 a 30cm</text>
+        <text x="115" y="76" text-anchor="middle" fill="#565C65" font-family="JetBrains Mono, monospace" font-size="8.5">Ø 4,2–4,76mm · 5 a 30cm</text>
       </svg>`,
     simplesLeve: `
       <svg viewBox="0 0 220 92" fill="none" aria-hidden="true">
-        <rect x="22" y="14" width="16" height="64" fill="#E8E1D3" stroke="#17181A" stroke-width="1.4"/>
-        <path d="M38 30 H30 V24 H26 V36 H38" fill="#FAF8F4" stroke="#17181A" stroke-width="1.2"/>
-        <path d="M30 26 V34 H41 V50 H38 V36 H32" fill="#E7F0F3" stroke="#17181A" stroke-width="1.4"/>
-        <path d="M41 44 H168 L180 34" stroke="#17181A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="115" y="76" text-anchor="middle" fill="#52555C" font-family="JetBrains Mono, monospace" font-size="8.5">Ø 3,8–4,0mm · LEVE ECONÔMICO</text>
+        <rect x="22" y="14" width="16" height="64" fill="#E8E1D3" stroke="#15171A" stroke-width="1.4"/>
+        <path d="M38 30 H30 V24 H26 V36 H38" fill="#FAF9F6" stroke="#15171A" stroke-width="1.2"/>
+        <path d="M30 26 V34 H41 V50 H38 V36 H32" fill="#ECF4F6" stroke="#15171A" stroke-width="1.4"/>
+        <path d="M41 44 H168 L180 34" stroke="#15171A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="115" y="76" text-anchor="middle" fill="#565C65" font-family="JetBrains Mono, monospace" font-size="8.5">Ø 3,8–4,0mm · LEVE ECONÔMICO</text>
       </svg>`,
     duploEtiqueta: `
       <svg viewBox="0 0 220 92" fill="none" aria-hidden="true">
-        <rect x="20" y="12" width="16" height="68" fill="#E8E1D3" stroke="#17181A" stroke-width="1.4"/>
-        <path d="M36 28 H28 V22 H24 V34 H36" fill="#FAF8F4" stroke="#17181A" stroke-width="1.2"/>
-        <path d="M28 24 V32 H40 V58 H36 V34 H30" fill="#1F4E5F" fill-opacity="0.25" stroke="#17181A" stroke-width="1.5"/>
+        <rect x="20" y="12" width="16" height="68" fill="#E8E1D3" stroke="#15171A" stroke-width="1.4"/>
+        <path d="M36 28 H28 V22 H24 V34 H36" fill="#FAF9F6" stroke="#15171A" stroke-width="1.2"/>
+        <path d="M28 24 V32 H40 V58 H36 V34 H30" fill="#1F4E5F" fill-opacity="0.25" stroke="#15171A" stroke-width="1.5"/>
         <path d="M40 36 H162 L170 30" stroke="#1F4E5F" stroke-width="3" stroke-linecap="round"/>
         <rect x="166" y="16" width="32" height="22" rx="2" fill="#FFFFFF" stroke="#C84B24" stroke-width="1.6"/>
-        <text x="182" y="30" text-anchor="middle" fill="#A23715" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">R$</text>
-        <path d="M40 52 H174 L186 42" stroke="#17181A" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="114" y="80" text-anchor="middle" fill="#52555C" font-family="JetBrains Mono, monospace" font-size="8.5">DUPLO + VISOR DE PREÇO</text>
+        <text x="182" y="30" text-anchor="middle" fill="#A53816" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">R$</text>
+        <path d="M40 52 H174 L186 42" stroke="#15171A" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="114" y="80" text-anchor="middle" fill="#565C65" font-family="JetBrains Mono, monospace" font-size="8.5">DUPLO + VISOR DE PREÇO</text>
       </svg>`,
     reforcado6mm: `
       <svg viewBox="0 0 220 92" fill="none" aria-hidden="true">
-        <rect x="20" y="12" width="16" height="68" fill="#E8E1D3" stroke="#17181A" stroke-width="1.4"/>
-        <path d="M36 28 H28 V22 H24 V34 H36" fill="#FAF8F4" stroke="#1F4E5F" stroke-width="1.6"/>
-        <path d="M28 24 V32 H42 V64 H36 V34 H30" fill="#C84B24" fill-opacity="0.25" stroke="#17181A" stroke-width="1.8"/>
-        <path d="M42 58 L64 44" stroke="#17181A" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M42 44 H178 L194 30" stroke="#17181A" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="20" y="12" width="16" height="68" fill="#E8E1D3" stroke="#15171A" stroke-width="1.4"/>
+        <path d="M36 28 H28 V22 H24 V34 H36" fill="#FAF9F6" stroke="#1F4E5F" stroke-width="1.6"/>
+        <path d="M28 24 V32 H42 V64 H36 V34 H30" fill="#C84B24" fill-opacity="0.25" stroke="#15171A" stroke-width="1.8"/>
+        <path d="M42 58 L64 44" stroke="#15171A" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M42 44 H178 L194 30" stroke="#15171A" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M42 44 H178 L194 30" stroke="#B5BDC4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="115" y="80" text-anchor="middle" fill="#A23715" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">Ø 5,0–6,0mm · ATÉ 12 KG</text>
+        <text x="115" y="80" text-anchor="middle" fill="#A53816" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">Ø 5,0–6,0mm · ATÉ 12 KG</text>
       </svg>`,
     rtCabideiro: `
       <svg viewBox="0 0 220 92" fill="none" aria-hidden="true">
-        <rect x="22" y="12" width="16" height="68" fill="#E8E1D3" stroke="#17181A" stroke-width="1.4"/>
-        <path d="M30 24 V34 H44 V56 H38 V36 H32" fill="#1F4E5F" fill-opacity="0.25" stroke="#17181A" stroke-width="1.6"/>
-        <rect x="44" y="34" width="142" height="8" rx="1" fill="#17181A"/>
+        <rect x="22" y="12" width="16" height="68" fill="#E8E1D3" stroke="#15171A" stroke-width="1.4"/>
+        <path d="M30 24 V34 H44 V56 H38 V36 H32" fill="#1F4E5F" fill-opacity="0.25" stroke="#15171A" stroke-width="1.6"/>
+        <rect x="44" y="34" width="142" height="8" rx="1" fill="#15171A"/>
         <circle cx="72" cy="30" r="3" fill="#C84B24"/>
         <circle cx="102" cy="30" r="3" fill="#C84B24"/>
         <circle cx="132" cy="30" r="3" fill="#C84B24"/>
         <circle cx="162" cy="30" r="3" fill="#C84B24"/>
-        <path d="M186 28 V46" stroke="#17181A" stroke-width="3" stroke-linecap="round"/>
-        <text x="115" y="78" text-anchor="middle" fill="#52555C" font-family="JetBrains Mono, monospace" font-size="8.5">TUBO RT RETO / INCLINADO</text>
+        <path d="M186 28 V46" stroke="#15171A" stroke-width="3" stroke-linecap="round"/>
+        <text x="115" y="78" text-anchor="middle" fill="#565C65" font-family="JetBrains Mono, monospace" font-size="8.5">TUBO RT RETO / INCLINADO</text>
       </svg>`,
     cascataEsferas: `
       <svg viewBox="0 0 220 92" fill="none" aria-hidden="true">
-        <rect x="22" y="12" width="16" height="68" fill="#E8E1D3" stroke="#17181A" stroke-width="1.4"/>
-        <path d="M30 22 V32 H44 V48 H38 V34 H32" fill="#1F4E5F" fill-opacity="0.25" stroke="#17181A" stroke-width="1.6"/>
-        <line x1="44" y1="26" x2="184" y2="62" stroke="#17181A" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="68" cy="28" r="4" fill="#C84B24" stroke="#17181A" stroke-width="1.2"/>
-        <circle cx="94" cy="35" r="4" fill="#C84B24" stroke="#17181A" stroke-width="1.2"/>
-        <circle cx="120" cy="42" r="4" fill="#C84B24" stroke="#17181A" stroke-width="1.2"/>
-        <circle cx="146" cy="49" r="4" fill="#C84B24" stroke="#17181A" stroke-width="1.2"/>
-        <circle cx="172" cy="56" r="4" fill="#C84B24" stroke="#17181A" stroke-width="1.2"/>
-        <text x="115" y="82" text-anchor="middle" fill="#52555C" font-family="JetBrains Mono, monospace" font-size="8.5">CASCATA 6 A 10 ESFERAS</text>
+        <rect x="22" y="12" width="16" height="68" fill="#E8E1D3" stroke="#15171A" stroke-width="1.4"/>
+        <path d="M30 22 V32 H44 V48 H38 V34 H32" fill="#1F4E5F" fill-opacity="0.25" stroke="#15171A" stroke-width="1.6"/>
+        <line x1="44" y1="26" x2="184" y2="62" stroke="#15171A" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="68" cy="28" r="4" fill="#C84B24" stroke="#15171A" stroke-width="1.2"/>
+        <circle cx="94" cy="35" r="4" fill="#C84B24" stroke="#15171A" stroke-width="1.2"/>
+        <circle cx="120" cy="42" r="4" fill="#C84B24" stroke="#15171A" stroke-width="1.2"/>
+        <circle cx="146" cy="49" r="4" fill="#C84B24" stroke="#15171A" stroke-width="1.2"/>
+        <circle cx="172" cy="56" r="4" fill="#C84B24" stroke="#15171A" stroke-width="1.2"/>
+        <text x="115" y="82" text-anchor="middle" fill="#565C65" font-family="JetBrains Mono, monospace" font-size="8.5">CASCATA 6 A 10 ESFERAS</text>
       </svg>`,
     stopLock: `
       <svg viewBox="0 0 220 92" fill="none" aria-hidden="true">
-        <path d="M24 44 H114 L126 34" stroke="#17181A" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- Trava Stop Lock vermelha na ponta -->
-        <rect x="78" y="31" width="28" height="24" rx="4" fill="#C84B24" stroke="#17181A" stroke-width="1.6"/>
+        <path d="M24 44 H114 L126 34" stroke="#15171A" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="78" y="31" width="28" height="24" rx="4" fill="#C84B24" stroke="#15171A" stroke-width="1.6"/>
         <circle cx="92" cy="43" r="4" fill="#FFFFFF"/>
-        <!-- Chave magnética ao lado -->
-        <rect x="150" y="22" width="38" height="44" rx="8" fill="#1F4E5F" stroke="#17181A" stroke-width="1.6"/>
-        <circle cx="169" cy="44" r="9" fill="#E7F0F3" stroke="#17181A" stroke-width="1.4"/>
+        <rect x="150" y="22" width="38" height="44" rx="8" fill="#1F4E5F" stroke="#15171A" stroke-width="1.6"/>
+        <circle cx="169" cy="44" r="9" fill="#ECF4F6" stroke="#15171A" stroke-width="1.4"/>
         <text x="169" y="47" text-anchor="middle" fill="#183E4C" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">MAG</text>
-        <text x="110" y="80" text-anchor="middle" fill="#52555C" font-family="JetBrains Mono, monospace" font-size="8.5">STOP LOCK + CHAVE MAGNÉTICA</text>
+        <text x="110" y="80" text-anchor="middle" fill="#565C65" font-family="JetBrains Mono, monospace" font-size="8.5">STOP LOCK + CHAVE MAGNÉTICA</text>
       </svg>`,
     ponteiraPvc: `
       <svg viewBox="0 0 220 92" fill="none" aria-hidden="true">
-        <!-- Ponteira PVC encaixando na ponta -->
-        <path d="M26 48 H84 L96 38" stroke="#17181A" stroke-width="4" stroke-linecap="round"/>
-        <rect x="92" y="28" width="24" height="12" rx="6" transform="rotate(-38 92 28)" fill="#C84B24" stroke="#17181A" stroke-width="1.4"/>
-        <!-- Porta-etiqueta cristal -->
+        <path d="M26 48 H84 L96 38" stroke="#15171A" stroke-width="4" stroke-linecap="round"/>
+        <rect x="92" y="28" width="24" height="12" rx="6" transform="rotate(-38 92 28)" fill="#C84B24" stroke="#15171A" stroke-width="1.4"/>
         <rect x="142" y="20" width="52" height="36" rx="2" fill="#FFFFFF" stroke="#1F4E5F" stroke-width="1.6"/>
-        <line x1="150" y1="32" x2="186" y2="32" stroke="#17181A" stroke-width="1.4"/>
-        <line x1="150" y1="42" x2="176" y2="42" stroke="#52555C" stroke-width="1.2"/>
-        <text x="110" y="78" text-anchor="middle" fill="#52555C" font-family="JetBrains Mono, monospace" font-size="8.5">PONTEIRA PVC + PORTA-ETIQUETA</text>
+        <line x1="150" y1="32" x2="186" y2="32" stroke="#15171A" stroke-width="1.4"/>
+        <line x1="150" y1="42" x2="176" y2="42" stroke="#565C65" stroke-width="1.2"/>
+        <text x="110" y="78" text-anchor="middle" fill="#565C65" font-family="JetBrains Mono, monospace" font-size="8.5">PONTEIRA PVC + PORTA-ETIQUETA</text>
       </svg>`,
   };
 
   // ============================================================
-  // 5. CATÁLOGO DE 8 PRODUTOS (100% GANCHO DE PAINEL CANALETADO)
+  // 5. CATÁLOGO DE PRODUTOS (PREÇOS ALINHADOS AO ATACADO EM SP)
   // ============================================================
   const PRODUCTS = [
     {
@@ -377,12 +350,13 @@
       badge: "Ø 4,76 MM · MAIS VENDIDO",
       name: "Gancho Simples Padrão",
       use: "Capinhas, cabos, papelaria e encartelados (3–5 kg)",
+      keywords: "simples padrao 4.76mm 4,76mm celular capinha cabo papelaria blister",
       svg: PRODUCT_SVGS.simplesPadrao,
       sizes: [
-        { label: "5 cm", min: 1.10, max: 1.45 },
-        { label: "10 cm", min: 1.25, max: 1.65 },
-        { label: "15 cm", min: 1.40, max: 1.85 },
-        { label: "20 cm", min: 1.60, max: 2.10 },
+        { label: "5 cm", min: 1.05, max: 1.40 },
+        { label: "10 cm", min: 1.20, max: 1.60 },
+        { label: "15 cm", min: 1.35, max: 1.80 },
+        { label: "20 cm", min: 1.55, max: 2.10 },
         { label: "25 cm", min: 1.85, max: 2.40 },
         { label: "30 cm", min: 2.15, max: 2.80 },
       ],
@@ -396,7 +370,8 @@
       category: "simples",
       badge: "Ø 3,8–4,0 MM · ECONÔMICO",
       name: "Gancho Simples Leve",
-      use: "Bijuterias, acessórios leves e alto volume (até 2,5 kg)",
+      use: "Bijuterias, miudezas e acessórios leves (até 2,5 kg)",
+      keywords: "leve fino 3.8mm 4mm bijuteria acessorio barato economico",
       svg: PRODUCT_SVGS.simplesLeve,
       sizes: [
         { label: "5 cm", min: 0.85, max: 1.15 },
@@ -415,6 +390,7 @@
       badge: "Ø 5,0–6,0 MM · PESADO",
       name: "Gancho Reforçado Grosso",
       use: "Ferramentas, ferragens, autopeças e pet shop (8–12 kg)",
+      keywords: "reforcado grosso 6mm 5mm ferramenta ferragem autopeca pet shop pesado",
       svg: PRODUCT_SVGS.reforcado6mm,
       sizes: [
         { label: "10 cm", min: 2.60, max: 3.40 },
@@ -431,16 +407,17 @@
     {
       id: "duplo-etiqueta",
       category: "exposicao",
-      badge: "Ø 4,76 MM · C/ VISOR",
+      badge: "Ø 4,76 MM · PORTA-PREÇO",
       name: "Gancho Duplo c/ Porta-Preço",
       use: "Exposição com etiqueta de preço e código visível (4–6 kg)",
+      keywords: "duplo porta preco etiqueta blister farmacia celular papelaria visor",
       svg: PRODUCT_SVGS.duploEtiqueta,
       sizes: [
-        { label: "10 cm", min: 2.90, max: 3.80 },
-        { label: "15 cm", min: 3.30, max: 4.30 },
-        { label: "20 cm", min: 3.70, max: 4.80 },
-        { label: "25 cm", min: 4.10, max: 5.30 },
-        { label: "30 cm", min: 4.60, max: 5.90 },
+        { label: "10 cm", min: 3.40, max: 4.50 },
+        { label: "15 cm", min: 3.90, max: 5.20 },
+        { label: "20 cm", min: 4.30, max: 5.80 },
+        { label: "25 cm", min: 4.70, max: 6.20 },
+        { label: "30 cm", min: 5.10, max: 6.70 },
       ],
       defaultSize: "15 cm",
       finishes: ["Zincado", "Branco Epóxi", "Preto Epóxi", "Cromado"],
@@ -452,7 +429,8 @@
       category: "exposicao",
       badge: "MODA & BOLSAS · 8–10 KG",
       name: "Gancho RT Reto / Inclinado",
-      use: "Cabides de frente, roupas, bolsas e esportivos",
+      use: "Cabides de frente, roupas, bolsas e artigos esportivos",
+      keywords: "rt cabideiro roupa moda bolsa reto inclinado pino",
       svg: PRODUCT_SVGS.rtCabideiro,
       sizes: [
         { label: "RT Reto 30 cm", min: 11.50, max: 15.00 },
@@ -471,6 +449,7 @@
       badge: "ESCALONADO · 6–9 KG",
       name: "Gancho Cascata (Esferas)",
       use: "Exposição frontal em degraus p/ vestuário e mochilas",
+      keywords: "cascata esfera bolinha roupa vestuario mochila moda",
       svg: PRODUCT_SVGS.cascataEsferas,
       sizes: [
         { label: "6 Esferas (30 cm)", min: 12.50, max: 16.50 },
@@ -488,6 +467,7 @@
       badge: "ANTIFURTO · SEGURANÇA",
       name: "Trava Stop Lock & Chave",
       use: "Trava blisters contra furtos em lojas de celular e cosméticos",
+      keywords: "trava stop lock antifurto seguranca chave magnetica celular",
       svg: PRODUCT_SVGS.stopLock,
       sizes: [
         { label: "Trava Ø 4,5–5 mm", min: 2.40, max: 3.20 },
@@ -505,6 +485,7 @@
       badge: "PROTEÇÃO & REPOSIÇÃO",
       name: "Ponteira PVC & Porta-Etiqueta",
       use: "Protege a ponta do arame e repõe visores de preço",
+      keywords: "ponteira pvc protecao tampa borracha porta etiqueta cristal visor",
       svg: PRODUCT_SVGS.ponteiraPvc,
       sizes: [
         { label: "Ponteira PVC Ø 4–5 mm", min: 0.24, max: 0.36 },
@@ -519,11 +500,18 @@
   ];
 
   // ============================================================
-  // 6. ESTADO DO CATÁLOGO E CARRINHO (COM CHAVE DEDICADA)
+  // 6. ESTADO GLOBAL, ABAS PRINCIPAIS E CARRINHO
   // ============================================================
   const CART_STORAGE_KEY = "sp_ganchos_canaletado_cart_v1";
+  const VALID_TABS = ["catalogo", "simulador", "guia", "orcamento"];
+
+  let activeTab = "catalogo";
+  let activeGuideTab = "kits";
   let activeCategory = "todos";
+  let searchQuery = "";
   let globalPack = 100;
+  let activeModalProductId = null;
+
   const cardState = {};
 
   function getValidPackOptions(product, sizeLabel) {
@@ -606,7 +594,6 @@
   }
 
   let cart = loadCart();
-  let isQuoteSectionVisible = false;
   let isSubmitting = false;
   let lastSummaryText = "";
   let toastTimer = null;
@@ -712,217 +699,194 @@
   }
 
   // ============================================================
-  // 7. HERO — PRANCHA TÉCNICA INTERATIVA
+  // 7. SISTEMA DE ABAS PRINCIPAIS + SUB-ABAS DO GUIA
   // ============================================================
-  const heroProfileCode = document.getElementById("heroProfileCode");
-  const heroProfileSpec = document.getElementById("heroProfileSpec");
-  const heroSvgMount = document.getElementById("heroSvgMount");
-  const heroProfileSwitch = document.getElementById("heroProfileSwitch");
+  const desktopTabs = document.getElementById("desktopTabs");
+  const mobileTabs = document.getElementById("mobileTabs");
+  const guideSubTabs = document.getElementById("guideSubTabs");
 
-  function renderHeroProfile(key) {
-    const data = HERO_PROFILE_DATA[key] || HERO_PROFILE_DATA.simples;
-    heroProfileCode.textContent = data.code;
-    heroProfileSpec.textContent = data.spec;
-    heroSvgMount.innerHTML = data.svg;
-    heroProfileSwitch.querySelectorAll("[data-hero-profile]").forEach((btn) => {
-      const active = btn.dataset.heroProfile === key;
-      btn.classList.toggle("active", active);
-      btn.setAttribute("aria-pressed", String(active));
+  function setActiveTab(tabKey, { updateHash = true, scrollTop = true } = {}) {
+    const target = VALID_TABS.includes(tabKey) ? tabKey : "catalogo";
+    activeTab = target;
+
+    document.querySelectorAll("[data-app-tab]").forEach((btn) => {
+      const isMatch = btn.dataset.appTab === target;
+      btn.classList.toggle("active", isMatch);
+      btn.setAttribute("aria-selected", String(isMatch));
     });
+
+    document.querySelectorAll("[data-view]").forEach((panel) => {
+      const isMatch = panel.dataset.view === target;
+      panel.hidden = !isMatch;
+      panel.classList.toggle("active", isMatch);
+    });
+
+    if (updateHash && window.location.hash !== `#${target}`) {
+      try {
+        history.replaceState(null, "", `#${target}`);
+      } catch {
+        // Ignora ambientes restritos
+      }
+    }
+
+    if (scrollTop) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
   }
 
-  heroProfileSwitch.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-hero-profile]");
+  function handleTabBarClick(e) {
+    const btn = e.target.closest("[data-app-tab]");
     if (!btn) return;
-    renderHeroProfile(btn.dataset.heroProfile);
+    setActiveTab(btn.dataset.appTab);
+  }
+
+  function handleTabBarKeydown(e, container) {
+    const tabs = Array.from(container.querySelectorAll("[data-app-tab]"));
+    const idx = tabs.indexOf(document.activeElement);
+    if (idx === -1) return;
+    let next = -1;
+    if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+    if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+    if (e.key === "Home") next = 0;
+    if (e.key === "End") next = tabs.length - 1;
+    if (next !== -1) {
+      e.preventDefault();
+      tabs[next].focus();
+      setActiveTab(tabs[next].dataset.appTab);
+    }
+  }
+
+  desktopTabs.addEventListener("click", handleTabBarClick);
+  mobileTabs.addEventListener("click", handleTabBarClick);
+  desktopTabs.addEventListener("keydown", (e) => handleTabBarKeydown(e, desktopTabs));
+  mobileTabs.addEventListener("keydown", (e) => handleTabBarKeydown(e, mobileTabs));
+
+  document.addEventListener("click", (e) => {
+    const jump = e.target.closest("[data-go-tab]");
+    if (!jump) return;
+    const targetTab = jump.dataset.goTab;
+    const subTab = jump.dataset.goGuideTab;
+    setActiveTab(targetTab);
+    if (targetTab === "guia" && subTab) {
+      setGuideTab(subTab);
+    }
   });
 
-  const heroCompareBitolasLink = document.getElementById("heroCompareBitolasLink");
-  if (heroCompareBitolasLink) {
-    heroCompareBitolasLink.addEventListener("click", () => {
-      setBenchTab("bitolas");
+  function setGuideTab(tabKey) {
+    activeGuideTab = tabKey;
+    guideSubTabs.querySelectorAll("[data-guide-tab]").forEach((btn) => {
+      const active = btn.dataset.guideTab === tabKey;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+    ["kits", "bitolas", "faq"].forEach((key) => {
+      const panel = document.getElementById(`guide-panel-${key}`);
+      if (panel) panel.hidden = key !== tabKey;
     });
   }
 
+  guideSubTabs.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-guide-tab]");
+    if (!btn) return;
+    setGuideTab(btn.dataset.guideTab);
+  });
+
+  window.addEventListener("hashchange", () => {
+    const hash = window.location.hash.replace("#", "").toLowerCase();
+    if (VALID_TABS.includes(hash) && hash !== activeTab) {
+      setActiveTab(hash, { updateHash: false });
+    }
+  });
+
   // ============================================================
-  // 8. CATÁLOGO COMPACTO (GRID 4 COLUNAS)
+  // 8. CATÁLOGO LIMPO + BUSCA + CONFIGURADOR RÁPIDO (SHEET)
   // ============================================================
   const catalogGrid = document.getElementById("catalogGrid");
+  const catalogEmptyState = document.getElementById("catalogEmptyState");
+  const catalogMetaText = document.getElementById("catalogMetaText");
+  const catalogSearch = document.getElementById("catalogSearch");
+  const resetSearchBtn = document.getElementById("resetSearchBtn");
   const categoryTabs = document.getElementById("categoryTabs");
   const globalPackSwitch = document.getElementById("globalPackSwitch");
-
-  function formatPackLabel(qty) {
-    return qty === 1 ? "Unitário (1 un.)" : `Pacote ${qty} un.`;
-  }
 
   function syncGlobalPackHighlight() {
     globalPackSwitch.querySelectorAll("[data-global-pack]").forEach((b) => {
       const targetPack = clampQty(b.dataset.globalPack, 100);
-      const allMatch = PRODUCTS.every((prod) => {
-        const st = cardState[prod.id];
-        const validPacks = getValidPackOptions(prod, st.size);
-        return st.qty === pickClosestPack(validPacks, targetPack);
-      });
-      b.classList.toggle("active", allMatch);
-      b.setAttribute("aria-pressed", String(allMatch));
+      const isMatch = targetPack === globalPack;
+      b.classList.toggle("active", isMatch);
+      b.setAttribute("aria-pressed", String(isMatch));
     });
   }
 
-  function updateProductCard(cardEl, prod) {
-    const st = cardState[prod.id];
-    const validFinishes = getValidFinishes(prod, st.size);
-    if (!validFinishes.includes(st.finish)) {
-      st.finish = validFinishes[0];
-    }
-    const validPacks = getValidPackOptions(prod, st.size);
-    if (!validPacks.includes(st.qty)) {
-      st.qty = pickClosestPack(validPacks, st.qty);
-    }
-
-    const finishSel = cardEl.querySelector('[data-card-field="finish"]');
-    if (finishSel) {
-      const currentOpts = Array.from(finishSel.options).map((o) => o.value);
-      const finishesChanged =
-        currentOpts.length !== validFinishes.length ||
-        currentOpts.some((v, idx) => v !== validFinishes[idx]);
-      if (finishesChanged) {
-        finishSel.innerHTML = validFinishes
-          .map(
-            (f) =>
-              `<option value="${escapeHtml(f)}" ${f === st.finish ? "selected" : ""}>${escapeHtml(f)}</option>`
-          )
-          .join("");
-      }
-      finishSel.value = st.finish;
-    }
-
-    const packSel = cardEl.querySelector('[data-card-field="qty"]');
-    if (packSel) {
-      const currentPacks = Array.from(packSel.options).map((o) => Number(o.value));
-      const packsChanged =
-        currentPacks.length !== validPacks.length ||
-        currentPacks.some((v, idx) => v !== validPacks[idx]);
-      if (packsChanged) {
-        packSel.innerHTML = validPacks
-          .map(
-            (q) =>
-              `<option value="${q}" ${q === st.qty ? "selected" : ""}>${escapeHtml(formatPackLabel(q))}</option>`
-          )
-          .join("");
-      }
-      packSel.value = String(st.qty);
-    }
-
-    const price = calcItemPricing(prod, st.size, st.finish, st.qty);
-    const savingsHtml =
-      price.discountPct > 0
-        ? `<span class="price-savings">-${price.discountPct}% atacado</span>`
-        : `<span class="mono-label">varejo</span>`;
-
-    const priceBox = cardEl.querySelector(".card-price-box");
-    if (priceBox) {
-      priceBox.innerHTML = `
-        <div class="price-main-row">
-          <span class="price-unit">${formatUnitRange(price.unitMin, price.unitMax)}</span>
-          ${savingsHtml}
-        </div>
-        <span class="price-total">
-          Lote (${st.qty} un.): <strong>${formatBRL(price.totalMin, 0)} – ${formatBRL(price.totalMax, 0)}</strong>
-        </span>`;
-    }
-
-    const addBtn = cardEl.querySelector("[data-add-product]");
-    if (addBtn) {
-      addBtn.textContent = `+ Adicionar ${st.qty === 1 ? "1 un." : `${st.qty} un.`}`;
-    }
-  }
-
   function renderCatalog() {
-    const filtered =
-      activeCategory === "todos"
-        ? PRODUCTS
-        : PRODUCTS.filter((p) => p.category === activeCategory);
+    const q = normalizeText(searchQuery.trim());
+    const filtered = PRODUCTS.filter((prod) => {
+      const catMatch = activeCategory === "todos" || prod.category === activeCategory;
+      if (!catMatch) return false;
+      if (!q) return true;
+      const haystack = normalizeText(`${prod.name} ${prod.use} ${prod.badge} ${prod.keywords || ""}`);
+      return haystack.includes(q);
+    });
+
+    catalogEmptyState.hidden = filtered.length > 0;
+    catalogGrid.hidden = filtered.length === 0;
+    catalogMetaText.textContent =
+      filtered.length === PRODUCTS.length
+        ? "Referência de atacado em SP · Clique no produto para escolher medida e cor"
+        : `Mostrando ${filtered.length} de ${PRODUCTS.length} modelos · Clique para configurar`;
 
     catalogGrid.innerHTML = filtered
       .map((prod) => {
         const st = cardState[prod.id];
         const validFinishes = getValidFinishes(prod, st.size);
-        if (!validFinishes.includes(st.finish)) {
-          st.finish = validFinishes[0];
-        }
+        if (!validFinishes.includes(st.finish)) st.finish = validFinishes[0];
         const validPacks = getValidPackOptions(prod, st.size);
-        if (!validPacks.includes(st.qty)) {
-          st.qty = pickClosestPack(validPacks, st.qty);
-        }
+        if (!validPacks.includes(st.qty) && st.qty <= 1) st.qty = validPacks[0];
+
         const price = calcItemPricing(prod, st.size, st.finish, st.qty);
-        const savingsHtml =
+        const discountHtml =
           price.discountPct > 0
-            ? `<span class="price-savings">-${price.discountPct}% atacado</span>`
-            : `<span class="mono-label">varejo</span>`;
+            ? `<span class="card-discount-pill">-${price.discountPct}%</span>`
+            : "";
 
         return `
           <article class="product-card" data-product-id="${escapeHtml(prod.id)}">
-            <div class="card-visual">
-              <span class="card-tag">${escapeHtml(prod.badge)}</span>
-              ${prod.svg}
-            </div>
+            <button type="button" class="card-preview-trigger" data-open-config="${escapeHtml(prod.id)}" aria-label="Configurar ${escapeHtml(prod.name)}">
+              <div class="card-visual-top">
+                <span class="card-tag">${escapeHtml(prod.badge)}</span>
+                ${discountHtml}
+              </div>
+              <div class="card-svg-wrap">${prod.svg}</div>
+            </button>
+
             <div class="card-body">
-              <div class="card-title-row">
+              <div class="card-heading">
                 <h3>${escapeHtml(prod.name)}</h3>
                 <p class="card-use">${escapeHtml(prod.use)}</p>
               </div>
 
-              <div class="card-selectors">
-                <div class="card-select-group">
-                  <label for="size-${escapeHtml(prod.id)}">Medida / Tipo</label>
-                  <select id="size-${escapeHtml(prod.id)}" data-card-field="size">
-                    ${prod.sizes
-                      .map(
-                        (s) =>
-                          `<option value="${escapeHtml(s.label)}" ${s.label === st.size ? "selected" : ""}>${escapeHtml(s.label)}</option>`
-                      )
-                      .join("")}
-                  </select>
-                </div>
-
-                <div class="card-select-group">
-                  <label for="finish-${escapeHtml(prod.id)}">Acabamento</label>
-                  <select id="finish-${escapeHtml(prod.id)}" data-card-field="finish">
-                    ${validFinishes
-                      .map(
-                        (f) =>
-                          `<option value="${escapeHtml(f)}" ${f === st.finish ? "selected" : ""}>${escapeHtml(f)}</option>`
-                      )
-                      .join("")}
-                  </select>
-                </div>
-
-                <div class="card-select-group full">
-                  <label for="pack-${escapeHtml(prod.id)}">Quantidade / Lote</label>
-                  <select id="pack-${escapeHtml(prod.id)}" data-card-field="qty">
-                    ${validPacks
-                      .map(
-                        (q) =>
-                          `<option value="${q}" ${q === st.qty ? "selected" : ""}>${escapeHtml(formatPackLabel(q))}</option>`
-                      )
-                      .join("")}
-                  </select>
-                </div>
-              </div>
-
-              <div class="card-price-box">
-                <div class="price-main-row">
-                  <span class="price-unit">${formatUnitRange(price.unitMin, price.unitMax)}</span>
-                  ${savingsHtml}
-                </div>
-                <span class="price-total">
-                  Lote (${st.qty} un.): <strong>${formatBRL(price.totalMin, 0)} – ${formatBRL(price.totalMax, 0)}</strong>
+              <div class="card-selected-summary">
+                <span class="summary-chip">${escapeHtml(st.size)}</span>
+                <span class="summary-chip">
+                  <span class="swatch-dot" style="${getSwatchStyle(st.finish)}" aria-hidden="true"></span>
+                  ${escapeHtml(st.finish)}
                 </span>
+                <span class="summary-chip">${st.qty} un.</span>
               </div>
 
-              <button type="button" class="btn btn-primary card-add-btn" data-add-product="${escapeHtml(prod.id)}">
-                + Adicionar ${st.qty === 1 ? "1 un." : `${st.qty} un.`}
-              </button>
+              <div class="card-price-row">
+                <span class="price-unit">${formatUnitRange(price.unitMin, price.unitMax)}</span>
+                <span class="price-lot">Lote: <strong>${formatBRL(price.totalMin, 0)}–${formatBRL(price.totalMax, 0)}</strong></span>
+              </div>
+
+              <div class="card-actions">
+                <button type="button" class="btn btn-secondary" data-open-config="${escapeHtml(prod.id)}">
+                  Configurar
+                </button>
+                <button type="button" class="btn btn-primary" data-quick-add="${escapeHtml(prod.id)}">
+                  + Adicionar (${st.qty})
+                </button>
+              </div>
             </div>
           </article>`;
       })
@@ -939,7 +903,24 @@
       t.setAttribute("aria-pressed", String(active));
     });
     renderCatalog();
-    catalogGrid.scrollLeft = 0;
+  });
+
+  catalogSearch.addEventListener("input", () => {
+    searchQuery = catalogSearch.value;
+    renderCatalog();
+  });
+
+  resetSearchBtn.addEventListener("click", () => {
+    searchQuery = "";
+    catalogSearch.value = "";
+    activeCategory = "todos";
+    categoryTabs.querySelectorAll("[data-category]").forEach((t) => {
+      const active = t.dataset.category === "todos";
+      t.classList.toggle("active", active);
+      t.setAttribute("aria-pressed", String(active));
+    });
+    renderCatalog();
+    catalogSearch.focus();
   });
 
   globalPackSwitch.addEventListener("click", (e) => {
@@ -952,43 +933,183 @@
       st.qty = pickClosestPack(validPacks, globalPack);
     });
     syncGlobalPackHighlight();
-    catalogGrid.querySelectorAll("[data-product-id]").forEach((cardEl) => {
-      const prod = PRODUCTS.find((p) => p.id === cardEl.dataset.productId);
-      if (prod) updateProductCard(cardEl, prod);
-    });
-  });
-
-  catalogGrid.addEventListener("change", (e) => {
-    const select = e.target.closest("[data-card-field]");
-    if (!select) return;
-    const card = select.closest("[data-product-id]");
-    if (!card) return;
-    const prodId = card.dataset.productId;
-    const prod = PRODUCTS.find((p) => p.id === prodId);
-    if (!prod) return;
-    const field = select.dataset.cardField;
-    if (field === "qty") {
-      cardState[prodId].qty = clampQty(select.value, prod.defaultPack);
-      syncGlobalPackHighlight();
-    } else if (field === "size") {
-      cardState[prodId].size = select.value;
-      const validPacks = getValidPackOptions(prod, select.value);
-      cardState[prodId].qty = pickClosestPack(validPacks, cardState[prodId].qty);
-      const validFinishes = getValidFinishes(prod, select.value);
-      if (!validFinishes.includes(cardState[prodId].finish)) {
-        cardState[prodId].finish = validFinishes[0];
-      }
-      syncGlobalPackHighlight();
-    } else if (field === "finish") {
-      cardState[prodId].finish = select.value;
-    }
-    updateProductCard(card, prod);
+    renderCatalog();
   });
 
   catalogGrid.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-add-product]");
-    if (!btn) return;
-    const prod = PRODUCTS.find((p) => p.id === btn.dataset.addProduct);
+    const configTrigger = e.target.closest("[data-open-config]");
+    if (configTrigger) {
+      openProductModal(configTrigger.dataset.openConfig, configTrigger);
+      return;
+    }
+    const quickAddBtn = e.target.closest("[data-quick-add]");
+    if (quickAddBtn) {
+      const prod = PRODUCTS.find((p) => p.id === quickAddBtn.dataset.quickAdd);
+      if (!prod) return;
+      const st = cardState[prod.id];
+      const price = calcItemPricing(prod, st.size, st.finish, st.qty);
+      addToCart({
+        key: `${prod.id}|${st.size}|${st.finish}`,
+        productId: prod.id,
+        name: prod.name,
+        details: `${st.size} · ${st.finish}`,
+        qty: st.qty,
+        unitMin: price.unitMin,
+        unitMax: price.unitMax,
+      });
+
+      const originalText = quickAddBtn.textContent;
+      quickAddBtn.textContent = "✓ Adicionado";
+      quickAddBtn.classList.add("added-flash");
+      setTimeout(() => {
+        if (document.body.contains(quickAddBtn)) {
+          quickAddBtn.textContent = originalText;
+          quickAddBtn.classList.remove("added-flash");
+        }
+      }, 950);
+
+      showToast(`${st.qty}x ${prod.name} (${st.size}) adicionado!`);
+    }
+  });
+
+  // Configurador Rápido (Modal / Sheet)
+  const productModal = document.getElementById("productModal");
+  const closeProductModalBtn = document.getElementById("closeProductModalBtn");
+  const productModalBadge = document.getElementById("productModalBadge");
+  const productModalTitle = document.getElementById("productModalTitle");
+  const productModalSvg = document.getElementById("productModalSvg");
+  const productModalUse = document.getElementById("productModalUse");
+  const modalSizeOptions = document.getElementById("modalSizeOptions");
+  const modalFinishOptions = document.getElementById("modalFinishOptions");
+  const modalPackOptions = document.getElementById("modalPackOptions");
+  const modalCustomQty = document.getElementById("modalCustomQty");
+  const productModalPrice = document.getElementById("productModalPrice");
+  const modalAddToCartBtn = document.getElementById("modalAddToCartBtn");
+
+  function renderProductModal() {
+    const prod = PRODUCTS.find((p) => p.id === activeModalProductId);
+    if (!prod) return;
+    const st = cardState[prod.id];
+
+    const validFinishes = getValidFinishes(prod, st.size);
+    if (!validFinishes.includes(st.finish)) st.finish = validFinishes[0];
+    const validPacks = getValidPackOptions(prod, st.size);
+
+    productModalBadge.textContent = prod.badge;
+    productModalTitle.textContent = prod.name;
+    productModalSvg.innerHTML = prod.svg;
+    productModalUse.textContent = prod.use;
+
+    modalSizeOptions.innerHTML = prod.sizes
+      .map(
+        (s) => `
+          <button type="button" class="opt-pill ${s.label === st.size ? "active" : ""}" data-modal-size="${escapeHtml(s.label)}" aria-pressed="${s.label === st.size}">
+            ${escapeHtml(s.label)}
+          </button>`
+      )
+      .join("");
+
+    modalFinishOptions.innerHTML = validFinishes
+      .map(
+        (f) => `
+          <button type="button" class="opt-pill ${f === st.finish ? "active" : ""}" data-modal-finish="${escapeHtml(f)}" aria-pressed="${f === st.finish}">
+            <span class="swatch-dot" style="${getSwatchStyle(f)}" aria-hidden="true"></span>
+            <span>${escapeHtml(f)}</span>
+          </button>`
+      )
+      .join("");
+
+    modalPackOptions.innerHTML = validPacks
+      .map((q) => {
+        const tierPrice = calcItemPricing(prod, st.size, st.finish, q);
+        const label = q === 1 ? "Unitário" : `${q} un.`;
+        const off = tierPrice.discountPct > 0 ? `<span class="tier-off">-${tierPrice.discountPct}%</span>` : "";
+        return `
+          <button type="button" class="tier-btn ${q === st.qty ? "active" : ""}" data-modal-qty="${q}" aria-pressed="${q === st.qty}">
+            <div class="tier-btn-top">
+              <span>${label}</span>
+              ${off}
+            </div>
+            <span class="tier-unit">${formatUnitRange(tierPrice.unitMin, tierPrice.unitMax)}</span>
+          </button>`;
+      })
+      .join("");
+
+    modalCustomQty.value = String(st.qty);
+
+    const activePrice = calcItemPricing(prod, st.size, st.finish, st.qty);
+    productModalPrice.innerHTML = `
+      <strong>${formatBRL(activePrice.totalMin, 0)} – ${formatBRL(activePrice.totalMax, 0)}</strong>
+      <span>${st.qty} un. × ${formatUnitRange(activePrice.unitMin, activePrice.unitMax)}${activePrice.discountPct > 0 ? ` (-${activePrice.discountPct}%)` : ""}</span>`;
+    modalAddToCartBtn.textContent = `+ Adicionar ${st.qty} un. à lista`;
+  }
+
+  function openProductModal(prodId, triggerEl) {
+    const prod = PRODUCTS.find((p) => p.id === prodId);
+    if (!prod) return;
+    activeModalProductId = prodId;
+    lastFocusedBeforeOverlay = triggerEl || document.activeElement;
+    renderProductModal();
+    productModal.hidden = false;
+    document.body.classList.add("scroll-locked");
+    closeProductModalBtn.focus();
+  }
+
+  function closeProductModal() {
+    productModal.hidden = true;
+    activeModalProductId = null;
+    if (cartDrawer.hidden && successModal.hidden) {
+      document.body.classList.remove("scroll-locked");
+    }
+    renderCatalog();
+    if (lastFocusedBeforeOverlay && typeof lastFocusedBeforeOverlay.focus === "function") {
+      lastFocusedBeforeOverlay.focus();
+    }
+  }
+
+  modalSizeOptions.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-modal-size]");
+    if (!btn || !activeModalProductId) return;
+    const prod = PRODUCTS.find((p) => p.id === activeModalProductId);
+    if (!prod) return;
+    const nextSize = btn.dataset.modalSize;
+    cardState[prod.id].size = nextSize;
+    const validPacks = getValidPackOptions(prod, nextSize);
+    if (!validPacks.includes(cardState[prod.id].qty)) {
+      cardState[prod.id].qty = pickClosestPack(validPacks, cardState[prod.id].qty);
+    }
+    renderProductModal();
+  });
+
+  modalFinishOptions.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-modal-finish]");
+    if (!btn || !activeModalProductId) return;
+    cardState[activeModalProductId].finish = btn.dataset.modalFinish;
+    renderProductModal();
+  });
+
+  modalPackOptions.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-modal-qty]");
+    if (!btn || !activeModalProductId) return;
+    cardState[activeModalProductId].qty = clampQty(btn.dataset.modalQty, 1);
+    renderProductModal();
+  });
+
+  modalCustomQty.addEventListener("input", () => {
+    if (!activeModalProductId) return;
+    const val = parseInt(modalCustomQty.value, 10);
+    if (!Number.isFinite(val) || val < 1) return;
+    cardState[activeModalProductId].qty = clampQty(val, 1);
+    renderProductModal();
+  });
+
+  modalCustomQty.addEventListener("blur", () => {
+    if (!activeModalProductId) return;
+    modalCustomQty.value = String(cardState[activeModalProductId].qty);
+  });
+
+  modalAddToCartBtn.addEventListener("click", () => {
+    const prod = PRODUCTS.find((p) => p.id === activeModalProductId);
     if (!prod) return;
     const st = cardState[prod.id];
     const price = calcItemPricing(prod, st.size, st.finish, st.qty);
@@ -1002,52 +1123,16 @@
       unitMax: price.unitMax,
     });
     showToast(`${st.qty}x ${prod.name} (${st.size}) adicionado à lista!`);
+    closeProductModal();
+  });
+
+  closeProductModalBtn.addEventListener("click", closeProductModal);
+  productModal.addEventListener("click", (e) => {
+    if (e.target === productModal) closeProductModal();
   });
 
   // ============================================================
-  // 9. BANCADA TÉCNICA (2 ABAS LIMPAS + TECLADO)
-  // ============================================================
-  const benchTabs = document.getElementById("benchTabs");
-  const benchPanels = {
-    simulador: document.getElementById("panel-simulador"),
-    bitolas: document.getElementById("panel-bitolas"),
-  };
-
-  function setBenchTab(tabKey) {
-    benchTabs.querySelectorAll("[data-bench-tab]").forEach((btn) => {
-      const active = btn.dataset.benchTab === tabKey;
-      btn.classList.toggle("active", active);
-      btn.setAttribute("aria-selected", String(active));
-    });
-    Object.entries(benchPanels).forEach(([key, panel]) => {
-      panel.hidden = key !== tabKey;
-    });
-  }
-
-  benchTabs.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-bench-tab]");
-    if (!btn) return;
-    setBenchTab(btn.dataset.benchTab);
-  });
-
-  benchTabs.addEventListener("keydown", (e) => {
-    const tabs = Array.from(benchTabs.querySelectorAll("[data-bench-tab]"));
-    const idx = tabs.indexOf(document.activeElement);
-    if (idx === -1) return;
-    let next = -1;
-    if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
-    if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
-    if (e.key === "Home") next = 0;
-    if (e.key === "End") next = tabs.length - 1;
-    if (next !== -1) {
-      e.preventDefault();
-      tabs[next].focus();
-      setBenchTab(tabs[next].dataset.benchTab);
-    }
-  });
-
-  // ============================================================
-  // 10. SIMULADOR DE PAINEL CANALETADO & LOTE
+  // 9. SIMULADOR DE PAINEL CANALETADO
   // ============================================================
   const panelPresetGroup = document.getElementById("panelPresetGroup");
   const panelWidthRange = document.getElementById("panelWidthRange");
@@ -1065,13 +1150,14 @@
   const simHookFinish = document.getElementById("simHookFinish");
   const simAddStopLock = document.getElementById("simAddStopLock");
   const simAddPonteira = document.getElementById("simAddPonteira");
+  const simSmartTip = document.getElementById("simSmartTip");
   const simBadgeDims = document.getElementById("simBadgeDims");
   const simSvgMount = document.getElementById("simSvgMount");
   const simMetricsGrid = document.getElementById("simMetricsGrid");
   const simEstimateNote = document.getElementById("simEstimateNote");
   const addSimToCartBtn = document.getElementById("addSimToCartBtn");
 
-  let simState = {
+  const simState = {
     widthM: 2.44,
     heightM: 1.22,
     cardWcm: 10,
@@ -1106,12 +1192,10 @@
     const wCm = Math.round(simState.widthM * 100);
     const hCm = Math.round(simState.heightM * 100);
 
-    // Folga lateral de 2cm entre embalagens + margens laterais de 4cm
     const usableW = Math.max(20, wCm - 8);
     const pitchX = simState.cardWcm + 2;
     const cols = Math.max(1, Math.floor(usableW / pitchX));
 
-    // Canaletas a cada 10cm no painel canaletado padrão
     const totalGrooves = Math.max(2, Math.floor((hCm - 10) / 10));
     const grooveStep = Math.max(1, Math.ceil((simState.cardHcm + 2) / 10));
     const rows = Math.max(1, Math.floor(totalGrooves / grooveStep));
@@ -1121,10 +1205,10 @@
     const prod = PRODUCTS.find((p) => p.id === simState.hookId) || PRODUCTS[0];
     const hookPrice = calcItemPricing(prod, simState.size, simState.finish, suggestedPack);
 
-    // Opcionais
     const lockProd = PRODUCTS.find((p) => p.id === "stop-lock");
     const pontProd = PRODUCTS.find((p) => p.id === "ponteira-pvc");
     const is6mm = prod.id === "reforcado-6mm";
+    const lengthCm = parseInt(simState.size, 10) || 15;
 
     let extraMin = 0;
     let extraMax = 0;
@@ -1142,24 +1226,27 @@
       extraMax += pp.totalMax;
     }
 
-    simState.lastResult = {
-      cols,
-      rows,
-      exactHooks,
-      suggestedPack,
-      prod,
-      hookPrice,
-      is6mm,
-    };
+    // Dica inteligente de engenharia do painel
+    if (is6mm || lengthCm >= 25) {
+      simSmartTip.innerHTML =
+        "<strong>Dica técnica:</strong> Para ganchos de 6 mm ou acima de 25 cm (maior efeito alavanca), utilize <strong>friso de alumínio</strong> nas canaletas do MDF para evitar que o rasgo lasque com o peso.";
+      simSmartTip.hidden = false;
+    } else if (prod.id === "simples-leve" && lengthCm >= 20) {
+      simSmartTip.innerHTML =
+        "<strong>Dica técnica:</strong> Em 20 cm, se os blisters forem pesados, prefira o <strong>Simples Padrão (4,76 mm)</strong> para a ponta não ceder.";
+      simSmartTip.hidden = false;
+    } else {
+      simSmartTip.hidden = true;
+    }
 
-    // Atualiza readouts
+    simState.lastResult = { cols, rows, exactHooks, suggestedPack, prod, hookPrice, is6mm };
+
     panelWidthReadout.textContent = formatMeters(simState.widthM);
     panelHeightReadout.textContent = formatMeters(simState.heightM);
     cardWidthReadout.textContent = `${simState.cardWcm} cm`;
     cardHeightReadout.textContent = `${simState.cardHcm} cm`;
     simBadgeDims.textContent = `${formatMeters(simState.widthM)} × ${formatMeters(simState.heightM)}`;
 
-    // Desenho SVG ao vivo do painel canaletado
     const svgW = 480;
     const svgH = 212;
     const maxDrawW = 412;
@@ -1174,15 +1261,13 @@
     const ox = (svgW - drawW) / 2;
     const oy = 26 + (maxDrawH - drawH) / 2;
 
-    // Linhas das canaletas (limitadas visualmente a 22 para nitidez)
     const visualGrooves = Math.min(22, totalGrooves);
     let groovesSvg = "";
     for (let g = 1; g <= visualGrooves; g += 1) {
       const gy = oy + (drawH / (visualGrooves + 1)) * g;
-      groovesSvg += `<line x1="${ox.toFixed(1)}" y1="${gy.toFixed(1)}" x2="${(ox + drawW).toFixed(1)}" y2="${gy.toFixed(1)}" stroke="#D4CCC0" stroke-width="1"/>`;
+      groovesSvg += `<line x1="${ox.toFixed(1)}" y1="${gy.toFixed(1)}" x2="${(ox + drawW).toFixed(1)}" y2="${gy.toFixed(1)}" stroke="#D8D2C6" stroke-width="1"/>`;
     }
 
-    // Pontos de ganchos (limita visualmente a 18x9 para nunca travar DOM em painéis gigantes)
     const drawCols = Math.min(cols, 18);
     const drawRows = Math.min(rows, 9);
     const cellW = drawW / drawCols;
@@ -1194,7 +1279,7 @@
       for (let c = 0; c < drawCols; c += 1) {
         const cx = ox + cellW * (c + 0.5);
         const cy = oy + cellH * (r + 0.32);
-        hooksSvg += `<rect x="${(cx - boxW / 2).toFixed(1)}" y="${(cy + 2).toFixed(1)}" width="${boxW.toFixed(1)}" height="${boxH.toFixed(1)}" rx="1" fill="#E7F0F3" stroke="#1F4E5F" stroke-width="0.8"/>`;
+        hooksSvg += `<rect x="${(cx - boxW / 2).toFixed(1)}" y="${(cy + 2).toFixed(1)}" width="${boxW.toFixed(1)}" height="${boxH.toFixed(1)}" rx="1" fill="#ECF4F6" stroke="#1F4E5F" stroke-width="0.8"/>`;
         hooksSvg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="2.2" fill="#C84B24"/>`;
       }
     }
@@ -1206,17 +1291,12 @@
 
     simSvgMount.innerHTML = `
       <svg viewBox="0 0 ${svgW} ${svgH}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simulação do painel canaletado de ${formatMeters(simState.widthM)} por ${formatMeters(simState.heightM)} comportando ${exactHooks} ganchos em ${cols} colunas e ${rows} fileiras">
-        <!-- Cota largura -->
-        <line x1="${ox.toFixed(1)}" y1="14" x2="${(ox + drawW).toFixed(1)}" y2="14" stroke="#52555C" stroke-width="1"/>
-        <text x="${(ox + drawW / 2).toFixed(1)}" y="11" text-anchor="middle" fill="#17181A" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">${formatMeters(simState.widthM)} (${cols} colunas)</text>
-
-        <!-- Chapa painel canaletado -->
-        <rect x="${ox.toFixed(1)}" y="${oy.toFixed(1)}" width="${drawW.toFixed(1)}" height="${drawH.toFixed(1)}" fill="#FAF8F4" stroke="#17181A" stroke-width="1.6"/>
+        <line x1="${ox.toFixed(1)}" y1="14" x2="${(ox + drawW).toFixed(1)}" y2="14" stroke="#565C65" stroke-width="1"/>
+        <text x="${(ox + drawW / 2).toFixed(1)}" y="11" text-anchor="middle" fill="#15171A" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">${formatMeters(simState.widthM)} (${cols} colunas)</text>
+        <rect x="${ox.toFixed(1)}" y="${oy.toFixed(1)}" width="${drawW.toFixed(1)}" height="${drawH.toFixed(1)}" fill="#FAF9F6" stroke="#15171A" stroke-width="1.6"/>
         ${groovesSvg}
         ${hooksSvg}
-
-        <!-- Legenda inferior -->
-        <text x="${(svgW / 2).toFixed(1)}" y="198" text-anchor="middle" fill="#52555C" font-family="JetBrains Mono, monospace" font-size="8.8">
+        <text x="${(svgW / 2).toFixed(1)}" y="198" text-anchor="middle" fill="#565C65" font-family="JetBrains Mono, monospace" font-size="8.8">
           ${rows} FILEIRAS ÚTEIS · ${exactHooks} GANCHOS EXATOS${scaleHint}
         </text>
       </svg>`;
@@ -1253,7 +1333,7 @@
       .filter(Boolean)
       .join(" + ");
 
-    simEstimateNote.innerHTML = `Lote pronto: <strong>${suggestedPack}x ${escapeHtml(prod.name)} ${escapeHtml(simState.size)} (${escapeHtml(simState.finish)})</strong>${extrasLabel ? ` + ${escapeHtml(extrasLabel)}` : ""}.`;
+    simEstimateNote.innerHTML = `Lote sugerido: <strong>${suggestedPack}x ${escapeHtml(prod.name)} ${escapeHtml(simState.size)} (${escapeHtml(simState.finish)})</strong>${extrasLabel ? ` + ${escapeHtml(extrasLabel)}` : ""}.`;
   }
 
   function updatePanelDim(axis, rawVal) {
@@ -1288,22 +1368,10 @@
     if (!panelWidthInput.value.trim()) panelWidthInput.value = String(simState.widthM);
     updatePanelDim("w", panelWidthInput.value);
   });
-  panelWidthInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      updatePanelDim("w", panelWidthInput.value);
-    }
-  });
   panelHeightRange.addEventListener("input", () => updatePanelDim("h", panelHeightRange.value));
   panelHeightInput.addEventListener("change", () => {
     if (!panelHeightInput.value.trim()) panelHeightInput.value = String(simState.heightM);
     updatePanelDim("h", panelHeightInput.value);
-  });
-  panelHeightInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      updatePanelDim("h", panelHeightInput.value);
-    }
   });
   cardWidthRange.addEventListener("input", () => {
     simState.cardWcm = clamp(parseInt(cardWidthRange.value, 10) || 10, 6, 24);
@@ -1393,12 +1461,38 @@
   });
 
   // ============================================================
-  // 11. GUIA DE BITOLAS (ALAVANCA REAL) & COMBOS PRONTOS
+  // 10. GUIA TÉCNICO: CORTE SVG, BITOLAS & KITS PRONTOS
   // ============================================================
+  const heroProfileCode = document.getElementById("heroProfileCode");
+  const heroProfileSpec = document.getElementById("heroProfileSpec");
+  const heroSvgMount = document.getElementById("heroSvgMount");
+  const heroProfileSwitch = document.getElementById("heroProfileSwitch");
+  const gaugeSelector = document.getElementById("gaugeSelector");
+  const gaugeDetailMount = document.getElementById("gaugeDetailMount");
+  const combosGrid = document.getElementById("combosGrid");
+
+  function renderHeroProfile(key) {
+    const data = HERO_PROFILE_DATA[key] || HERO_PROFILE_DATA.simples;
+    heroProfileCode.textContent = data.code;
+    heroProfileSpec.textContent = data.spec;
+    heroSvgMount.innerHTML = data.svg;
+    heroProfileSwitch.querySelectorAll("[data-hero-profile]").forEach((btn) => {
+      const active = btn.dataset.heroProfile === key;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+  }
+
+  heroProfileSwitch.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-hero-profile]");
+    if (!btn) return;
+    renderHeroProfile(btn.dataset.heroProfile);
+  });
+
   const GAUGE_DATA = {
     leve: {
       title: "Arame Leve Ø 3,8 – 4,0 mm",
-      desc: "Menor custo unitário para grandes volumes de produtos leves em encartelados plásticos ou papelão.",
+      desc: "Menor custo unitário para grandes volumes de produtos leves em cartelas plásticas ou papelão.",
       radius: 13,
       rows: [
         { len: "5 a 10 cm", load: "até 2,5 kg", use: "Bijuterias, lacinhos, pilhas" },
@@ -1427,15 +1521,20 @@
         { len: "20 cm", load: "até 10,0 kg", use: "Embalagens pesadas, peças" },
         { len: "25 a 30 cm", load: "até 8,0 kg", use: "Ferragens longas em estoque" },
       ],
-      tip: "Atenção ao painel: acima de 6 kg por gancho, use perfil de alumínio (inserto metálico) dentro da canaleta MDF para o rasgo não lascar.",
+      tip: "Atenção ao painel: acima de 6 kg por gancho, use friso de alumínio dentro da canaleta MDF para o rasgo não lascar.",
     },
   };
 
   const COMBOS = [
     {
       id: "combo-celulares",
-      title: "Combo Loja de Celulares + Antifurto",
-      summary: "100x Gancho Duplo c/ Porta-Preço 15cm (Branco) + 100x Trava Stop Lock + 1x Chave Magnética",
+      tag: "CELULARES & ACESSÓRIOS",
+      title: "Kit Loja de Celulares + Antifurto",
+      bullets: [
+        "100x Gancho Duplo c/ Porta-Preço 15 cm (Branco Epóxi)",
+        "100x Trava Stop Lock Ø 4,5–5 mm (Vermelho)",
+        "1x Chave Magnética Neodímio",
+      ],
       items: [
         { productId: "duplo-etiqueta", size: "15 cm", finish: "Branco Epóxi", qty: 100 },
         { productId: "stop-lock", size: "Trava Ø 4,5–5 mm", finish: "Vermelho (Padrão)", qty: 100 },
@@ -1444,8 +1543,13 @@
     },
     {
       id: "combo-variedades",
-      title: "Combo Variedades / Papelaria (150 un.)",
-      summary: "100x Gancho Simples Padrão 15cm + 50x Gancho Simples 20cm (Zincado) + 150x Ponteira PVC",
+      tag: "VARIEDADES & PAPELARIA",
+      title: "Kit Variedades / Papelaria (150 un.)",
+      bullets: [
+        "100x Gancho Simples Padrão 15 cm (Zincado)",
+        "50x Gancho Simples Padrão 20 cm (Zincado)",
+        "150x Ponteira PVC Ø 4–5 mm (Preto)",
+      ],
       items: [
         { productId: "simples-padrao", size: "15 cm", finish: "Zincado", qty: 100 },
         { productId: "simples-padrao", size: "20 cm", finish: "Zincado", qty: 50 },
@@ -1454,8 +1558,13 @@
     },
     {
       id: "combo-ferragens",
-      title: "Combo Ferragens / Pet Shop Reforçado",
-      summary: "50x Gancho Reforçado 6mm 15cm + 50x Reforçado 6mm 20cm (Preto) + 100x Ponteira PVC 6mm",
+      tag: "FERRAGENS & PET SHOP",
+      title: "Kit Carga Pesada Reforçado 6 mm",
+      bullets: [
+        "50x Gancho Reforçado 6 mm · 15 cm (Preto Epóxi)",
+        "50x Gancho Reforçado 6 mm · 20 cm (Preto Epóxi)",
+        "100x Ponteira PVC Ø 6 mm (Preto)",
+      ],
       items: [
         { productId: "reforcado-6mm", size: "15 cm", finish: "Preto Epóxi", qty: 50 },
         { productId: "reforcado-6mm", size: "20 cm", finish: "Preto Epóxi", qty: 50 },
@@ -1463,10 +1572,6 @@
       ],
     },
   ];
-
-  const gaugeSelector = document.getElementById("gaugeSelector");
-  const gaugeDetailMount = document.getElementById("gaugeDetailMount");
-  const combosGrid = document.getElementById("combosGrid");
 
   function renderGauge(key) {
     const g = GAUGE_DATA[key] || GAUGE_DATA.padrao;
@@ -1480,9 +1585,9 @@
       <div class="bitola-top">
         <div class="bitola-svg-box">
           <svg viewBox="0 0 96 86" fill="none" aria-hidden="true">
-            <circle cx="48" cy="38" r="${g.radius}" fill="#1F4E5F" fill-opacity="0.22" stroke="#17181A" stroke-width="2.2"/>
+            <circle cx="48" cy="38" r="${g.radius}" fill="#1F4E5F" fill-opacity="0.22" stroke="#15171A" stroke-width="2.2"/>
             <line x1="${48 - g.radius}" y1="38" x2="${48 + g.radius}" y2="38" stroke="#C84B24" stroke-width="1.4" stroke-dasharray="2 2"/>
-            <text x="48" y="76" text-anchor="middle" fill="#17181A" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">SEÇÃO REAL</text>
+            <text x="48" y="76" text-anchor="middle" fill="#15171A" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">SEÇÃO REAL</text>
           </svg>
         </div>
         <div>
@@ -1536,14 +1641,16 @@
       return `
         <article class="combo-card">
           <div class="combo-top">
-            <h4>${escapeHtml(combo.title)}</h4>
-            <span class="combo-price">Ref. ${formatBRL(minSum, 0)}–${formatBRL(maxSum, 0)}</span>
+            <span class="card-tag">${escapeHtml(combo.tag)}</span>
+            <h3>${escapeHtml(combo.title)}</h3>
+            <span class="combo-price">Ref. ${formatBRL(minSum, 0)} – ${formatBRL(maxSum, 0)}</span>
           </div>
-          <p class="combo-items">${escapeHtml(combo.summary)}</p>
+          <ul class="combo-items-list">
+            ${combo.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}
+          </ul>
           <div class="combo-foot">
-            <span class="mono-label">PRONTO P/ ATACADO</span>
-            <button type="button" class="btn btn-secondary" data-add-combo="${escapeHtml(combo.id)}">
-              + Adicionar combo
+            <button type="button" class="btn btn-primary btn-block" data-add-combo="${escapeHtml(combo.id)}">
+              + Adicionar kit à lista
             </button>
           </div>
         </article>`;
@@ -1573,9 +1680,11 @@
   });
 
   // ============================================================
-  // 12. RENDERIZAÇÃO DA LISTA DE ORÇAMENTO, DRAWER & MOBILE BAR
+  // 11. RENDERIZAÇÃO DA LISTA DE ORÇAMENTO, BADGES E DRAWER
   // ============================================================
   const cartCount = document.getElementById("cartCount");
+  const desktopQuoteBadge = document.getElementById("desktopQuoteBadge");
+  const mobileQuoteBadge = document.getElementById("mobileQuoteBadge");
   const inlineCartCountLabel = document.getElementById("inlineCartCountLabel");
   const clearCartInlineBtn = document.getElementById("clearCartInlineBtn");
   const inlineCartList = document.getElementById("inlineCartList");
@@ -1584,15 +1693,13 @@
   const drawerCartList = document.getElementById("drawerCartList");
   const drawerEstimate = document.getElementById("drawerEstimate");
   const clearCartDrawerBtn = document.getElementById("clearCartDrawerBtn");
-  const mobileCartBar = document.getElementById("mobileCartBar");
-  const mobileCartBarCount = document.getElementById("mobileCartBarCount");
-  const mobileCartBarUnits = document.getElementById("mobileCartBarUnits");
 
   function renderCartMarkup() {
     if (cart.length === 0) {
       return `
         <div class="cart-empty">
-          Nenhum gancho na lista ainda. Escolha no catálogo acima, simule seu painel ou preencha o formulário ao lado diretamente.
+          <span>Sua lista ainda está vazia. Escolha modelos no Catálogo, use o Simulador ou envie sua dúvida direto pelo formulário.</span>
+          <button type="button" class="btn btn-secondary" data-go-tab="catalogo">Explorar Catálogo</button>
         </div>`;
     }
     return cart
@@ -1614,41 +1721,29 @@
       .join("");
   }
 
-  function updateMobileCartBar() {
-    const isSmallScreen = window.innerWidth <= 860;
-    const shouldShow =
-      isSmallScreen &&
-      cart.length > 0 &&
-      !isQuoteSectionVisible &&
-      cartDrawer.hidden &&
-      successModal.hidden;
-    mobileCartBar.hidden = !shouldShow;
-    document.body.classList.toggle("has-mobile-cart-bar", shouldShow);
-  }
-
   function renderCart() {
     const totalPieces = cart.reduce((acc, it) => acc + it.qty, 0);
     const totalMin = cart.reduce((acc, it) => acc + it.unitMin * it.qty, 0);
     const totalMax = cart.reduce((acc, it) => acc + it.unitMax * it.qty, 0);
+    const hasItems = cart.length > 0;
 
-    cartCount.textContent = `[${cart.length}]`;
-    inlineCartCountLabel.textContent =
-      cart.length === 0
-        ? "0 ITENS NA LISTA"
-        : `${cart.length} ${cart.length === 1 ? "ITEM" : "ITENS"} · ${totalPieces} PEÇAS`;
+    cartCount.textContent = String(cart.length);
+    cartCount.classList.toggle("has-items", hasItems);
+
+    desktopQuoteBadge.textContent = String(cart.length);
+    desktopQuoteBadge.hidden = !hasItems;
+    mobileQuoteBadge.textContent = String(cart.length);
+    mobileQuoteBadge.hidden = !hasItems;
+
+    inlineCartCountLabel.textContent = !hasItems
+      ? "0 ITENS NA LISTA"
+      : `${cart.length} ${cart.length === 1 ? "ITEM" : "ITENS"} · ${totalPieces} PEÇAS`;
     drawerSubtitle.textContent = `${cart.length} ${cart.length === 1 ? "item" : "itens"} · ${totalPieces} peças`;
-
-    mobileCartBarCount.textContent = `${cart.length} ${cart.length === 1 ? "item" : "itens"} na lista`;
-    mobileCartBarUnits.textContent =
-      totalMin > 0
-        ? `${totalPieces} peças · ref. ${formatBRL(totalMin, 0)}–${formatBRL(totalMax, 0)}`
-        : `${totalPieces} peças`;
 
     const markup = renderCartMarkup();
     inlineCartList.innerHTML = markup;
     drawerCartList.innerHTML = markup;
 
-    const hasItems = cart.length > 0;
     clearCartInlineBtn.hidden = !hasItems;
     clearCartDrawerBtn.hidden = !hasItems;
 
@@ -1662,11 +1757,13 @@
       inlineCartEstimate.hidden = true;
       drawerEstimate.hidden = true;
     }
-
-    updateMobileCartBar();
   }
 
   function handleCartClick(e) {
+    if (e.target.closest("[data-go-tab]")) {
+      if (!cartDrawer.hidden) closeDrawer();
+      return;
+    }
     const row = e.target.closest("[data-cart-key]");
     if (!row) return;
     const key = row.dataset.cartKey;
@@ -1696,34 +1793,24 @@
   clearCartDrawerBtn.addEventListener("click", clearCart);
 
   // ============================================================
-  // 13. OVERLAYS (MENU MOBILE, DRAWER, MODAL) E FOCO ACESSÍVEL
+  // 12. OVERLAYS (DRAWER, MODAL DE SUCESSO) & FOCO ACESSÍVEL
   // ============================================================
   const openCartBtn = document.getElementById("openCartBtn");
-  const mobileCartOpenBtn = document.getElementById("mobileCartOpenBtn");
   const closeCartBtn = document.getElementById("closeCartBtn");
   const cartBackdrop = document.getElementById("cartBackdrop");
   const cartDrawer = document.getElementById("cartDrawer");
   const goToQuoteBtn = document.getElementById("goToQuoteBtn");
-  const menuToggleBtn = document.getElementById("menuToggleBtn");
-  const mobileNav = document.getElementById("mobileNav");
   const successModal = document.getElementById("successModal");
   const successModalText = document.getElementById("successModalText");
   const modalWhatsappLink = document.getElementById("modalWhatsappLink");
   const closeModalBtn = document.getElementById("closeModalBtn");
 
-  function setMobileMenuOpen(open) {
-    mobileNav.hidden = !open;
-    menuToggleBtn.setAttribute("aria-expanded", String(open));
-  }
-
   function openDrawer(triggerEl) {
-    setMobileMenuOpen(false);
     lastFocusedBeforeOverlay = triggerEl || document.activeElement;
     cartBackdrop.hidden = false;
     cartDrawer.hidden = false;
     openCartBtn.setAttribute("aria-expanded", "true");
     document.body.classList.add("scroll-locked");
-    updateMobileCartBar();
     closeCartBtn.focus();
   }
 
@@ -1731,25 +1818,26 @@
     cartBackdrop.hidden = true;
     cartDrawer.hidden = true;
     openCartBtn.setAttribute("aria-expanded", "false");
-    if (successModal.hidden) document.body.classList.remove("scroll-locked");
-    updateMobileCartBar();
+    if (successModal.hidden && productModal.hidden) {
+      document.body.classList.remove("scroll-locked");
+    }
     if (lastFocusedBeforeOverlay && typeof lastFocusedBeforeOverlay.focus === "function") {
       lastFocusedBeforeOverlay.focus();
     }
   }
 
-  function openModal(triggerEl) {
+  function openSuccessModal(triggerEl) {
     lastFocusedBeforeOverlay = triggerEl || document.activeElement;
     successModal.hidden = false;
     document.body.classList.add("scroll-locked");
-    updateMobileCartBar();
     modalWhatsappLink.focus();
   }
 
-  function closeModal() {
+  function closeSuccessModal() {
     successModal.hidden = true;
-    if (cartDrawer.hidden) document.body.classList.remove("scroll-locked");
-    updateMobileCartBar();
+    if (cartDrawer.hidden && productModal.hidden) {
+      document.body.classList.remove("scroll-locked");
+    }
     if (lastFocusedBeforeOverlay && typeof lastFocusedBeforeOverlay.focus === "function") {
       lastFocusedBeforeOverlay.focus();
     }
@@ -1775,67 +1863,44 @@
   }
 
   openCartBtn.addEventListener("click", () => openDrawer(openCartBtn));
-  mobileCartOpenBtn.addEventListener("click", () => openDrawer(mobileCartOpenBtn));
   closeCartBtn.addEventListener("click", closeDrawer);
   cartBackdrop.addEventListener("click", closeDrawer);
-  closeModalBtn.addEventListener("click", closeModal);
+  closeModalBtn.addEventListener("click", closeSuccessModal);
   successModal.addEventListener("click", (e) => {
-    if (e.target === successModal) closeModal();
+    if (e.target === successModal) closeSuccessModal();
   });
 
   goToQuoteBtn.addEventListener("click", () => {
     closeDrawer();
-    const quoteEl = document.getElementById("orcamento");
-    if (quoteEl) quoteEl.scrollIntoView({ behavior: "smooth" });
+    setActiveTab("orcamento");
     setTimeout(() => {
       const nomeEl = document.getElementById("nome");
       if (nomeEl) nomeEl.focus({ preventScroll: true });
-    }, 320);
-  });
-
-  menuToggleBtn.addEventListener("click", () => {
-    setMobileMenuOpen(mobileNav.hidden);
-  });
-
-  mobileNav.addEventListener("click", (e) => {
-    if (e.target.closest("a")) setMobileMenuOpen(false);
+    }, 120);
   });
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (!successModal.hidden) {
-        closeModal();
+        closeSuccessModal();
+      } else if (!productModal.hidden) {
+        closeProductModal();
       } else if (!cartDrawer.hidden) {
         closeDrawer();
-      } else if (!mobileNav.hidden) {
-        setMobileMenuOpen(false);
-        menuToggleBtn.focus();
       }
       return;
     }
     if (!successModal.hidden) {
       trapFocusInDialog(e, successModal);
+    } else if (!productModal.hidden) {
+      trapFocusInDialog(e, productModal);
     } else if (!cartDrawer.hidden) {
       trapFocusInDialog(e, cartDrawer);
     }
   });
 
-  window.addEventListener("resize", updateMobileCartBar);
-
-  const quoteSection = document.getElementById("orcamento");
-  if ("IntersectionObserver" in window && quoteSection) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        isQuoteSectionVisible = entries.some((entry) => entry.isIntersecting);
-        updateMobileCartBar();
-      },
-      { threshold: 0.12 }
-    );
-    observer.observe(quoteSection);
-  }
-
   // ============================================================
-  // 14. FORMULÁRIO, GOOGLE SHEETS (8 CHAVES EXATAS) & WHATSAPP
+  // 13. FORMULÁRIO, GOOGLE SHEETS (8 CHAVES) & WHATSAPP
   // ============================================================
   const quoteForm = document.getElementById("quoteForm");
   const formFeedback = document.getElementById("formFeedback");
@@ -1889,31 +1954,11 @@
 
   function validateForm() {
     const checks = [
-      {
-        el: nomeInput,
-        valid: nomeInput.value.trim().length >= 2,
-        msg: "Informe seu nome (mínimo 2 caracteres).",
-      },
-      {
-        el: whatsappInput,
-        valid: isValidBrWhatsapp(whatsappInput.value),
-        msg: "Informe um WhatsApp válido com DDD (10 ou 11 dígitos).",
-      },
-      {
-        el: cidadeInput,
-        valid: cidadeInput.value.trim().length >= 2,
-        msg: "Informe sua cidade ou bairro.",
-      },
-      {
-        el: segmentoInput,
-        valid: segmentoInput.value.trim().length > 0,
-        msg: "Selecione o ramo da loja.",
-      },
-      {
-        el: tipoServicoInput,
-        valid: tipoServicoInput.value.trim().length > 0,
-        msg: "Selecione o tipo de compra ou entrega.",
-      },
+      { el: nomeInput, valid: nomeInput.value.trim().length >= 2, msg: "Informe seu nome (mínimo 2 caracteres)." },
+      { el: whatsappInput, valid: isValidBrWhatsapp(whatsappInput.value), msg: "Informe um WhatsApp válido com DDD (10 ou 11 dígitos)." },
+      { el: cidadeInput, valid: cidadeInput.value.trim().length >= 2, msg: "Informe sua cidade ou bairro." },
+      { el: segmentoInput, valid: segmentoInput.value.trim().length > 0, msg: "Selecione o ramo da loja." },
+      { el: tipoServicoInput, valid: tipoServicoInput.value.trim().length > 0, msg: "Selecione o tipo de compra ou entrega." },
     ];
 
     let firstInvalid = null;
@@ -1955,7 +2000,6 @@
       totalItens: cart.reduce((acc, it) => acc + it.qty, 0),
     };
 
-    // Exatamente as 8 chaves esperadas pelo google-apps-script.gs
     const sheetPayload = {
       nome: sanitizeSheetCell(rawPayload.nome),
       whatsapp: sanitizeSheetCell(rawPayload.whatsapp),
@@ -2037,7 +2081,7 @@
     submitQuoteBtn.innerHTML = originalLabel;
     isSubmitting = false;
 
-    openModal(submitQuoteBtn);
+    openSuccessModal(submitQuoteBtn);
   });
 
   async function copyTextWithFallback(text) {
@@ -2078,7 +2122,7 @@
   });
 
   // ============================================================
-  // 15. INICIALIZAÇÃO
+  // 14. INICIALIZAÇÃO
   // ============================================================
   renderHeroProfile("simples");
   renderCatalog();
@@ -2088,4 +2132,10 @@
   renderGauge("padrao");
   renderCombos();
   renderCart();
+
+  const initialHash = window.location.hash.replace("#", "").toLowerCase();
+  setActiveTab(VALID_TABS.includes(initialHash) ? initialHash : "catalogo", {
+    updateHash: false,
+    scrollTop: false,
+  });
 })();
