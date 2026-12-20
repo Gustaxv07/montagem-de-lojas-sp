@@ -3,8 +3,8 @@
 // ============================================================
 window.SITE_CONFIG = {
   // 1. Nome da empresa (escolha uma das sugestões ou coloque o nome do seu pai)
-  nomeEmpresa: "André Montagens",
-  subtituloMarca: "Instalações Comerciais • Itaquera, SP e Região",
+  nomeEmpresa: "Andrexpo",
+  subtituloMarca: "Expositores e Ganchos no Atacado · SP",
 
   // 2. Número do WhatsApp do seu pai (somente números, com 55 + DDD)
   whatsappNumero: "5511982051563",
