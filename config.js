@@ -3,7 +3,7 @@
 // ============================================================
 window.SITE_CONFIG = {
   // 1. Nome da empresa (escolha uma das sugestões ou coloque o nome do seu pai)
-  nomeEmpresa: "SP Montagem de Lojas",
+  nomeEmpresa: "André Montagens",
   subtituloMarca: "Instalações Comerciais • Itaquera, SP e Região",
 
   // 2. Número do WhatsApp do seu pai (somente números, com 55 + DDD)
