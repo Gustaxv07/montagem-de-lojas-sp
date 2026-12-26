@@ -8,7 +8,7 @@ nem decifrar opções. O dono precisa ver os pedidos e mudar preços sem mexer e
 - Do início ao WhatsApp em 3 telas: produtos, medida/cor/quantidade, pedido.
 - Cor, medida, quantidade e botão de pedir cabem juntos em 360x740; a ficha fica logo abaixo.
 - Letra de 16px e botões de 42 a 50px: tamanho normal de loja, sem cara de site para idoso nem para adolescente.
-- Ícones sempre com texto.
+- Ícones com texto, menos o botão flutuante do WhatsApp, que todos reconhecem.
 - Produtos em 3D: o cliente gira com o dedo e vê cor e medida mudarem. Os cartões usam fotos tiradas do
   mesmo 3D, e a foto fica no lugar quando o aparelho não abre a cena.
 - Um preço só por item, nunca uma faixa.

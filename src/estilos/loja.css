@@ -72,9 +72,9 @@
   bottom: calc(10px + env(safe-area-inset-bottom));
   z-index: 3;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   order: 1;
-  margin: 10px 12px;
+  margin: 10px calc(var(--margem) + 60px) 10px 12px;
   padding: 5px;
   border-radius: 22px;
   background: var(--grafite);
@@ -123,6 +123,32 @@
 }
 
 .rodape-fixo:empty {
+  display: none;
+}
+
+/* WhatsApp sempre no mesmo canto, ao lado do menu ou do botão da tela, para não cobrir nada. */
+.flutuante {
+  position: fixed;
+  right: max(var(--margem), calc(50vw - var(--largura) / 2 + var(--margem)));
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #25d366;
+  color: var(--sobre-escuro);
+  box-shadow: 0 4px 14px rgb(22 25 27 / 28%);
+}
+
+.flutuante .icone {
+  width: 29px;
+  height: 29px;
+}
+
+/* No pedido, o botão principal já é o do WhatsApp. */
+[data-tela="pedido"]:has(.rodape-fixo:not(:empty)) .flutuante {
   display: none;
 }
 
@@ -818,5 +844,22 @@ main .ficha h2 {
 @media (max-width: 859px) {
   body:has(.rodape-fixo:not(:empty)) .menu {
     display: none;
+  }
+
+  body:has(.rodape-fixo:not(:empty)) .flutuante {
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    box-shadow: none;
+  }
+
+  body:not([data-tela="pedido"]) .rodape-fixo {
+    padding-right: calc(var(--margem) + 62px);
+  }
+
+  .fechar {
+    gap: 12px;
+  }
+
+  .fechar .botao {
+    padding-inline: 8px;
   }
 }

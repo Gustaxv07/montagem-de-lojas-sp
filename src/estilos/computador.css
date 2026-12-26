@@ -27,7 +27,7 @@
     top: 12px;
     right: var(--margem);
     bottom: auto;
-    grid-template-columns: repeat(4, auto);
+    grid-template-columns: repeat(3, auto);
     margin: 0;
     padding: 4px;
     border-radius: 999px;
@@ -50,6 +50,13 @@
 
   .menu b {
     position: static;
+  }
+
+  .flutuante {
+    right: 20px;
+    bottom: 20px;
+    width: 56px;
+    height: 56px;
   }
 
   .rodape-fixo {
@@ -206,5 +213,12 @@
 
   .enviado {
     max-width: 500px;
+  }
+}
+
+/* Sem margem sobrando ao lado, o botão do rodapé abre espaço para o do WhatsApp. */
+@media (min-width: 860px) and (max-width: 1299px) {
+  body:not([data-tela="pedido"]) .rodape-fixo {
+    padding-right: 88px;
   }
 }

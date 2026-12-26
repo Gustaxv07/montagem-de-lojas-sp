@@ -23,6 +23,7 @@ const topo = document.querySelector("#topo");
 const menu = document.querySelector("#menu");
 const tela = document.querySelector("#tela");
 const acao = document.querySelector("#acao");
+const whatsapp = document.querySelector("#whatsapp");
 
 let nomeAtual = null;
 let rolagemDoInicio = 0;
@@ -41,8 +42,7 @@ function desenharMenu(nome) {
   menu.innerHTML = html`
     ${link("", ICONES.produtos, "Produtos")}
     ${link("calcular", ICONES.calcular, "Calcular")}
-    ${link("pedido", ICONES.pedido, "Pedido", quantidade)}
-    <a href="${linkDoWhatsapp("Olá! Vim pelo site.")}">${ICONES.conversa}<span>WhatsApp</span></a>`;
+    ${link("pedido", ICONES.pedido, "Pedido", quantidade)}`;
 }
 
 // Endereços: #/tela/parametro?opcao=valor
@@ -69,6 +69,8 @@ function mostrarTela() {
 
 async function iniciar() {
   history.scrollRestoration = "manual";
+  whatsapp.href = linkDoWhatsapp("Olá! Vim pelo site.");
+  whatsapp.innerHTML = ICONES.whatsapp;
   // Guarda onde o cliente parou na lista, para o "Voltar" devolver ao mesmo ponto.
   addEventListener("click", () => (tela.dataset.rolagem = scrollY), { capture: true });
   addEventListener("hashchange", mostrarTela);
