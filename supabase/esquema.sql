@@ -33,6 +33,10 @@ create function public.eh_dono() returns boolean
 language sql stable security definer set search_path = ''
 as $$ select exists (select 1 from public.donos where usuario_id = (select auth.uid())) $$;
 
+-- As regras abaixo chamam esta função em nome de quem entrou no painel.
+revoke all on function public.eh_dono() from public, anon;
+grant execute on function public.eh_dono() to authenticated;
+
 alter table public.donos enable row level security;
 alter table public.precos enable row level security;
 alter table public.pedidos enable row level security;

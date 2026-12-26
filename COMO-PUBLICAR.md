@@ -9,8 +9,8 @@ Sem o banco o site funciona e o pedido vai pelo WhatsApp, mas o painel fica desl
 3. Em **Authentication > Users**, crie o usuário do dono com e-mail e senha.
 4. No **SQL Editor**, rode a última linha do arquivo, sem os `--`, com o e-mail dele.
 5. Em **Authentication**, desligue o cadastro de novos usuários.
-6. Copie a URL do projeto e a chave **anon** para `src/config.js`.
-   Nunca use a chave `service_role` no site: ela dá acesso total ao banco.
+6. Copie a URL do projeto e a chave **publishable** para `src/config.js`.
+   Nunca use a chave **secret** (ou `service_role`) no site: ela dá acesso total ao banco.
 
 ## 2. Colocar no ar
 

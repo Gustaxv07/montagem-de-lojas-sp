@@ -2,15 +2,15 @@ import { CONFIG } from "../config.js";
 
 const TEMPO_LIMITE_MS = 5000;
 
-export const bancoConfigurado = () => Boolean(CONFIG.supabaseUrl && CONFIG.supabaseChaveAnon);
+export const bancoConfigurado = () => Boolean(CONFIG.supabaseUrl && CONFIG.supabaseChavePublica);
 
 export async function chamarBanco(caminho, { token, headers, ...opcoes } = {}) {
   const resposta = await fetch(`${CONFIG.supabaseUrl}${caminho}`, {
     ...opcoes,
     signal: AbortSignal.timeout(TEMPO_LIMITE_MS),
     headers: {
-      apikey: CONFIG.supabaseChaveAnon,
-      Authorization: `Bearer ${token ?? CONFIG.supabaseChaveAnon}`,
+      apikey: CONFIG.supabaseChavePublica,
+      Authorization: `Bearer ${token ?? CONFIG.supabaseChavePublica}`,
       "Content-Type": "application/json",
       ...headers,
     },
