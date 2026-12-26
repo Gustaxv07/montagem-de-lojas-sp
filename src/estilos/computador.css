@@ -1,0 +1,114 @@
+@media (min-width: 860px) {
+  :root {
+    --largura: 1080px;
+    --margem: 32px;
+  }
+
+  main {
+    flex: none;
+  }
+
+  .topo {
+    min-height: 88px;
+  }
+
+  .topo h1 {
+    font-size: 1.5rem;
+  }
+
+  .marca {
+    font-size: 2rem;
+  }
+
+  .rodape-fixo {
+    border-top: 0;
+  }
+
+  .rodape-fixo .botao {
+    max-width: 492px;
+    margin-left: auto;
+    cursor: pointer;
+  }
+
+  .bloco:hover,
+  .linha-produto:hover,
+  .opcao:hover span {
+    border-color: var(--acento);
+  }
+
+  /* Início e listas */
+  .pergunta {
+    margin: 40px 0 20px;
+    font-size: 2.5rem;
+  }
+
+  .blocos {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .bloco {
+    padding: 20px;
+  }
+
+  .lista {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .linha-produto {
+    grid-template-columns: 1fr;
+    align-content: space-between;
+    padding: 24px;
+  }
+
+  /* Produto e pedido: o que se vê à esquerda, o que se decide à direita */
+  main:has(.palco),
+  main:has(.dados) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+    align-items: start;
+  }
+
+  .palco {
+    grid-row: 1 / span 2;
+    width: 100%;
+    max-width: none;
+    padding: 24px 0;
+  }
+
+  .resumo-produto {
+    grid-column: 1;
+    grid-row: 3;
+    font-size: 1.125rem;
+  }
+
+  .escolhas {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  main:has(.palco) > .ajuda {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  fieldset {
+    margin-bottom: 18px;
+  }
+
+  main:has(.dados) > :not(.dados) {
+    grid-column: 1;
+  }
+
+  .dados {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+  }
+
+  .enviado {
+    max-width: 492px;
+  }
+}

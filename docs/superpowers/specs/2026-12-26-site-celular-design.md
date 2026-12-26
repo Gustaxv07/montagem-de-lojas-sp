@@ -12,7 +12,8 @@ nem decifrar opções. O dono precisa ver os pedidos e mudar preços sem mexer e
 - Automático: desconto por quantidade, sugestão de quantidade, mensagem pronta, repetir pedido.
 
 ## Fora do escopo
-Pagamento online, cálculo de frete, versão própria para computador (o site só fica centralizado).
+Pagamento online e cálculo de frete. O foco é o celular; no computador, o mesmo fluxo usa a largura
+da tela (`src/estilos/computador.css`).
 
 ## Caminhos considerados
 1. **HTML, CSS e módulos JS sem build + Supabase (escolhido).** Publica na Vercel como hoje e é

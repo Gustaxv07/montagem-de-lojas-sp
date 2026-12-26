@@ -19,6 +19,7 @@ HTML, CSS e JavaScript puros, sem etapa de build.
 | Telas do painel | `src/painel/` |
 | Desenhos dos produtos | `src/comum/desenho.js` |
 | Paleta de cores e letras | começo de `src/estilos/base.css` |
+| Ajustes para tela de computador | `src/estilos/computador.css` |
 | Tabelas e permissões do banco | `supabase/esquema.sql` |
 
 Depois que o banco estiver ligado, os preços são mudados pelo painel, sem mexer em código.

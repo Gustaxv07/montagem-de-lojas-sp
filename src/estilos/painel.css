@@ -122,3 +122,24 @@ summary {
   border-radius: var(--raio);
   text-align: right;
 }
+
+@media (min-width: 860px) {
+  :root {
+    --largura: 1080px;
+    --margem: 32px;
+  }
+
+  .login {
+    max-width: 440px;
+    margin-inline: auto;
+  }
+
+  .pedidos {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: start;
+  }
+
+  .pedidos .vazio {
+    grid-column: 1 / -1;
+  }
+}
