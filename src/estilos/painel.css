@@ -22,7 +22,7 @@ main {
 .abas button {
   min-height: 52px;
   padding: 0 14px;
-  border: 2px solid var(--linha);
+  border: 1.5px solid var(--linha);
   border-radius: var(--raio);
   background: var(--superficie);
   font-weight: 700;
@@ -50,7 +50,7 @@ main {
   display: grid;
   gap: 10px;
   padding: 16px;
-  border: 2px solid var(--linha-leve);
+  border: 1px solid var(--linha-leve);
   border-radius: var(--raio);
   background: var(--superficie);
 }
@@ -86,7 +86,11 @@ main {
 }
 
 .valor {
-  font: 800 1.5rem var(--fonte-titulo);
+  justify-self: start;
+  padding: 3px 10px;
+  border-radius: 3px;
+  background: var(--etiqueta);
+  font: 700 1.5rem var(--fonte-titulo);
 }
 
 .explica {
@@ -95,7 +99,7 @@ main {
 
 details {
   margin-bottom: 10px;
-  border: 2px solid var(--linha-leve);
+  border: 1px solid var(--linha-leve);
   border-radius: var(--raio);
   background: var(--superficie);
 }
@@ -118,7 +122,7 @@ summary {
   width: 116px;
   min-height: 48px;
   padding: 4px 12px;
-  border: 2px solid var(--linha);
+  border: 1.5px solid var(--linha);
   border-radius: var(--raio);
   text-align: right;
 }

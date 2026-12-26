@@ -4,7 +4,7 @@ const AJUSTE_POR_COR = { Branco: 1.05, Cromado: 1.14, Preto: 1.06 };
 const CORES_COM_AJUSTE = new Set(["painel", "regua", "roupas"]);
 
 // Do maior para o menor: vale o primeiro degrau que a quantidade alcança.
-const DESCONTOS = [
+export const DESCONTOS = [
   { minimo: 500, desconto: 0.42 },
   { minimo: 200, desconto: 0.36 },
   { minimo: 100, desconto: 0.3 },

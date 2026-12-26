@@ -1,6 +1,6 @@
 @media (min-width: 860px) {
   :root {
-    --largura: 1080px;
+    --largura: 1120px;
     --margem: 32px;
   }
 
@@ -8,95 +8,200 @@
     flex: none;
   }
 
-  .topo {
-    min-height: 88px;
+  /* Faixas que vão de uma ponta à outra da tela */
+  .topo,
+  .faixa-busca,
+  .capa,
+  .contato,
+  .convite {
+    border-image: linear-gradient(var(--faixa), var(--faixa)) fill 0 / / 0 100vmax;
+    --faixa: var(--grafite);
   }
 
-  .topo h1 {
-    font-size: 1.5rem;
+  .convite {
+    --faixa: var(--aco);
+  }
+
+  .topo {
+    min-height: 68px;
+  }
+
+  .faixa-busca {
+    padding-block: 8px 16px;
   }
 
   .marca {
-    font-size: 2rem;
+    font-size: 1.625rem;
+  }
+
+  .topo h1,
+  .topo .marca-local {
+    margin-right: auto;
+    margin-left: 20px;
+    font-size: 1rem;
+  }
+
+  .topo h1 {
+    font-size: 1.375rem;
+  }
+
+  .menu {
+    position: absolute;
+    top: 0;
+    right: max(32px, calc(50vw - 528px));
+    bottom: auto;
+    grid-template-columns: repeat(4, auto);
+    gap: 8px;
+    border: 0;
+    background: none;
+  }
+
+  .menu a {
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 8px;
+    height: 68px;
+    padding-inline: 12px;
+    color: #dbe1e5;
+    font-size: 1rem;
+  }
+
+  .menu [aria-current] {
+    border-bottom: 4px solid var(--etiqueta);
+    box-shadow: none;
+    color: #ffffff;
+  }
+
+  .menu b {
+    position: static;
   }
 
   .rodape-fixo {
     border-top: 0;
   }
 
-  .rodape-fixo .botao {
-    max-width: 492px;
+  .rodape-fixo > * {
+    max-width: 512px;
     margin-left: auto;
-    cursor: pointer;
   }
 
-  .bloco:hover,
-  .linha-produto:hover,
-  .opcao:hover span {
-    border-color: var(--acento);
+  :is(.opcao:hover span, .botao:hover) {
+    border-color: var(--grafite);
   }
 
-  /* Início e listas */
-  .pergunta {
-    margin: 40px 0 20px;
-    font-size: 2.5rem;
+  /* Início */
+  .capa {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: 40px;
+    margin: 0;
+    padding: 20px 0 44px;
+    border-image-source: radial-gradient(440px 200px at calc(50% + 230px) 55%, #59636b, var(--grafite));
+    overflow: visible;
   }
 
-  .blocos {
-    grid-template-columns: repeat(4, 1fr);
+  .capa h1 {
+    grid-row: 2;
+    font-size: 3rem;
+  }
+
+  .capa p {
+    grid-row: 3;
+    margin-top: 14px;
+    font-size: 1.125rem;
+  }
+
+  .capa a {
+    grid-column: 2;
+    grid-row: 1 / -1;
+  }
+
+  .capa .desenho {
+    width: 100%;
+  }
+
+  main h2 {
+    font-size: 1.625rem;
+  }
+
+  section + section {
+    margin-top: 64px;
+  }
+
+  .capa ~ .catalogo {
+    margin-top: 44px;
+  }
+
+  .locais {
+    grid-template-columns: repeat(5, 96px);
     gap: 16px;
-    margin-bottom: 24px;
+    margin-block: 18px 30px;
   }
 
-  .bloco {
-    padding: 20px;
+  .locais button {
+    font-size: 1rem;
   }
 
-  .lista {
+  .grade {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 36px 24px;
+  }
+
+  .cartao .vitrine {
+    height: 180px;
+    padding: 18px;
+  }
+
+  .convite {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 48px;
+    margin-inline: 0;
+    padding: 44px 0;
+  }
+
+  .convite .botao {
+    max-width: 320px;
+  }
+
+  .precos ul {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+  }
+
+  .passos {
     grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+    gap: 40px;
   }
 
-  .linha-produto {
-    grid-template-columns: 1fr;
-    align-content: space-between;
-    padding: 24px;
-  }
-
-  /* Produto e pedido: o que se vê à esquerda, o que se decide à direita */
-  main:has(.palco),
+  /* Produto, calculadora e pedido: o que se vê à esquerda, o que se decide à direita */
+  main:has(> .palco),
   main:has(.dados) {
     display: grid;
     grid-template-columns: 1fr 1fr;
     column-gap: 32px;
     align-items: start;
+    padding-top: 32px;
   }
 
-  .palco {
-    grid-row: 1 / span 2;
-    width: 100%;
-    max-width: none;
-    padding: 24px 0;
+  main > .palco {
+    height: 340px;
+    margin: 0;
+    border-radius: var(--raio);
   }
 
-  .resumo-produto {
-    grid-column: 1;
-    grid-row: 3;
-    font-size: 1.125rem;
+  .palco .desenho {
+    height: 290px;
   }
 
   .escolhas {
     grid-column: 2;
-    grid-row: 1;
+    grid-row: 1 / span 2;
   }
 
-  main:has(.palco) > .ajuda {
-    grid-column: 2;
-    grid-row: 2;
-  }
-
-  fieldset {
-    margin-bottom: 18px;
+  .ficha {
+    grid-column: 1;
   }
 
   main:has(.dados) > :not(.dados) {
@@ -109,6 +214,6 @@
   }
 
   .enviado {
-    max-width: 492px;
+    max-width: 512px;
   }
 }

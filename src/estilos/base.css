@@ -1,19 +1,23 @@
 :root {
-  --fundo: #f3f5f7;
+  --fundo: #ffffff;
   --superficie: #ffffff;
-  --texto: #0e1318;
-  --texto-suave: #414c57;
-  --linha: #7a8691;
-  --linha-leve: #d3dae0;
-  --acento: #1a34d6;
-  --acento-suave: #e6eafc;
+  --aco: #e3e8eb;
+  --aco-claro: #f0f3f5;
+  --grafite: #202428;
+  --texto: #1a1d20;
+  --texto-suave: #4a535a;
+  --linha: #87919a;
+  --linha-leve: #d3dadf;
+  --etiqueta: #ffd21f;
+  --acento: #202428;
   --sobre-acento: #ffffff;
+  --foco: #0b57c2;
   --whatsapp: #0b5d38;
-  --erro: #9b1c1c;
+  --erro: #a31616;
 
-  --fonte-titulo: "Archivo", system-ui, sans-serif;
-  --fonte-texto: "Atkinson Hyperlegible", system-ui, sans-serif;
-  --raio: 12px;
+  --fonte-titulo: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+  --fonte-texto: "Barlow", system-ui, sans-serif;
+  --raio: 5px;
   --margem: 16px;
   --largura: 480px;
 }
@@ -35,7 +39,7 @@ body {
   margin-inline: auto;
   background: var(--fundo);
   color: var(--texto);
-  font: 1.125rem/1.35 var(--fonte-texto);
+  font: 1rem/1.35 var(--fonte-texto);
 }
 
 main {
@@ -68,7 +72,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--acento);
+  outline: 3px solid var(--foco);
   outline-offset: 2px;
 }
 
@@ -82,12 +86,12 @@ a {
   justify-content: center;
   gap: 12px;
   width: 100%;
-  min-height: 56px;
+  min-height: 46px;
   padding: 8px 18px;
-  border: 2px solid var(--linha);
+  border: 1.5px solid var(--linha);
   border-radius: var(--raio);
   background: var(--superficie);
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   font-weight: 700;
   line-height: 1.15;
   text-align: center;
@@ -96,26 +100,10 @@ a {
 }
 
 .botao.principal {
-  min-height: 64px;
+  min-height: 50px;
   border-color: var(--acento);
   background: var(--acento);
   color: var(--sobre-acento);
-}
-
-.botao.principal:has(span + span) {
-  justify-content: space-between;
-  text-align: left;
-}
-
-.botao.principal > span:last-child {
-  font-size: 1.25rem;
-  white-space: nowrap;
-}
-
-.botao small {
-  display: block;
-  margin-top: 3px;
-  font: 400 0.9375rem/1.2 var(--fonte-texto);
 }
 
 .botao.whatsapp {
@@ -137,16 +125,18 @@ a {
 .campo {
   display: grid;
   gap: 4px;
-  font-weight: 700;
+  font-size: 0.9375rem;
+  font-weight: 600;
 }
 
 .campo input {
   width: 100%;
-  min-height: 52px;
+  min-height: 44px;
   padding: 8px 14px;
-  border: 2px solid var(--linha);
+  border: 1.5px solid var(--linha);
   border-radius: var(--raio);
   background: var(--superficie);
+  font-size: 1rem;
   font-weight: 400;
 }
 
@@ -156,7 +146,7 @@ a {
 
 .erro {
   color: var(--erro);
-  font-size: 1rem;
+  font-size: 0.875rem;
   font-weight: 700;
 }
 
@@ -169,15 +159,25 @@ a {
   text-align: center;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  main > * {
-    animation: chegar 220ms ease-out;
-  }
+/* Preço: a etiqueta amarela de gôndola */
+.etiqueta {
+  display: inline-grid;
+  padding: 5px 10px 6px;
+  border-radius: 3px;
+  background: var(--etiqueta);
+  color: var(--texto);
+  line-height: 1.1;
+}
 
-  @keyframes chegar {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-  }
+.etiqueta b,
+b.etiqueta {
+  font-family: var(--fonte-titulo);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.etiqueta small {
+  font-size: 0.8125rem;
+  font-weight: 500;
 }

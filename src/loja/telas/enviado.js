@@ -10,5 +10,5 @@ export function telaEnviado({ tela, acao }) {
       <a class="botao" href="#/">Voltar ao início</a>
     </div>`;
   acao.innerHTML = html`<a class="botao principal whatsapp" href="${link}">Abrir o WhatsApp de novo</a>`;
-  return { titulo: "Pedido pronto", voltar: "#/" };
+  return { titulo: "Pedido pronto" };
 }

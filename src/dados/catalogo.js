@@ -4,10 +4,10 @@ const LOTES_GANCHO = [25, 50, 100, 200, 500];
 const LOTES_ROUPA = [1, 5, 10, 25, 50];
 
 export const LOCAIS = [
-  { id: "painel", nome: "Painel canaletado", dica: "Parede com ranhuras" },
-  { id: "regua", nome: "Régua ou barra", dica: "Encaixa por cima" },
-  { id: "roupas", nome: "Roupas e expositores", dica: "Cabides, bolsas, bijuteria" },
-  { id: "acessorios", nome: "Travas e ponteiras", dica: "Antifurto e proteção" },
+  { id: "painel", curto: "Painel", nome: "Painel canaletado", dica: "Parede com ranhuras" },
+  { id: "regua", curto: "Régua", nome: "Régua ou barra", dica: "Encaixa por cima" },
+  { id: "roupas", curto: "Roupas", nome: "Roupas e expositores", dica: "Cabides, bolsas, bijuteria" },
+  { id: "acessorios", curto: "Travas", nome: "Travas e ponteiras", dica: "Antifurto e proteção" },
 ];
 
 // `preco` é o valor de 1 peça zincada, sem desconto. Cor e quantidade entram em servicos/precos.js.

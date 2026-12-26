@@ -16,6 +16,7 @@ HTML, CSS e JavaScript puros, sem etapa de build.
 | Texto da mensagem do WhatsApp | `src/servicos/whatsapp.js` |
 | Conta de ganchos por parede | `src/servicos/parede.js` |
 | Telas do cliente | `src/loja/telas/` |
+| Etiqueta de preço e cartão do produto | `src/loja/partes.js` |
 | Telas do painel | `src/painel/` |
 | Desenhos dos produtos | `src/comum/desenho.js` |
 | Paleta de cores e letras | começo de `src/estilos/base.css` |

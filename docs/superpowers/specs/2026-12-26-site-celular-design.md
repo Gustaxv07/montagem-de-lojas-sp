@@ -5,8 +5,9 @@ Lojistas de 38 a 60 anos precisam achar o gancho certo e pedir pelo WhatsApp sem
 nem decifrar opções. O dono precisa ver os pedidos e mudar preços sem mexer em código.
 
 ## Objetivos
-- Do início ao WhatsApp em 4 telas: onde pendurar, produto, medida/cor/quantidade, pedido.
-- As telas de escolha cabem em 360x740 sem rolagem.
+- Do início ao WhatsApp em 3 telas: produtos, medida/cor/quantidade, pedido.
+- Cor, medida, quantidade e botão de pedir cabem juntos em 360x740; a ficha fica logo abaixo.
+- Letra de 16px e botões de 42 a 50px: tamanho normal de loja, sem cara de site para idoso nem para adolescente.
 - Texto de 18px ou mais no conteúdo, alvos de toque de 48px ou mais, ícones sempre com texto.
 - Um preço só por item, nunca uma faixa.
 - Automático: desconto por quantidade, sugestão de quantidade, mensagem pronta, repetir pedido.
@@ -18,7 +19,7 @@ da tela (`src/estilos/computador.css`).
 ## Caminhos considerados
 1. **HTML, CSS e módulos JS sem build + Supabase (escolhido).** Publica na Vercel como hoje e é
    o mais fácil de entender. O roteador e as telas são escritos à mão.
-2. React/Next.js + Supabase. Mais recursos prontos, porém pesado e complexo para 4 telas.
+2. React/Next.js + Supabase. Mais recursos prontos, porém pesado e complexo para poucas telas.
 3. Manter o Google Sheets. Sem login, sem painel, e o site não confirma se gravou.
 
 ## Partes

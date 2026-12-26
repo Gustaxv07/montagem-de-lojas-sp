@@ -1,181 +1,150 @@
-import { comprimentoDaHaste, desenhar } from "../../comum/desenho.js";
 import { html } from "../../comum/html.js";
-import {
-  buscarMedida,
-  buscarProduto,
-  opcoesDaMedida,
-  produtosDoLocal,
-} from "../../dados/catalogo.js";
-import { ganchosParaParede } from "../../servicos/parede.js";
+import { criarPalco } from "../../comum/palco.js";
+import { buscarMedida, buscarProduto, LOCAIS, opcoesDaMedida } from "../../dados/catalogo.js";
 import { adicionarItem, QUANTIDADE_MAXIMA } from "../../servicos/pedido.js";
-import { calcularItem, emReais, proximoDesconto } from "../../servicos/precos.js";
+import { calcularItem, descontoPorQuantidade, emReais } from "../../servicos/precos.js";
+import { amostraDeCor, etiqueta } from "../partes.js";
 
-const opcao = (grupo, valor, escolhido) => html`
+const opcao = ({ grupo, valor, escolhido, conteudo = valor }) => html`
   <label class="opcao">
     <input type="radio" name="${grupo}" value="${valor}" ${valor === escolhido && "checked"} />
-    <span data-cor="${grupo === "cor" && valor.split(" ")[0]}">${valor}</span>
+    <span>${conteudo}</span>
   </label>`;
 
-const calculadora = html`
-  <dialog class="calculadora" aria-labelledby="titulo-parede">
-    <form method="dialog">
-      <h2 id="titulo-parede">Quantos eu preciso?</h2>
-      <div class="medidas-parede">
-        <label>Largura (cm)<input name="largura" type="number" inputmode="numeric" min="12" max="5000" required /></label>
-        <label>Altura (cm)<input name="altura" type="number" inputmode="numeric" min="20" max="1000" required /></label>
-      </div>
-      <p>Conta para produtos de até 10 cm de largura, com uma fileira a cada 20 cm.</p>
-      <output></output>
-      <button class="botao principal" value="usar">Usar esta quantidade</button>
-      <button class="botao" value="fechar" formnovalidate>Fechar</button>
-    </form>
-  </dialog>`;
+const loteComDesconto = (lote) => {
+  const desconto = Math.round(descontoPorQuantidade(lote) * 100);
+  return html`<b>${lote}</b><small>${desconto ? `−${desconto}%` : "peça"}</small>`;
+};
 
-function proximoLote(lotes, atual, direcao) {
-  return direcao > 0
-    ? (lotes.find((lote) => lote > atual) ?? Math.min(QUANTIDADE_MAXIMA, atual + lotes.at(-1)))
-    : (lotes.findLast((lote) => lote < atual) ?? 1);
-}
+const ficha = (produto) => html`
+  <section class="ficha"><h2>Ficha do produto</h2>
+    <dl>
+      <div><dt>Para que serve</dt><dd>${produto.uso}</dd></div>
+      <div><dt>${produto.local === "acessorios" ? "Detalhe" : "Carga"}</dt><dd>${produto.carga}</dd></div>
+      <div><dt>Onde vai</dt><dd>${LOCAIS.find(({ id }) => id === produto.local).nome}</dd></div>
+      <div><dt>Cores</dt><dd>${produto.cores.join(", ")}</dd></div>
+    </dl></section>`;
 
-export function telaProduto({ tela, acao, parametro }) {
+const quantidadeValida = (valor) => {
+  const numero = Math.floor(Number(valor));
+  return numero >= 1 && numero <= QUANTIDADE_MAXIMA ? numero : 0;
+};
+
+export function telaProduto({ tela, acao, parametro, opcoes: pedidas }) {
   const produto = buscarProduto(parametro);
   if (!produto) return null;
 
-  const unicaMedida = produto.medidas.length === 1;
+  const medidaPedida = buscarMedida(produto, pedidas.medida)?.nome;
   const escolha = {
-    medida: unicaMedida ? produto.medidas[0].nome : null,
-    cor: produto.cores[0],
-    quantidade: produto.loteInicial,
+    medida: medidaPedida ?? (produto.medidas.length === 1 ? produto.medidas[0].nome : null),
+    cor: produto.cores.includes(pedidas.cor) ? pedidas.cor : produto.cores[0],
+    quantidade: quantidadeValida(pedidas.quantidade) || produto.loteInicial,
   };
   const opcoes = () =>
     opcoesDaMedida(produto, buscarMedida(produto, escolha.medida) ?? produto.medidas[0]);
 
   tela.innerHTML = html`
     <div class="palco"></div>
-    <p class="resumo-produto"><strong>${produto.uso}.</strong> ${produto.carga}.</p>
     <form class="escolhas">
+      <fieldset><legend>Cor</legend><div class="opcoes cores" data-cores></div></fieldset>
       <fieldset><legend>Medida</legend>
         <div class="opcoes ${produto.medidas.some(({ nome }) => nome.length > 6) && "largas"}">
-          ${produto.medidas.map(({ nome }) => opcao("medida", nome, escolha.medida))}
+          ${produto.medidas.map(({ nome }) => opcao({ grupo: "medida", valor: nome, escolhido: escolha.medida }))}
         </div></fieldset>
-      <fieldset><legend>Cor</legend><div class="opcoes" data-cores></div></fieldset>
-      <fieldset><legend>Quantidade <span class="dica-desconto"></span></legend>
-        <div class="quantidade">
-          <button type="button" data-passo="-1" aria-label="Diminuir quantidade">−</button>
-          <input name="quantidade" type="number" inputmode="numeric" min="1" max="${QUANTIDADE_MAXIMA}" aria-label="Quantidade" />
-          <button type="button" data-passo="1" aria-label="Aumentar quantidade">+</button>
-        </div></fieldset>
+      <fieldset><legend>Quantidade</legend>
+        <div class="opcoes lotes" data-lotes></div>
+        <label class="outra">Outra quantidade
+          <input name="quantidade" type="number" inputmode="numeric" min="1" max="${QUANTIDADE_MAXIMA}" /></label>
+      </fieldset>
+      ${produto.calculaParede &&
+      html`<a class="ajuda" href="#/calcular/${produto.id}">Calcular quantos cabem na parede</a>`}
     </form>
-    ${produto.calculaParede &&
-    html`<button class="ajuda" type="button" data-calcular>Calcular quantos eu preciso</button>${calculadora}`}`;
-  acao.innerHTML = html`<button class="botao principal" type="button"></button>`;
+    ${ficha(produto)}`;
+  acao.innerHTML = html`<div class="fechar"><span data-preco></span>
+    <button class="botao principal" type="button"></button></div>`;
 
-  const palco = tela.querySelector(".palco");
   const formulario = tela.querySelector(".escolhas");
   const campoQuantidade = formulario.elements.quantidade;
   const botao = acao.querySelector("button");
-  const dica = tela.querySelector(".dica-desconto");
-  let hasteAnterior = 40;
-
-  function atualizarDesenho() {
-    const haste = comprimentoDaHaste(escolha.medida);
-    palco.innerHTML = desenhar(produto.desenho, { ...escolha, haste: hasteAnterior });
-    const desenho = palco.firstElementChild;
-    desenho.getBoundingClientRect();
-    desenho.style.setProperty("--haste", haste);
-    hasteAnterior = haste;
-  }
+  const mostrarNoPalco = criarPalco(tela.querySelector(".palco"), produto.desenho);
+  const atualizarDesenho = () =>
+    mostrarNoPalco(escolha.medida ?? produto.medidas[0].nome, escolha.cor);
 
   function atualizarCores() {
     const { cores } = opcoes();
     if (!cores.includes(escolha.cor)) escolha.cor = cores[0];
     tela.querySelector("[data-cores]").innerHTML = html`${cores.map((cor) =>
-      opcao("cor", cor, escolha.cor),
+      opcao({
+        grupo: "cor",
+        valor: cor,
+        escolhido: escolha.cor,
+        conteudo: html`${amostraDeCor(cor)}${cor}`,
+      }),
     )}`;
   }
 
-  function atualizarDica() {
-    const proximo = proximoDesconto(escolha.quantidade);
-    const vale = escolha.medida && escolha.quantidade && proximo <= opcoes().lotes.at(-1);
-    dica.textContent = vale
-      ? `Levando ${proximo}: ${emReais(calcularItem({ produtoId: produto.id, ...escolha, quantidade: proximo }).unitario)} cada`
-      : "";
+  function atualizarLotes() {
+    tela.querySelector("[data-lotes]").innerHTML = html`${opcoes().lotes.map((lote) =>
+      opcao({
+        grupo: "lote",
+        valor: lote,
+        escolhido: escolha.quantidade,
+        conteudo: loteComDesconto(lote),
+      }),
+    )}`;
   }
 
   function atualizarPreco() {
-    atualizarDica();
-    botao.disabled = !escolha.medida || !escolha.quantidade;
-    if (!escolha.medida) {
-      botao.textContent = "Escolha a medida";
+    const falta = (!escolha.medida && "a medida") || (!escolha.quantidade && "a quantidade");
+    botao.disabled = Boolean(falta);
+    botao.textContent = falta ? `Escolha ${falta}` : "Colocar no pedido";
+    const preco = acao.querySelector("[data-preco]");
+    if (falta) {
+      preco.replaceChildren();
       return;
     }
-    if (!escolha.quantidade) {
-      botao.textContent = "Escolha a quantidade";
-      return;
-    }
-    const { unitario, total, desconto } = calcularItem({ produtoId: produto.id, ...escolha });
-    botao.innerHTML = html`
-      <span>Colocar no pedido<small>${emReais(unitario)} cada${desconto > 0 &&
-      `, já com ${Math.round(desconto * 100)}% de desconto`}</small></span>
-      <span>${emReais(total)}</span>`;
+    const { unitario, total } = calcularItem({ produtoId: produto.id, ...escolha });
+    preco.innerHTML = etiqueta(total, `${emReais(unitario)} cada`);
   }
 
   function mudarQuantidade(quantidade) {
     escolha.quantidade = quantidade;
     campoQuantidade.value = quantidade;
+    atualizarLotes();
     atualizarPreco();
+  }
+
+  function mudarMedida(medida) {
+    const lotesAntes = opcoes().lotes;
+    escolha.medida = medida;
+    atualizarCores();
+    const { lotes } = opcoes();
+    // A chave magnética, por exemplo, sai de 1 em 1 e não de 100 em 100.
+    if (lotes !== lotesAntes) mudarQuantidade(lotes === produto.lotes ? produto.loteInicial : lotes[0]);
   }
 
   formulario.addEventListener("submit", (evento) => evento.preventDefault());
   formulario.addEventListener("input", ({ target }) => {
-    if (target.name === "quantidade") {
-      const valor = Math.floor(Number(target.value));
-      escolha.quantidade = valor >= 1 && valor <= QUANTIDADE_MAXIMA ? valor : 0;
-    } else {
-      escolha[target.name] = target.value;
-      if (target.name === "medida") {
-        const lotesAntes = opcoes().lotes;
-        atualizarCores();
-        if (lotesAntes !== produto.lotes) mudarQuantidade(lotesAntes[0]);
-      }
-      atualizarDesenho();
+    if (target.name === "lote") {
+      escolha.quantidade = Number(target.value);
+      campoQuantidade.value = target.value;
     }
+    if (target.name === "quantidade") {
+      escolha.quantidade = quantidadeValida(target.value);
+      atualizarLotes();
+    }
+    if (target.name === "cor") escolha.cor = target.value;
+    if (target.name === "medida") mudarMedida(target.value);
+    if (target.name === "cor" || target.name === "medida") atualizarDesenho();
     atualizarPreco();
-  });
-  formulario.addEventListener("click", ({ target }) => {
-    const passo = Number(target.dataset.passo);
-    if (passo) mudarQuantidade(proximoLote(opcoes().lotes, escolha.quantidade, passo));
   });
   botao.addEventListener("click", () => {
     adicionarItem({ produtoId: produto.id, ...escolha });
     location.hash = "#/pedido";
   });
-  if (produto.calculaParede) ligarCalculadora(tela, mudarQuantidade);
 
   atualizarCores();
   atualizarDesenho();
-  mudarQuantidade(produto.loteInicial);
-
-  const unicoDoLocal = produtosDoLocal(produto.local).length === 1;
-  return { titulo: produto.nome, voltar: unicoDoLocal ? "#/" : `#/local/${produto.local}` };
-}
-
-function ligarCalculadora(tela, usarQuantidade) {
-  const dialogo = tela.querySelector(".calculadora");
-  const formulario = dialogo.querySelector("form");
-  const resultado = formulario.querySelector("output");
-  const calcular = () =>
-    ganchosParaParede(
-      Number(formulario.elements.largura.value),
-      Number(formulario.elements.altura.value),
-    );
-
-  tela.querySelector("[data-calcular]").addEventListener("click", () => dialogo.showModal());
-  formulario.addEventListener("input", () => {
-    const quantidade = calcular();
-    resultado.textContent = quantidade ? `Cerca de ${quantidade} ganchos` : "";
-  });
-  formulario.addEventListener("submit", ({ submitter }) => {
-    if (submitter.value === "usar") usarQuantidade(Math.min(QUANTIDADE_MAXIMA, calcular()));
-  });
+  mudarQuantidade(escolha.quantidade);
+  return { titulo: produto.nome };
 }
