@@ -16,9 +16,10 @@ HTML, CSS e JavaScript puros, sem etapa de build.
 | Texto da mensagem do WhatsApp | `src/servicos/whatsapp.js` |
 | Conta de ganchos por parede | `src/servicos/parede.js` |
 | Telas do cliente | `src/loja/telas/` |
-| Etiqueta de preço e cartão do produto | `src/loja/partes.js` |
+| Cartão do produto | `src/loja/partes.js` |
 | Telas do painel | `src/painel/` |
-| Desenhos dos produtos | `src/comum/desenho.js` |
+| Produtos em 3D (forma, material, luz) | `src/tresd/` |
+| Fotos dos produtos | `imagens/`, geradas a partir do 3D |
 | Paleta de cores e letras | começo de `src/estilos/base.css` |
 | Ajustes para tela de computador | `src/estilos/computador.css` |
 | Tabelas e permissões do banco | `supabase/esquema.sql` |
@@ -32,3 +33,13 @@ python -m http.server 8080
 ```
 
 Abra `http://localhost:8080`. Para rodar os testes: `npm test`.
+
+## Refazer as fotos
+
+Depois de mudar um produto, uma cor ou a luz do 3D:
+
+```powershell
+node ferramentas/fotos.mjs
+```
+
+Abra `http://127.0.0.1:8770/ferramentas/fotos.html` e espere aparecer "fotos prontas".

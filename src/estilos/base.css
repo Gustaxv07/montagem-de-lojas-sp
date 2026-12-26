@@ -1,23 +1,21 @@
 :root {
-  --fundo: #ffffff;
+  --fundo: #f4f5f4;
   --superficie: #ffffff;
-  --aco: #e3e8eb;
-  --aco-claro: #f0f3f5;
-  --grafite: #202428;
-  --texto: #1a1d20;
-  --texto-suave: #4a535a;
-  --linha: #87919a;
-  --linha-leve: #d3dadf;
-  --etiqueta: #ffd21f;
-  --acento: #202428;
-  --sobre-acento: #ffffff;
-  --foco: #0b57c2;
-  --whatsapp: #0b5d38;
+  --vitrine: linear-gradient(180deg, #c9ced0, #e0e3e3);
+  --grafite: #16191b;
+  --texto: #16191b;
+  --texto-suave: #555d61;
+  --linha: #c3c9cb;
+  --linha-leve: #dfe3e3;
+  --acento: #1d4f57;
+  --sobre-escuro: #ffffff;
+  --foco: #2a7f8d;
+  --whatsapp: #0b6b3f;
   --erro: #a31616;
 
-  --fonte-titulo: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
-  --fonte-texto: "Barlow", system-ui, sans-serif;
-  --raio: 5px;
+  --fonte: "Instrument Sans", system-ui, sans-serif;
+  --raio: 12px;
+  --raio-grande: 20px;
   --margem: 16px;
   --largura: 480px;
 }
@@ -28,10 +26,12 @@
 }
 
 html {
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
+  position: relative;
   display: flex;
   flex-direction: column;
   max-width: var(--largura);
@@ -39,21 +39,20 @@ body {
   margin-inline: auto;
   background: var(--fundo);
   color: var(--texto);
-  font: 1rem/1.35 var(--fonte-texto);
+  font: 1rem/1.4 var(--fonte);
 }
 
 main {
   flex: 1;
   padding: 0 var(--margem) var(--margem);
-  outline: none;
 }
 
 h1,
-h2,
-legend,
-.botao,
-.marca {
-  font-family: var(--fonte-titulo);
+h2 {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  text-wrap: balance;
 }
 
 button,
@@ -76,6 +75,10 @@ a {
   outline-offset: 2px;
 }
 
+main:focus-visible {
+  outline: none;
+}
+
 [hidden] {
   display: none !important;
 }
@@ -84,15 +87,13 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
   width: 100%;
-  min-height: 46px;
-  padding: 8px 18px;
-  border: 1.5px solid var(--linha);
-  border-radius: var(--raio);
+  min-height: 48px;
+  padding: 8px 22px;
+  border: 1px solid var(--linha);
+  border-radius: 999px;
   background: var(--superficie);
-  font-size: 1.0625rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.15;
   text-align: center;
   text-decoration: none;
@@ -100,10 +101,10 @@ a {
 }
 
 .botao.principal {
-  min-height: 50px;
-  border-color: var(--acento);
-  background: var(--acento);
-  color: var(--sobre-acento);
+  min-height: 52px;
+  border-color: var(--grafite);
+  background: var(--grafite);
+  color: var(--sobre-escuro);
 }
 
 .botao.whatsapp {
@@ -119,21 +120,21 @@ a {
 }
 
 .botao:active:not(:disabled) {
-  transform: scale(0.985);
+  transform: scale(0.98);
 }
 
 .campo {
   display: grid;
-  gap: 4px;
+  gap: 5px;
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .campo input {
   width: 100%;
-  min-height: 44px;
+  min-height: 48px;
   padding: 8px 14px;
-  border: 1.5px solid var(--linha);
+  border: 1px solid var(--linha);
   border-radius: var(--raio);
   background: var(--superficie);
   font-size: 1rem;
@@ -147,7 +148,6 @@ a {
 .erro {
   color: var(--erro);
   font-size: 0.875rem;
-  font-weight: 700;
 }
 
 .erro:empty {
@@ -157,27 +157,4 @@ a {
 .vazio {
   padding: 40px 0;
   text-align: center;
-}
-
-/* Preço: a etiqueta amarela de gôndola */
-.etiqueta {
-  display: inline-grid;
-  padding: 5px 10px 6px;
-  border-radius: 3px;
-  background: var(--etiqueta);
-  color: var(--texto);
-  line-height: 1.1;
-}
-
-.etiqueta b,
-b.etiqueta {
-  font-family: var(--fonte-titulo);
-  font-size: 1.1875rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.etiqueta small {
-  font-size: 0.8125rem;
-  font-weight: 500;
 }

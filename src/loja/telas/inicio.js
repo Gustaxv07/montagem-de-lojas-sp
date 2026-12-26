@@ -1,73 +1,68 @@
-import { desenhar } from "../../comum/desenho.js";
 import { html } from "../../comum/html.js";
 import { ICONES } from "../../comum/icones.js";
 import { CONFIG } from "../../config.js";
 import { buscarProduto, LOCAIS, pesquisar, PRODUTOS, produtosDoLocal } from "../../dados/catalogo.js";
 import { listarItens, repetirUltimoPedido, ultimoPedido } from "../../servicos/pedido.js";
-import { calcularItem, emReais } from "../../servicos/precos.js";
+import { calcularItem } from "../../servicos/precos.js";
 import { formatarTelefone, linkDoWhatsapp } from "../../servicos/whatsapp.js";
-import { cartaoDoProduto, etiqueta, trocarCorDoCartao } from "../partes.js";
-import { desenharParede } from "./calcular.js";
+import { ligarPalco } from "../palco.js";
+import { cartaoDoProduto, trocarCorDoCartao } from "../partes.js";
 
 const MENSAGEM_AJUDA = "Olá! Não sei qual gancho serve na minha parede. Posso mandar uma foto?";
-const CAPA = { produtoId: "gancho-painel-canaletado", medida: "20 cm", cor: "Branco", quantidade: 100 };
 const EXEMPLO = { produtoId: "gancho-painel-canaletado", medida: "15 cm", cor: "Zincado" };
 const QUANTIDADES_DO_EXEMPLO = [1, 25, 50, 100, 200, 500];
 
 // Continua valendo quando o cliente abre um produto e volta.
 let localEscolhido = "";
 
-const capa = () => html`
+const capa = html`
   <section class="capa">
-    <h1>Ganchos e expositores para a sua loja</h1>
-    <p>Veja o preço na hora e peça pelo WhatsApp.</p>
-    <a href="#/produto/${CAPA.produtoId}?${new URLSearchParams({ medida: CAPA.medida, cor: CAPA.cor })}"
-      aria-label="Ver gancho para painel de ${CAPA.medida}">
-      ${desenhar(buscarProduto(CAPA.produtoId).desenho, { ...CAPA, recorte: "16 14 178 70" })}
-      ${etiqueta(calcularItem(CAPA).unitario, `gancho ${CAPA.medida}, levando ${CAPA.quantidade}`)}
-    </a>
+    <div class="capa-cena"><img src="imagens/capa.webp" alt="Parede de loja com ganchos e produtos pendurados" /></div>
+    <div class="capa-texto">
+      <h1>Sua loja montada, gancho por gancho.</h1>
+      <p>Ganchos e expositores com preço na hora e pedido pelo WhatsApp.</p>
+    </div>
   </section>`;
 
-const botaoDoLocal = ({ id, curto, desenho, cor }) => html`
-  <button type="button" data-local="${id}" aria-pressed="${String(id === localEscolhido)}">
-    <span class="vitrine">${desenho ? desenhar(desenho, { cor, medida: "10 cm" }) : ICONES.produtos}</span>${curto}
-  </button>`;
-
-const locais = () =>
-  LOCAIS.map(({ id, curto }) => ({
-    id,
-    curto,
-    desenho: produtosDoLocal(id)[0].desenho,
-    cor: id === "acessorios" ? "Vermelho" : "Cromado",
-  }));
+const botaoDoLocal = ({ id, curto }) => html`
+  <button type="button" data-local="${id}" aria-pressed="${String(id === localEscolhido)}">${curto}</button>`;
 
 const produtosEscolhidos = () => (localEscolhido ? produtosDoLocal(localEscolhido) : PRODUTOS);
 
 const catalogo = () => html`
   <section class="catalogo">
     <h2>Onde você vai pendurar?</h2>
-    <div class="locais">${[{ id: "", curto: "Todos" }, ...locais()].map(botaoDoLocal)}</div>
+    <input class="busca" type="search" placeholder="Buscar produto ou medida" aria-label="Buscar produto ou medida" />
+    <div class="locais">${[{ id: "", curto: "Todos" }, ...LOCAIS].map(botaoDoLocal)}</div>
     <div class="grade" data-grade>${produtosEscolhidos().map(cartaoDoProduto)}</div>
     <a class="ajuda" href="${linkDoWhatsapp(MENSAGEM_AJUDA)}">Não sabe qual serve? Mande uma foto</a>
   </section>`;
 
 const convite = html`
   <section class="convite">
-    <div><h2>Quantos ganchos cabem na sua parede?</h2>
-      <p>Diga a largura e a altura. O site faz a conta.</p>
-      <a class="botao principal" href="#/calcular">Calcular minha parede</a></div>
-    ${desenharParede({ colunas: 10, linhas: 4 })}
+    <h2>Quantos ganchos cabem na sua parede?</h2>
+    <p>Diga a largura e a altura. O site monta a parede em 3D e faz a conta.</p>
+    <a class="botao claro" href="#/calcular">Montar minha parede</a>
   </section>`;
 
-const precoPorQuantidade = () => html`
-  <section class="precos">
-    <h2>Quanto mais leva, menos paga</h2>
-    <p>Preço de cada gancho para painel de ${EXEMPLO.medida}, zincado:</p>
-    <ul>${QUANTIDADES_DO_EXEMPLO.map(
-      (quantidade) => html`<li><b>${emReais(calcularItem({ ...EXEMPLO, quantidade }).unitario)}</b>
-        ${quantidade === 1 ? "1 peça" : `${quantidade} peças`}</li>`,
-    )}</ul>
-  </section>`;
+const precoPorQuantidade = () => {
+  const degraus = QUANTIDADES_DO_EXEMPLO.map((quantidade) => ({
+    quantidade,
+    unitario: calcularItem({ ...EXEMPLO, quantidade }).unitario,
+  }));
+  return html`
+    <section class="precos">
+      <h2>Quanto mais leva, menos paga</h2>
+      <p>Preço de cada gancho para painel de ${EXEMPLO.medida}, zincado.</p>
+      <ul>${degraus.map(
+        ({ quantidade, unitario }) => html`
+          <li><b>${unitario.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</b>
+            <i style="--parte: ${(unitario / degraus[0].unitario).toFixed(2)}"></i>
+            <span>${quantidade}</span></li>`,
+      )}</ul>
+      <p class="legenda">Quantidade de peças</p>
+    </section>`;
+};
 
 const comoComprar = html`
   <section><h2>Como comprar</h2>
@@ -84,51 +79,50 @@ const contato = html`
   </footer>`;
 
 const paginaInicial = () => html`
-  ${capa()}
+  ${capa}
   ${!listarItens().length &&
   ultimoPedido().length > 0 &&
   html`<button class="botao repetir" type="button" data-repetir>Repetir meu último pedido</button>`}
   ${catalogo()}${convite}${precoPorQuantidade()}${comoComprar}${contato}`;
 
-function resultados(texto) {
-  const produtos = pesquisar(texto);
-  return produtos.length
-    ? html`<div class="grade">${produtos.map(cartaoDoProduto)}</div>`
-    : html`<p class="vazio">Não achei “${texto}”. Tente “painel”, “régua” ou “15 cm”.</p>`;
-}
+const NADA = (texto) =>
+  html`<p class="vazio">Não achei “${texto}”. Tente “painel”, “régua” ou “15 cm”.</p>`;
 
 export function telaInicio({ tela }) {
-  tela.innerHTML = html`
-    <div class="faixa-busca"><input class="busca" type="search" placeholder="Buscar produto ou medida" aria-label="Buscar produto ou medida" /></div>
-    <div data-conteudo></div>`;
-  const conteudo = tela.querySelector("[data-conteudo]");
+  tela.innerHTML = paginaInicial();
+  const grade = tela.querySelector("[data-grade]");
+  const busca = tela.querySelector(".busca");
 
-  const mostrar = (texto) => {
-    conteudo.innerHTML = texto ? resultados(texto) : paginaInicial();
-  };
-
-  function escolherLocal(id) {
-    localEscolhido = id;
-    for (const botao of conteudo.querySelectorAll("[data-local]")) {
-      botao.setAttribute("aria-pressed", String(botao.dataset.local === id));
+  function mostrarProdutos() {
+    const texto = busca.value.trim();
+    const produtos = texto ? pesquisar(texto) : produtosEscolhidos();
+    grade.innerHTML = produtos.length ? html`${produtos.map(cartaoDoProduto)}` : NADA(texto);
+    for (const botao of tela.querySelectorAll("[data-local]")) {
+      botao.setAttribute("aria-pressed", String(!texto && botao.dataset.local === localEscolhido));
     }
-    conteudo.querySelector("[data-grade]").innerHTML = html`${produtosEscolhidos().map(cartaoDoProduto)}`;
   }
 
-  tela.querySelector(".busca").addEventListener("input", ({ target }) => mostrar(target.value.trim()));
-  conteudo.addEventListener("click", ({ target }) => {
+  busca.addEventListener("input", mostrarProdutos);
+  tela.querySelector(".catalogo").addEventListener("click", ({ target }) => {
     const botao = target.closest("button");
     if (!botao) return;
-    if ("local" in botao.dataset) escolherLocal(botao.dataset.local);
-    if (botao.dataset.escolherCor) {
+    if ("local" in botao.dataset) {
+      localEscolhido = botao.dataset.local;
+      busca.value = "";
+      mostrarProdutos();
+    } else {
       trocarCorDoCartao(botao, buscarProduto(botao.closest(".cartao").dataset.produto));
     }
-    if ("repetir" in botao.dataset) {
-      repetirUltimoPedido();
-      location.hash = "#/pedido";
-    }
+  });
+  tela.querySelector("[data-repetir]")?.addEventListener("click", () => {
+    repetirUltimoPedido();
+    location.hash = "#/pedido";
   });
 
-  mostrar("");
+  const opcoes = { sombraNaParede: false, margem: 1, giro: 0.35, entrada: 0.3 };
+  ligarPalco(tela.querySelector(".capa-cena"), opcoes, (estudio, { criarVitrine }) => {
+    const vitrine = criarVitrine();
+    estudio.mostrar(vitrine, vitrine.enquadrar);
+  });
   return {};
 }

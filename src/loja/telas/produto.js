@@ -1,9 +1,10 @@
 import { html } from "../../comum/html.js";
-import { criarPalco } from "../../comum/palco.js";
 import { buscarMedida, buscarProduto, LOCAIS, opcoesDaMedida } from "../../dados/catalogo.js";
 import { adicionarItem, QUANTIDADE_MAXIMA } from "../../servicos/pedido.js";
 import { calcularItem, descontoPorQuantidade, emReais } from "../../servicos/precos.js";
-import { amostraDeCor, etiqueta } from "../partes.js";
+import { fotoDoProduto } from "../fotos.js";
+import { ligarPalco } from "../palco.js";
+import { amostraDeCor } from "../partes.js";
 
 const opcao = ({ grupo, valor, escolhido, conteudo = valor }) => html`
   <label class="opcao">
@@ -44,7 +45,8 @@ export function telaProduto({ tela, acao, parametro, opcoes: pedidas }) {
     opcoesDaMedida(produto, buscarMedida(produto, escolha.medida) ?? produto.medidas[0]);
 
   tela.innerHTML = html`
-    <div class="palco"></div>
+    <div class="palco"><div class="palco-cena"><img src="${fotoDoProduto(produto, escolha)}" alt="${produto.nome}" /></div>
+      <svg class="cota" aria-hidden="true"><path /></svg><output class="cota-texto"></output></div>
     <form class="escolhas">
       <fieldset><legend>Cor</legend><div class="opcoes cores" data-cores></div></fieldset>
       <fieldset><legend>Medida</legend>
@@ -66,7 +68,7 @@ export function telaProduto({ tela, acao, parametro, opcoes: pedidas }) {
   const formulario = tela.querySelector(".escolhas");
   const campoQuantidade = formulario.elements.quantidade;
   const botao = acao.querySelector("button");
-  const mostrarNoPalco = criarPalco(tela.querySelector(".palco"), produto.desenho);
+  let mostrarNoPalco = () => {};
   const atualizarDesenho = () =>
     mostrarNoPalco(escolha.medida ?? produto.medidas[0].nome, escolha.cor);
 
@@ -104,7 +106,7 @@ export function telaProduto({ tela, acao, parametro, opcoes: pedidas }) {
       return;
     }
     const { unitario, total } = calcularItem({ produtoId: produto.id, ...escolha });
-    preco.innerHTML = etiqueta(total, `${emReais(unitario)} cada`);
+    preco.innerHTML = html`<b>${emReais(total)}</b>${emReais(unitario)} cada`;
   }
 
   function mudarQuantidade(quantidade) {
@@ -144,7 +146,59 @@ export function telaProduto({ tela, acao, parametro, opcoes: pedidas }) {
   });
 
   atualizarCores();
-  atualizarDesenho();
   mudarQuantidade(escolha.quantidade);
+  ligarPalco(...prepararPalco(tela.querySelector(".palco"), produto.desenho, (mostrar) => {
+    mostrarNoPalco = mostrar;
+    atualizarDesenho();
+  }));
   return { titulo: produto.nome };
+}
+
+const CRESCER_MS = 320;
+const SO_COMPRIMENTO = /^(\d+) cm$/;
+
+/** Argumentos do palco do produto: gira com o dedo, mostra a medida e cresce até o novo tamanho. */
+function prepararPalco(palco, tipo, aoLigar) {
+  const linha = palco.querySelector(".cota path");
+  const texto = palco.querySelector(".cota-texto");
+  let cota = null;
+  let comprimento = null;
+  let animacao = 0;
+
+  function posicionarCota(naTela) {
+    linha.parentElement.toggleAttribute("hidden", !cota);
+    texto.hidden = !cota;
+    if (!cota) return;
+    const [x1, y1] = naTela(cota.de);
+    const [x2, y2] = naTela(cota.ate);
+    linha.setAttribute("d", `M${x1} ${y1 - 6}v12M${x1} ${y1}L${x2} ${y2}M${x2} ${y2 - 6}v12`);
+    texto.textContent = cota.texto;
+    texto.style.translate = `calc(${(x1 + x2) / 2}px - 50%) calc(${(y1 + y2) / 2}px - 50%)`;
+  }
+
+  const usar = (estudio, { criarModelo }) => {
+    const pintar = (medida, cor) => {
+      const pronto = criarModelo(tipo, { medida, cor });
+      cota = pronto.cota && { ...pronto.cota, texto: pronto.texto };
+      estudio.mostrar(pronto);
+    };
+    aoLigar((medida, cor) => {
+      cancelAnimationFrame(animacao);
+      const novo = Number(SO_COMPRIMENTO.exec(medida)?.[1]) || null;
+      const antigo = comprimento;
+      comprimento = novo;
+      if (!novo || !antigo || novo === antigo) {
+        pintar(medida, cor);
+        return;
+      }
+      const inicio = performance.now();
+      const crescer = (agora) => {
+        const t = Math.min(1, Math.max(0, (agora - inicio) / CRESCER_MS));
+        pintar(`${Math.round(antigo + (novo - antigo) * (1 - (1 - t) ** 3))} cm`, cor);
+        if (t < 1) animacao = requestAnimationFrame(crescer);
+      };
+      animacao = requestAnimationFrame(crescer);
+    });
+  };
+  return [palco.querySelector(".palco-cena"), { margem: 0.82, entrada: 0.5, aoDesenhar: posicionarCota }, usar];
 }

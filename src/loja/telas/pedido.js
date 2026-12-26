@@ -1,4 +1,3 @@
-import { desenhar } from "../../comum/desenho.js";
 import { html } from "../../comum/html.js";
 import { buscarProduto } from "../../dados/catalogo.js";
 import { bancoConfigurado, registrarPedido } from "../../servicos/banco.js";
@@ -9,6 +8,7 @@ import {
   removerItem,
   salvarCliente,
 } from "../../servicos/pedido.js";
+import { fotoDoProduto } from "../fotos.js";
 import { calcularItem, calcularTotal, emReais } from "../../servicos/precos.js";
 import {
   digitosDoTelefone,
@@ -25,7 +25,7 @@ const novoCodigo = () =>
 
 const linhaDoItem = (item, indice) => html`
   <li>
-    <span class="vitrine">${desenhar(buscarProduto(item.produtoId).desenho, item)}</span>
+    <img class="vitrine" src="${fotoDoProduto(buscarProduto(item.produtoId), item)}" alt="" width="112" height="91" />
     <span class="item-texto"><strong>${item.quantidade}x ${buscarProduto(item.produtoId).nome}</strong>
       <span>${item.medida}, ${item.cor}</span></span>
     <span class="item-lado"><b>${emReais(calcularItem(item).total)}</b>
@@ -83,7 +83,7 @@ export function telaPedido({ tela, acao }) {
   const cliente = lerCliente();
   tela.innerHTML = html`
     <ul class="itens"></ul>
-    <p class="total"><span>Total estimado</span><b class="etiqueta"></b></p>
+    <p class="total"><span>Total estimado</span><b></b></p>
     <a class="ajuda" href="#/">Colocar mais produtos</a>
     <form class="dados" id="dados" novalidate>
       ${campo({ nome: "nome", rotulo: "Seu nome ou loja", valor: cliente.nome, extra: html`autocomplete="name"` })}

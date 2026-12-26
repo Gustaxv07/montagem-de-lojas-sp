@@ -1,6 +1,6 @@
 @media (min-width: 860px) {
   :root {
-    --largura: 1120px;
+    --largura: 1160px;
     --margem: 32px;
   }
 
@@ -8,68 +8,44 @@
     flex: none;
   }
 
-  /* Faixas que vão de uma ponta à outra da tela */
-  .topo,
-  .faixa-busca,
-  .capa,
-  .contato,
-  .convite {
-    border-image: linear-gradient(var(--faixa), var(--faixa)) fill 0 / / 0 100vmax;
-    --faixa: var(--grafite);
-  }
-
-  .convite {
-    --faixa: var(--aco);
-  }
-
   .topo {
-    min-height: 68px;
-  }
-
-  .faixa-busca {
-    padding-block: 8px 16px;
+    min-height: 72px;
+    justify-content: flex-start;
+    gap: 22px;
   }
 
   .marca {
-    font-size: 1.625rem;
+    font-size: 1.5rem;
   }
 
-  .topo h1,
-  .topo .marca-local {
-    margin-right: auto;
-    margin-left: 20px;
-    font-size: 1rem;
-  }
-
-  .topo h1 {
-    font-size: 1.375rem;
+  :is([data-tela="produto"], [data-tela="calcular"]) .topo {
+    background: none;
   }
 
   .menu {
     position: absolute;
-    top: 0;
-    right: max(32px, calc(50vw - 528px));
+    top: 12px;
+    right: var(--margem);
     bottom: auto;
     grid-template-columns: repeat(4, auto);
-    gap: 8px;
-    border: 0;
-    background: none;
+    margin: 0;
+    padding: 4px;
+    border-radius: 999px;
   }
 
   .menu a {
     grid-auto-flow: column;
     align-items: center;
-    gap: 8px;
-    height: 68px;
-    padding-inline: 12px;
-    color: #dbe1e5;
-    font-size: 1rem;
+    gap: 7px;
+    min-height: 40px;
+    padding-inline: 16px;
+    border-radius: 999px;
+    font-size: 0.9375rem;
   }
 
-  .menu [aria-current] {
-    border-bottom: 4px solid var(--etiqueta);
-    box-shadow: none;
-    color: #ffffff;
+  .menu .icone {
+    width: 18px;
+    height: 18px;
   }
 
   .menu b {
@@ -78,96 +54,115 @@
 
   .rodape-fixo {
     border-top: 0;
+    background: none;
   }
 
   .rodape-fixo > * {
-    max-width: 512px;
+    max-width: 500px;
     margin-left: auto;
   }
 
-  :is(.opcao:hover span, .botao:hover) {
+  .opcao:hover span,
+  .botao:hover {
     border-color: var(--grafite);
   }
 
-  /* Início */
+  /* A vitrine ocupa a tela de ponta a ponta. */
   .capa {
+    width: 100vw;
+    height: 620px;
+    margin-inline: calc(50% - 50vw);
+  }
+
+  .capa-cena {
+    left: 38%;
+  }
+
+  .capa-texto {
     display: grid;
-    grid-template-columns: 1fr 1.25fr;
-    grid-template-rows: 1fr auto auto 1fr;
-    column-gap: 40px;
-    margin: 0;
-    padding: 20px 0 44px;
-    border-image-source: radial-gradient(440px 200px at calc(50% + 230px) 55%, #59636b, var(--grafite));
-    overflow: visible;
+    align-content: center;
+    inset: 0;
+    padding: 72px max(32px, calc(50vw - 548px)) 0;
+    background: linear-gradient(90deg, var(--grafite) 38%, rgb(22 25 27 / 0%) 66%);
   }
 
   .capa h1 {
-    grid-row: 2;
-    font-size: 3rem;
+    max-width: 7.5em;
+    font-size: 4.25rem;
   }
 
   .capa p {
-    grid-row: 3;
-    margin-top: 14px;
-    font-size: 1.125rem;
-  }
-
-  .capa a {
-    grid-column: 2;
-    grid-row: 1 / -1;
-  }
-
-  .capa .desenho {
-    width: 100%;
+    max-width: 22em;
+    margin-top: 20px;
+    font-size: 1.25rem;
   }
 
   main h2 {
-    font-size: 1.625rem;
+    font-size: 2.25rem;
   }
 
   section + section {
-    margin-top: 64px;
+    margin-top: 80px;
   }
 
   .capa ~ .catalogo {
-    margin-top: 44px;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 22px 32px;
+    align-items: center;
+    margin-top: 52px;
+  }
+
+  .catalogo h2 {
+    grid-column: 1 / -1;
+  }
+
+  .busca {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
   }
 
   .locais {
-    grid-template-columns: repeat(5, 96px);
-    gap: 16px;
-    margin-block: 18px 30px;
+    grid-row: 2;
+    justify-content: flex-start;
+    margin: 0;
   }
 
   .locais button {
-    font-size: 1rem;
+    flex: none;
+    padding-inline: 20px;
+  }
+
+  .grade,
+  .catalogo .ajuda {
+    grid-column: 1 / -1;
   }
 
   .grade {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 36px 24px;
-  }
-
-  .cartao .vitrine {
-    height: 180px;
-    padding: 18px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px 24px;
   }
 
   .convite {
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 48px;
-    margin-inline: 0;
-    padding: 44px 0;
+    padding: 56px;
+  }
+
+  .convite h2 {
+    max-width: 14em;
   }
 
   .convite .botao {
-    max-width: 320px;
+    max-width: 260px;
   }
 
   .precos ul {
-    grid-template-columns: repeat(6, 1fr);
-    gap: 14px;
+    gap: 20px;
+  }
+
+  .precos i {
+    height: calc(180px * var(--parte));
+    border-radius: 14px;
   }
 
   .passos {
@@ -175,24 +170,20 @@
     gap: 40px;
   }
 
-  /* Produto, calculadora e pedido: o que se vê à esquerda, o que se decide à direita */
+  /* Produto, parede e pedido: o que se vê à esquerda, o que se decide à direita */
   main:has(> .palco),
   main:has(.dados) {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 32px;
+    grid-template-columns: 1fr 500px;
+    column-gap: 40px;
     align-items: start;
-    padding-top: 32px;
+    padding-top: 16px;
   }
 
   main > .palco {
-    height: 340px;
+    height: 460px;
     margin: 0;
-    border-radius: var(--raio);
-  }
-
-  .palco .desenho {
-    height: 290px;
+    border-radius: 28px;
   }
 
   .escolhas {
@@ -214,6 +205,6 @@
   }
 
   .enviado {
-    max-width: 512px;
+    max-width: 500px;
   }
 }

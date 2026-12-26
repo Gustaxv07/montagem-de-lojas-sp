@@ -8,7 +8,9 @@ nem decifrar opções. O dono precisa ver os pedidos e mudar preços sem mexer e
 - Do início ao WhatsApp em 3 telas: produtos, medida/cor/quantidade, pedido.
 - Cor, medida, quantidade e botão de pedir cabem juntos em 360x740; a ficha fica logo abaixo.
 - Letra de 16px e botões de 42 a 50px: tamanho normal de loja, sem cara de site para idoso nem para adolescente.
-- Texto de 18px ou mais no conteúdo, alvos de toque de 48px ou mais, ícones sempre com texto.
+- Ícones sempre com texto.
+- Produtos em 3D: o cliente gira com o dedo e vê cor e medida mudarem. Os cartões usam fotos tiradas do
+  mesmo 3D, e a foto fica no lugar quando o aparelho não abre a cena.
 - Um preço só por item, nunca uma faixa.
 - Automático: desconto por quantidade, sugestão de quantidade, mensagem pronta, repetir pedido.
 
@@ -24,6 +26,7 @@ da tela (`src/estilos/computador.css`).
 
 ## Partes
 - `src/loja/`: telas do cliente. `src/painel/`: telas do dono. `src/servicos/`: regras sem tela.
+- `src/tresd/`: produtos, parede e luz em 3D (three.js). `ferramentas/`: gera as fotos de `imagens/`.
 - `src/dados/catalogo.js`: produtos e preços iniciais. Preços salvos no banco têm prioridade.
 - `supabase/esquema.sql`: tabelas e permissões. Visitante só cria pedido e lê preços; só quem
   está na tabela `donos` vê pedidos e altera preços.

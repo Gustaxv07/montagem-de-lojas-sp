@@ -1,10 +1,6 @@
-import { desenhar } from "../comum/desenho.js";
 import { html } from "../comum/html.js";
 import { calcularItem, emReais } from "../servicos/precos.js";
-
-// Etiqueta amarela de gôndola: todo preço do site aparece nela.
-export const etiqueta = (valor, detalhe) => html`
-  <span class="etiqueta"><b>${emReais(valor)}</b><small>${detalhe}</small></span>`;
+import { fotoDoProduto } from "./fotos.js";
 
 export const amostraDeCor = (cor) => html`<i class="amostra" data-cor="${cor.split(" ")[0]}"></i>`;
 
@@ -21,10 +17,10 @@ const linkDoCartao = (produto, cor) => `#/produto/${produto.id}?${new URLSearchP
 const miolo = (produto, cor) => {
   const { valor, quantidade } = menorPreco(produto, cor);
   return html`
-    <span class="vitrine">${desenhar(produto.desenho, { cor })}</span>
+    <img class="vitrine" src="${fotoDoProduto(produto, { cor })}" alt="${produto.nome}, ${cor}" width="560" height="455" loading="lazy" />
     <strong>${produto.nome}</strong>
     <span class="uso">${produto.uso}</span>
-    ${etiqueta(valor, `cada, levando ${quantidade}`)}`;
+    <span class="preco"><b>${emReais(valor)}</b> cada, levando ${quantidade}</span>`;
 };
 
 export const cartaoDoProduto = (produto) => {

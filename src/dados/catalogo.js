@@ -145,7 +145,7 @@ export const PRODUTOS = [
     medidas: [
       { nome: "Gancho comum", preco: 3.2 },
       { nome: "Gancho reforçado", preco: 3.7 },
-      { nome: "Chave magnética", preco: 42, cores: ["Preto"], lotes: [1, 2, 5] },
+      { nome: "Chave magnética", foto: "chave", preco: 42, cores: ["Preto"], lotes: [1, 2, 5] },
     ],
     cores: ["Vermelho", "Preto", "Branco"],
     lotes: LOTES_GANCHO,
@@ -161,7 +161,7 @@ export const PRODUTOS = [
     medidas: [
       { nome: "Ponteira comum", preco: 0.36 },
       { nome: "Ponteira reforçada", preco: 0.44 },
-      { nome: "Porta-etiqueta", preco: 1.25, cores: ["Transparente"] },
+      { nome: "Porta-etiqueta", foto: "etiqueta", preco: 1.25, cores: ["Transparente"] },
     ],
     cores: ["Preto", "Branco", "Transparente", "Vermelho"],
     lotes: [50, 100, 200, 500],

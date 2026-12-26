@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Gerar fotos dos produtos</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316191b'/%3E%3Cpath d='M9 7h4v18M13 15h8l4-5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <script type="importmap">
+      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/" } }
+    </script>
+    <style>
+      body { margin: 16px; background: #ecedec; font: 14px sans-serif; }
+      #palco, #capa { position: absolute; left: -9999px; width: 560px; height: 455px; }
+      #capa { width: 900px; height: 900px; }
+      #fotos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+      img { width: 100%; }
+    </style>
+  </head>
+  <body>
+    <p id="aviso">Gerando…</p>
+    <div id="palco"></div>
+    <div id="capa"></div>
+    <div id="fotos"></div>
+    <script type="module">
+      // Fotografa cada produto em cada cor e grava em imagens/produtos (ver ferramentas/fotos.mjs).
+      import { PRODUTOS } from "../src/dados/catalogo.js";
+      import { fotoDoProduto } from "../src/loja/fotos.js";
+      import { abrirEstudio } from "../src/tresd/estudio.js";
+      import { criarModelo } from "../src/tresd/modelos.js";
+      import { criarVitrine } from "../src/tresd/parede.js";
+
+      const estudio = abrirEstudio(document.querySelector("#palco"), { margem: 0.9 });
+      const poses = PRODUTOS.flatMap((produto) => {
+        const comum = produto.medidas.find(({ nome }) => nome === "15 cm") ?? produto.medidas[0];
+        return [
+          ...produto.cores.map((cor) => ({ produto, cor, medida: comum.nome })),
+          ...produto.medidas.filter(({ foto }) => foto).map(({ nome, cores }) => ({ produto, cor: cores[0], medida: nome })),
+        ];
+      });
+      for (const { produto, cor, medida } of poses) {
+        const { cota, ...modelo } = criarModelo(produto.desenho, { medida, cor });
+        estudio.mostrar(modelo);
+        await fotografar(estudio, fotoDoProduto(produto, { cor, medida }));
+      }
+
+      const capa = document.querySelector("#capa");
+      const vitrine = criarVitrine();
+      const estudioDaCapa = abrirEstudio(capa, { sombraNaParede: false, margem: 1 });
+      estudioDaCapa.mostrar(vitrine, vitrine.enquadrar);
+      await fotografar(estudioDaCapa, "imagens/capa.webp");
+
+      async function fotografar(palco, caminho) {
+        palco.desenharAgora();
+        const tela = document.querySelector("canvas");
+        const arquivo = await new Promise((pronto) => tela.toBlob(pronto, "image/webp", 0.86));
+        const resposta = await fetch(`/salvar?caminho=${caminho}`, { method: "POST", body: arquivo });
+        if (!resposta.ok) throw new Error(`não gravou ${caminho}`);
+        const foto = new Image();
+        foto.src = URL.createObjectURL(arquivo);
+        document.querySelector("#fotos").append(foto);
+      }
+      document.querySelector("#aviso").textContent = `${poses.length} fotos prontas`;
+    </script>
+  </body>
+</html>
