@@ -147,8 +147,8 @@
   height: 29px;
 }
 
-/* No pedido, o botão principal já é o do WhatsApp. */
-[data-tela="pedido"]:has(.rodape-fixo:not(:empty)) .flutuante {
+/* Some quando o botão principal da tela já é o do WhatsApp. */
+body:has(.rodape-fixo .whatsapp) .flutuante {
   display: none;
 }
 
@@ -851,7 +851,7 @@ main .ficha h2 {
     box-shadow: none;
   }
 
-  body:not([data-tela="pedido"]) .rodape-fixo {
+  .rodape-fixo:not(:has(.whatsapp)) {
     padding-right: calc(var(--margem) + 62px);
   }
 

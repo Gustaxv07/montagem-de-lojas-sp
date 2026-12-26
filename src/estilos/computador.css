@@ -218,7 +218,7 @@
 
 /* Sem margem sobrando ao lado, o botão do rodapé abre espaço para o do WhatsApp. */
 @media (min-width: 860px) and (max-width: 1299px) {
-  body:not([data-tela="pedido"]) .rodape-fixo {
+  .rodape-fixo:not(:has(.whatsapp)) {
     padding-right: 88px;
   }
 }
