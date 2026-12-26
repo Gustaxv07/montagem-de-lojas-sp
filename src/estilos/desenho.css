@@ -73,38 +73,42 @@
 }
 
 .desenho .ponta,
+.desenho .ponta-borda,
 .desenho .acompanha {
-  transform: translateX(calc(58px + var(--haste) * 1px));
+  transform: translateX(calc(var(--haste) * 1px));
 }
 
 .desenho .haste,
 .desenho .ponta,
+.desenho .ponta-borda,
 .desenho .acompanha {
   transition: 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
   transition-property: transform, width;
 }
 
-.desenho .ponta {
+.desenho .ponta,
+.desenho .ponta-borda {
   fill: none;
   stroke: var(--contorno);
   stroke-linecap: round;
 }
 
-.desenho .gancho-chapa,
-.desenho .gancho-regua {
-  fill: none;
-  stroke: var(--contorno);
-  stroke-width: 5;
+.desenho .ponta {
+  stroke: var(--medio);
 }
 
-.desenho .gancho-regua {
-  stroke-width: 7;
-  stroke-linejoin: round;
+.desenho .dobra {
+  fill: var(--escuro);
+  stroke: var(--contorno);
+  stroke-width: 1.5;
+}
+
+.desenho .furo-chapa {
+  fill: var(--contorno);
 }
 
 .desenho .inclinado {
-  transform: rotate(9deg);
-  transform-origin: 58px 84px;
+  transform: rotate(8deg);
 }
 
 .desenho .esfera {
@@ -113,7 +117,7 @@
   stroke-width: 1.5;
 }
 
-.desenho .pino,
+.desenho .preto,
 .desenho .furo {
   fill: #0e1318;
 }
@@ -153,6 +157,7 @@
 .desenho .cota text {
   fill: var(--acento);
   font: 800 22px var(--fonte-titulo);
+  text-anchor: end;
 }
 
 @media (prefers-reduced-motion: reduce) {
