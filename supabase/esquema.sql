@@ -47,7 +47,7 @@ grant select on public.precos to anon, authenticated;
 grant insert, update on public.precos to authenticated;
 -- Só estas colunas: o visitante não escolhe a data nem a situação do pedido.
 grant insert (codigo, nome, whatsapp, cidade, itens, total) on public.pedidos to anon, authenticated;
-grant select, update (situacao) on public.pedidos to authenticated;
+grant select, delete, update (situacao) on public.pedidos to authenticated;
 
 create policy "todos leem precos" on public.precos for select using (true);
 create policy "dono cria precos" on public.precos for insert to authenticated with check (public.eh_dono());
@@ -58,6 +58,7 @@ create policy "todos criam pedido" on public.pedidos for insert to anon, authent
 create policy "dono le pedidos" on public.pedidos for select to authenticated using (public.eh_dono());
 create policy "dono muda pedidos" on public.pedidos for update to authenticated
   using (public.eh_dono()) with check (public.eh_dono());
+create policy "dono remove pedidos" on public.pedidos for delete to authenticated using (public.eh_dono());
 
 -- Depois de criar o usuário do dono em Authentication > Users, rode com o e-mail dele:
 -- insert into public.donos select id from auth.users where email = 'EMAIL_DO_DONO';

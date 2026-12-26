@@ -57,6 +57,12 @@ export const mudarSituacao = (id, situacao) =>
     body: JSON.stringify({ situacao }),
   });
 
+export const removerPedido = (id) =>
+  chamarComoDono(`/rest/v1/pedidos?id=eq.${encodeURIComponent(id)}`, {
+    method: "DELETE",
+    headers: { Prefer: "return=minimal" },
+  });
+
 export const salvarPreco = (produtoId, medida, preco) =>
   chamarComoDono("/rest/v1/precos", {
     method: "POST",

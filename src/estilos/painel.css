@@ -89,6 +89,42 @@ main {
   font: 600 1.375rem var(--fonte);
 }
 
+.botao.remover {
+  border-color: transparent;
+  background: none;
+  color: var(--erro);
+}
+
+.botao.perigo {
+  border-color: var(--erro);
+  background: var(--erro);
+  color: var(--sobre-escuro);
+}
+
+.confirmar {
+  width: min(400px, 100% - 2 * var(--margem));
+  margin: auto;
+  padding: 22px;
+  border: 0;
+  border-radius: var(--raio-grande);
+  background: var(--superficie);
+  color: var(--texto);
+}
+
+.confirmar::backdrop {
+  background: rgb(22 25 27 / 0.55);
+}
+
+.confirmar form {
+  display: grid;
+  gap: 12px;
+}
+
+.confirmar h2 {
+  font-size: 1.375rem;
+  overflow-wrap: anywhere;
+}
+
 .explica {
   margin-bottom: 12px;
 }
