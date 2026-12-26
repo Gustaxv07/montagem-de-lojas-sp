@@ -1,0 +1,713 @@
+/* ============================================================================
+ * ESTILOS DA CENTRAL DE FERRAMENTAS MOBILE
+ * ----------------------------------------------------------------------------
+ * Cobre o seletor segmentado (`#painel-ferramentas`) e as 3 ferramentas:
+ * 1) Régua Visual de Tamanhos (5cm–30cm)
+ * 2) Calculadora Rápida de Parede / Expositor
+ * 3) Comparador de Acabamentos, Encaixes/Cargas e Kits Prontos
+ * ============================================================================ */
+
+.painel-ferramentas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.ferramentas-cabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-xs);
+}
+
+.ferramentas-titulo {
+  margin: 6px 0 0;
+  font-size: clamp(17px, 4vw, 22px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.controle-segmentado {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+  border: 1px solid var(--line);
+}
+
+.segmento-btn {
+  min-height: 38px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: calc(var(--radius-sm) - 3px);
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.2;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.segmento-btn:hover {
+  color: var(--ink);
+}
+
+.segmento-btn.ativo,
+.segmento-btn[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--accent-text);
+  box-shadow: var(--shadow-xs);
+}
+
+.painel-ferramenta-item {
+  min-width: 0;
+}
+
+/* Cartão padrão de cada ferramenta */
+.ferramenta-cartao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-xs);
+  min-width: 0;
+}
+
+.ferramenta-cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.ferramenta-titulo {
+  margin: 6px 0 2px;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.22;
+  color: var(--ink);
+}
+
+.ferramenta-subtitulo {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  max-width: 66ch;
+}
+
+.campo-bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.campo-rotulo {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.grupo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.grupo-chips-compacto .chip {
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+}
+
+.chip-acabamento {
+  gap: 6px;
+}
+
+.bolinha-cor {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid #94a3b8;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.bolinha-branco {
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+
+.bolinha-zincado {
+  background: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 100%);
+  border-color: #64748b;
+}
+
+.bolinha-cromado {
+  background: linear-gradient(135deg, #ffffff 0%, #52525b 48%, #f4f4f5 75%, #27272a 100%);
+  border-color: #27272a;
+}
+
+/* ============================================================================
+ * FERRAMENTA 1: RÉGUA VISUAL (5cm–30cm)
+ * ============================================================================ */
+
+.regua-controles-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.regua-topo-medida {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.regua-valor-ativo {
+  font-size: 13px;
+  color: var(--accent-text);
+}
+
+.regua-botoes-medida {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.regua-btn-medida {
+  min-height: 38px;
+  padding: 4px 2px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--line);
+  background: var(--surface-stage);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.regua-btn-medida:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.regua-btn-medida.ativo,
+.regua-btn-medida[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.regua-btn-medida:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: var(--surface-muted);
+  text-decoration: line-through;
+}
+
+.regua-slider-linha {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.regua-slider {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.nota-regra-grade {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-xs);
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-size: 12px;
+}
+
+.regua-palco {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--surface-stage);
+  border: 1px solid var(--line);
+}
+
+.regua-palco-ilustracao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;
+}
+
+.regua-ilustracao-svg {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+}
+
+.regua-escala-svg {
+  width: 100%;
+  height: auto;
+}
+
+.regua-resultado-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.regua-metrica {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-stage);
+  border: 1px solid var(--line);
+}
+
+.metrica-rotulo {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-tertiary);
+}
+
+.metrica-valor {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--accent-text);
+}
+
+.metrica-texto-ideal {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.metrica-detalhe {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.ferramenta-rodape-acao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  border: 1px solid var(--line);
+}
+
+.ferramenta-resumo-acao {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ferramenta-resumo-acao strong {
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.ferramenta-resumo-acao span {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+/* ============================================================================
+ * FERRAMENTA 2: CALCULADORA DE PAREDE / EXPOSITOR
+ * ============================================================================ */
+
+.calc-formulario-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.calc-input-linha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.campo-input {
+  width: 100%;
+  max-width: 140px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface-stage);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.campo-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.calc-unidade {
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.calc-opcionais {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.calc-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface-stage);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.calc-check input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.calc-resultado-painel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.calc-grade-caixa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-stage);
+  border: 1px solid var(--line);
+}
+
+.calc-grade-svg {
+  width: 100%;
+  max-width: 290px;
+  height: auto;
+}
+
+.calc-grade-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.calc-metricas-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.calc-metrica {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-stage);
+  border: 1px solid var(--line);
+}
+
+.calc-metrica-destaque {
+  background: var(--amber-soft);
+}
+
+.calc-metrica-destaque .metrica-valor {
+  color: var(--amber);
+}
+
+/* ============================================================================
+ * FERRAMENTA 3: COMPARADOR DE ACABAMENTOS, CARGAS & KITS
+ * ============================================================================ */
+
+.comparador-pilha {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.comparador-painel-duplo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.comparador-palco {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-stage);
+  border: 1px solid var(--line);
+}
+
+.comparador-legenda-palco {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  text-align: center;
+}
+
+.comparador-ficha {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.comparador-linha {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-stage);
+  border: 1px solid var(--line);
+}
+
+.comparador-linha dt {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-tertiary);
+  margin-bottom: 2px;
+}
+
+.comparador-linha dd {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.comparador-tabela-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.comparador-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.tabela-cargas {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  background: var(--surface-stage);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.tabela-cargas th,
+.tabela-cargas td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.tabela-cargas th {
+  background: var(--surface-muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.tabela-cargas tr:last-child td {
+  border-bottom: 0;
+}
+
+.comparador-dica {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-xs);
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.combos-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.combo-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--surface-stage);
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+
+.combo-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.combo-pecas {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.combo-titulo {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.combo-lista {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.combo-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: var(--space-2);
+  border-top: 1px dashed var(--line);
+}
+
+.combo-preco {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.combo-preco span {
+  font-size: 11px;
+  color: var(--ink-tertiary);
+}
+
+.combo-preco strong {
+  font-size: 13.5px;
+  color: var(--accent-text);
+}
+
+/* ============================================================================
+ * RESPONSIVIDADE DESKTOP (>= 860px)
+ * ============================================================================ */
+
+@media (min-width: 860px) {
+  .ferramentas-cabecalho {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .controle-segmentado {
+    min-width: 390px;
+  }
+
+  .regua-controles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .regua-resultado-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .regua-metrica-larga {
+    grid-column: 1 / -1;
+  }
+
+  .ferramenta-rodape-acao {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .calc-formulario-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .calc-campo-largo {
+    grid-column: 1 / -1;
+  }
+
+  .calc-resultado-painel {
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .comparador-painel-duplo {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+
+  .combos-grade {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
