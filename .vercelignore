@@ -1,4 +1,5 @@
-README.md
-COMO-PUBLICAR.md
-google-apps-script.gs
+*.md
+docs/
+supabase/
 tests/
+package.json
