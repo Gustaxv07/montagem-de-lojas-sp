@@ -19,8 +19,11 @@ const capa = html`
   <section class="capa">
     <div class="capa-cena"><img src="imagens/capa.webp" alt="Parede de loja com ganchos e produtos pendurados" /></div>
     <div class="capa-texto">
-      <h1>Sua loja montada, gancho por gancho.</h1>
-      <p>Ganchos e expositores com preço na hora e pedido pelo WhatsApp.</p>
+      <div class="capa-frase">
+        <h1>Sua loja montada, gancho por gancho.</h1>
+        <p>Ganchos e expositores com preço na hora e pedido pelo WhatsApp.</p>
+      </div>
+      <a class="botao claro" href="#/calcular">Montar minha parede</a>
     </div>
   </section>`;
 

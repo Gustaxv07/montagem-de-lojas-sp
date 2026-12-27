@@ -93,6 +93,16 @@
     background: linear-gradient(90deg, var(--grafite) 38%, rgb(22 25 27 / 0%) 66%);
   }
 
+  .capa-frase {
+    padding: 0;
+    background: none;
+  }
+
+  .capa .botao {
+    margin: 28px 0 0;
+    padding-inline: 28px;
+  }
+
   .capa h1 {
     max-width: 7.5em;
     font-size: 4.25rem;
