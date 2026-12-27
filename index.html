@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" />
     <link rel="stylesheet" href="src/estilos/base.css" />
     <link rel="stylesheet" href="src/estilos/loja.css" />
+    <link rel="stylesheet" href="src/estilos/movimento.css" />
     <link rel="stylesheet" href="src/estilos/computador.css" />
     <script type="importmap">
       { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/" } }
@@ -21,7 +22,9 @@
     <nav class="menu" id="menu" aria-label="Principal"></nav>
     <main id="tela" tabindex="-1"></main>
     <div class="rodape-fixo" id="acao"></div>
+    <button class="suspenso" id="pedido" type="button" aria-haspopup="dialog" aria-expanded="false"></button>
     <a class="flutuante" id="whatsapp" aria-label="Falar no WhatsApp"></a>
+    <div class="painel" id="painel"></div>
     <noscript>Ative o JavaScript para ver os produtos, ou chame no WhatsApp: (11) 98205-1563.</noscript>
     <script type="module" src="src/loja/loja.js"></script>
   </body>

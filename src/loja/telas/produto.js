@@ -3,13 +3,14 @@ import { buscarMedida, buscarProduto, LOCAIS, opcoesDaMedida } from "../../dados
 import { adicionarItem, QUANTIDADE_MAXIMA } from "../../servicos/pedido.js";
 import { calcularItem, descontoPorQuantidade, emReais } from "../../servicos/precos.js";
 import { fotoDoProduto } from "../fotos.js";
+import { ligarPilula } from "../movimento.js";
 import { ligarPalco } from "../palco.js";
 import { amostraDeCor } from "../partes.js";
 
 const opcao = ({ grupo, valor, escolhido, conteudo = valor }) => html`
   <label class="opcao">
     <input type="radio" name="${grupo}" value="${valor}" ${valor === escolhido && "checked"} />
-    <span>${conteudo}</span>
+    <span><span class="rotulo">${conteudo}</span></span>
   </label>`;
 
 const loteComDesconto = (lote) => {
@@ -17,13 +18,16 @@ const loteComDesconto = (lote) => {
   return html`<b>${lote}</b><small>${desconto ? `−${desconto}%` : "peça"}</small>`;
 };
 
+const linhaDaFicha = (nome, valor) => html`
+  <div><dt><span class="txt">${nome}</span></dt><dd><span class="txt">${valor}</span></dd></div>`;
+
 const ficha = (produto) => html`
-  <section class="ficha"><h2>Ficha do produto</h2>
+  <section class="ficha"><h2><span class="txt">Ficha do produto</span></h2>
     <dl>
-      <div><dt>Para que serve</dt><dd>${produto.uso}</dd></div>
-      <div><dt>${produto.local === "acessorios" ? "Detalhe" : "Carga"}</dt><dd>${produto.carga}</dd></div>
-      <div><dt>Onde vai</dt><dd>${LOCAIS.find(({ id }) => id === produto.local).nome}</dd></div>
-      <div><dt>Cores</dt><dd>${produto.cores.join(", ")}</dd></div>
+      ${linhaDaFicha("Para que serve", produto.uso)}
+      ${linhaDaFicha(produto.local === "acessorios" ? "Detalhe" : "Carga", produto.carga)}
+      ${linhaDaFicha("Onde vai", LOCAIS.find(({ id }) => id === produto.local).nome)}
+      ${linhaDaFicha("Cores", produto.cores.join(", "))}
     </dl></section>`;
 
 const quantidadeValida = (valor) => {
@@ -31,7 +35,7 @@ const quantidadeValida = (valor) => {
   return numero >= 1 && numero <= QUANTIDADE_MAXIMA ? numero : 0;
 };
 
-export function telaProduto({ tela, acao, parametro, opcoes: pedidas }) {
+export function telaProduto({ tela, acao, parametro, opcoes: pedidas, abrirPedido }) {
   const produto = buscarProduto(parametro);
   if (!produto) return null;
 
@@ -48,18 +52,18 @@ export function telaProduto({ tela, acao, parametro, opcoes: pedidas }) {
     <div class="palco"><div class="palco-cena"><img src="${fotoDoProduto(produto, escolha)}" alt="${produto.nome}" /></div>
       <svg class="cota" aria-hidden="true"><path /></svg><output class="cota-texto"></output></div>
     <form class="escolhas">
-      <fieldset><legend>Cor</legend><div class="opcoes cores" data-cores></div></fieldset>
-      <fieldset><legend>Medida</legend>
+      <fieldset><legend><span class="txt">Cor</span></legend><div class="opcoes cores" data-cores></div></fieldset>
+      <fieldset><legend><span class="txt">Medida</span></legend>
         <div class="opcoes ${produto.medidas.some(({ nome }) => nome.length > 6) && "largas"}">
           ${produto.medidas.map(({ nome }) => opcao({ grupo: "medida", valor: nome, escolhido: escolha.medida }))}
         </div></fieldset>
-      <fieldset><legend>Quantidade</legend>
+      <fieldset><legend><span class="txt">Quantidade</span></legend>
         <div class="opcoes lotes" data-lotes></div>
-        <label class="outra">Outra quantidade
+        <label class="outra"><span class="txt">Outra quantidade</span>
           <input name="quantidade" type="number" inputmode="numeric" min="1" max="${QUANTIDADE_MAXIMA}" /></label>
       </fieldset>
       ${produto.calculaParede &&
-      html`<a class="ajuda" href="#/calcular/${produto.id}">Calcular quantos cabem na parede</a>`}
+      html`<a class="ajuda" href="#/calcular/${produto.id}"><span class="txt">Calcular quantos cabem na parede</span></a>`}
     </form>
     ${ficha(produto)}`;
   acao.innerHTML = html`<div class="fechar"><span data-preco></span>
@@ -101,10 +105,8 @@ export function telaProduto({ tela, acao, parametro, opcoes: pedidas }) {
     botao.disabled = Boolean(falta);
     botao.textContent = falta ? `Escolha ${falta}` : "Colocar no pedido";
     const preco = acao.querySelector("[data-preco]");
-    if (falta) {
-      preco.replaceChildren();
-      return;
-    }
+    preco.classList.toggle("sem-preco", Boolean(falta));
+    if (falta) return;
     const { unitario, total } = calcularItem({ produtoId: produto.id, ...escolha });
     preco.innerHTML = html`<b>${emReais(total)}</b>${emReais(unitario)} cada`;
   }
@@ -141,12 +143,12 @@ export function telaProduto({ tela, acao, parametro, opcoes: pedidas }) {
     atualizarPreco();
   });
   botao.addEventListener("click", () => {
-    adicionarItem({ produtoId: produto.id, ...escolha });
-    location.hash = "#/pedido";
+    abrirPedido(botao, adicionarItem({ produtoId: produto.id, ...escolha }));
   });
 
   atualizarCores();
   mudarQuantidade(escolha.quantidade);
+  for (const opcoesDoGrupo of tela.querySelectorAll(".opcoes")) ligarPilula(opcoesDoGrupo);
   ligarPalco(...prepararPalco(tela.querySelector(".palco"), produto.desenho, (mostrar) => {
     mostrarNoPalco = mostrar;
     atualizarDesenho();

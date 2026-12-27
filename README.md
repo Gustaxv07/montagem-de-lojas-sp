@@ -16,7 +16,11 @@ HTML, CSS e JavaScript puros, sem etapa de build.
 | Texto da mensagem do WhatsApp | `src/servicos/whatsapp.js` |
 | Conta de ganchos por parede | `src/servicos/parede.js` |
 | Telas do cliente | `src/loja/telas/` |
-| Cartão do produto | `src/loja/partes.js` |
+| Cartão do produto e linha do pedido | `src/loja/partes.js` |
+| Aba deslizante e esqueleto | `src/loja/movimento.js` |
+| Busca que abre pela lupa | `src/loja/busca.js` |
+| Painel do pedido | `src/loja/painel-pedido.js` |
+| Estilo das animações | `src/estilos/movimento.css` |
 | Telas do painel | `src/painel/` |
 | Produtos em 3D (forma, material, luz) | `src/tresd/` |
 | Fotos dos produtos | `imagens/`, geradas a partir do 3D |

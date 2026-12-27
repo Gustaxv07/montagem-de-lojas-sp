@@ -23,9 +23,10 @@
   }
 
   .menu {
-    position: absolute;
+    --raio-pilula: 999px;
+    position: fixed;
     top: 12px;
-    right: var(--margem);
+    right: max(var(--margem), calc(50% - var(--largura) / 2 + var(--margem)));
     bottom: auto;
     grid-template-columns: repeat(3, auto);
     margin: 0;
@@ -33,23 +34,44 @@
     border-radius: 999px;
   }
 
-  .menu a {
+  .menu :is(a, button) {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    font-size: 0.9375rem;
+    cursor: pointer;
+  }
+
+  /* Nestas telas as opções ficam sob o menu: ele não acompanha a rolagem para não tapá-las. */
+  :is([data-tela="produto"], [data-tela="calcular"]) .menu {
+    position: absolute;
+    right: var(--margem);
+  }
+
+  .menu .abre-pedido {
+    display: grid;
+    color: var(--sobre-escuro);
+  }
+
+  .menu .rotulo {
     grid-auto-flow: column;
     align-items: center;
     gap: 7px;
-    min-height: 40px;
-    padding-inline: 16px;
-    border-radius: 999px;
-    font-size: 0.9375rem;
+  }
+
+  .suspenso {
+    display: none;
+  }
+
+  .painel-veu {
+    background: rgb(22 25 27 / 12%);
   }
 
   .menu .icone {
     width: 18px;
     height: 18px;
-  }
-
-  .menu b {
-    position: static;
   }
 
   .flutuante {
@@ -69,7 +91,7 @@
     margin-left: auto;
   }
 
-  .opcao:hover span,
+  .opcao:hover > span,
   .botao:hover {
     border-color: var(--grafite);
   }
@@ -128,16 +150,24 @@
     gap: 22px 32px;
     align-items: center;
     margin-top: 52px;
+    scroll-margin-top: 84px;
+  }
+
+  .procura {
+    display: contents;
   }
 
   .catalogo h2 {
     grid-column: 1 / -1;
+    font-size: 2.25rem;
+    opacity: 1;
+    transform: none;
   }
 
   .busca {
+    position: relative;
     grid-column: 2;
     grid-row: 2;
-    margin: 0;
   }
 
   .locais {

@@ -5,6 +5,8 @@ import { buscarProduto, LOCAIS, pesquisar, PRODUTOS, produtosDoLocal } from "../
 import { listarItens, repetirUltimoPedido, ultimoPedido } from "../../servicos/pedido.js";
 import { calcularItem } from "../../servicos/precos.js";
 import { formatarTelefone, linkDoWhatsapp } from "../../servicos/whatsapp.js";
+import { ligarBusca, linhaDaBusca } from "../busca.js";
+import { ligarPilula, passarPeloEsqueleto, tirarEsqueleto } from "../movimento.js";
 import { ligarPalco } from "../palco.js";
 import { cartaoDoProduto, trocarCorDoCartao } from "../partes.js";
 
@@ -28,14 +30,13 @@ const capa = html`
   </section>`;
 
 const botaoDoLocal = ({ id, curto }) => html`
-  <button type="button" data-local="${id}" aria-pressed="${String(id === localEscolhido)}">${curto}</button>`;
+  <button type="button" data-local="${id}" aria-pressed="${String(id === localEscolhido)}"><span class="rotulo">${curto}</span></button>`;
 
 const produtosEscolhidos = () => (localEscolhido ? produtosDoLocal(localEscolhido) : PRODUTOS);
 
 const catalogo = () => html`
   <section class="catalogo">
-    <h2>Onde você vai pendurar?</h2>
-    <input class="busca" type="search" placeholder="Buscar produto ou medida" aria-label="Buscar produto ou medida" />
+    ${linhaDaBusca("Onde você vai pendurar?")}
     <div class="locais">${[{ id: "", curto: "Todos" }, ...LOCAIS].map(botaoDoLocal)}</div>
     <div class="grade" data-grade>${produtosEscolhidos().map(cartaoDoProduto)}</div>
     <a class="ajuda" href="${linkDoWhatsapp(MENSAGEM_AJUDA)}">Não sabe qual serve? Mande uma foto</a>
@@ -94,10 +95,12 @@ const NADA = (texto) =>
 export function telaInicio({ tela }) {
   tela.innerHTML = paginaInicial();
   const grade = tela.querySelector("[data-grade]");
-  const busca = tela.querySelector(".busca");
+  const locais = tela.querySelector(".locais");
+  const busca = ligarBusca(tela.querySelector(".catalogo"), mostrarProdutos);
 
   function mostrarProdutos() {
-    const texto = busca.value.trim();
+    const texto = busca.texto();
+    tirarEsqueleto(grade);
     const produtos = texto ? pesquisar(texto) : produtosEscolhidos();
     grade.innerHTML = produtos.length ? html`${produtos.map(cartaoDoProduto)}` : NADA(texto);
     for (const botao of tela.querySelectorAll("[data-local]")) {
@@ -105,15 +108,21 @@ export function telaInicio({ tela }) {
     }
   }
 
-  busca.addEventListener("input", mostrarProdutos);
+  ligarPilula(locais);
+  // "load" e "error" não sobem pela página; por isso a escuta na captura.
+  for (const evento of ["load", "error"]) {
+    grade.addEventListener(evento, ({ target }) => target.classList.add("pronta"), { capture: true });
+  }
   tela.querySelector(".catalogo").addEventListener("click", ({ target }) => {
     const botao = target.closest("button");
     if (!botao) return;
     if ("local" in botao.dataset) {
+      if (botao.getAttribute("aria-pressed") === "true") return;
       localEscolhido = botao.dataset.local;
-      busca.value = "";
+      busca.fechar();
       mostrarProdutos();
-    } else {
+      passarPeloEsqueleto(grade);
+    } else if ("escolherCor" in botao.dataset) {
       trocarCorDoCartao(botao, buscarProduto(botao.closest(".cartao").dataset.produto));
     }
   });

@@ -29,16 +29,22 @@ const mesmoItem = (a, b) =>
   a.produtoId === b.produtoId && a.medida === b.medida && a.cor === b.cor;
 
 let itens = ler(CHAVES.itens, []).filter(itemExiste);
+let avisar = () => {};
+
+/** `acao` roda sempre que o pedido ganha ou perde itens. */
+export const aoMudarPedido = (acao) => (avisar = acao);
 
 function atualizar(novos) {
   itens = novos;
   salvar(CHAVES.itens, itens);
+  avisar();
 }
 
 const limitar = (quantidade) => Math.min(QUANTIDADE_MAXIMA, quantidade);
 
 export const listarItens = () => itens;
 
+/** Devolve a posição do item no pedido. */
 export function adicionarItem(novo) {
   const existente = itens.find((item) => mesmoItem(item, novo));
   atualizar(
@@ -50,6 +56,7 @@ export function adicionarItem(novo) {
         )
       : [...itens, { ...novo, quantidade: limitar(novo.quantidade) }],
   );
+  return itens.findIndex((item) => mesmoItem(item, novo));
 }
 
 export const removerItem = (indice) => atualizar(itens.filter((_, i) => i !== indice));

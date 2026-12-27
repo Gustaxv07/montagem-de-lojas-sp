@@ -3,6 +3,7 @@ import { buscarProduto, PRODUTOS } from "../../dados/catalogo.js";
 import { distribuirNaParede } from "../../servicos/parede.js";
 import { QUANTIDADE_MAXIMA } from "../../servicos/pedido.js";
 import { calcularItem, emReais } from "../../servicos/precos.js";
+import { ligarPilula } from "../movimento.js";
 import { ligarPalco } from "../palco.js";
 
 const MEDIDA = "15 cm";
@@ -23,7 +24,7 @@ const campoDeMedida = ([nome, { rotulo, inicial, min, max }]) => html`
 
 const opcaoDeGancho = (produto, escolhido) => html`
   <label class="opcao"><input type="radio" name="produto" value="${produto.id}" ${produto === escolhido && "checked"} />
-    <span>${produto.nome}</span></label>`;
+    <span><span class="rotulo">${produto.nome}</span></span></label>`;
 
 export function telaCalcular({ tela, acao, parametro }) {
   const ganchos = PRODUTOS.filter(({ calculaParede }) => calculaParede);
@@ -75,6 +76,7 @@ export function telaCalcular({ tela, acao, parametro }) {
   });
 
   atualizar();
+  ligarPilula(tela.querySelector(".opcoes"));
   ligarPalco(tela.querySelector(".palco"), { sombraNaParede: false, margem: 0.9, entrada: 0.4 }, (estudio, { criarParede }) => {
     montarParede = (parede) => estudio.mostrar(criarParede(parede));
     atualizar();

@@ -1,0 +1,535 @@
+:root {
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+  --barra: #dfe3e3;
+}
+
+/* Opção escolhida que desliza. Camadas: fundo da opção, marca (1), texto (2). */
+.desliza {
+  isolation: isolate;
+}
+
+.desliza::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--cor-pilula, var(--grafite));
+  opacity: 0;
+  clip-path: var(--recorte, inset(0 100% 0 0));
+  transition: clip-path 320ms var(--curva), opacity 180ms linear;
+  pointer-events: none;
+}
+
+.desliza.com-escolha::before {
+  opacity: 1;
+}
+
+.desliza.sem-deslizar::before {
+  transition: opacity 180ms linear;
+}
+
+.locais,
+.opcoes {
+  position: relative;
+}
+
+.locais {
+  --raio-pilula: 999px;
+}
+
+.opcoes {
+  --raio-pilula: var(--raio);
+}
+
+.menu {
+  --cor-pilula: #33393c;
+  --raio-pilula: 17px;
+}
+
+.rotulo {
+  position: relative;
+  z-index: 2;
+  transition: color 180ms linear;
+}
+
+.opcao .rotulo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.lotes .opcao .rotulo {
+  flex-direction: column;
+  gap: 1px;
+}
+
+.opcao > span {
+  transition: border-color 180ms linear;
+}
+
+.desliza [aria-pressed="true"],
+.desliza [aria-current] {
+  background: none;
+}
+
+.desliza .opcao :checked + span {
+  background: var(--superficie);
+}
+
+/* Esqueleto: o próprio texto vira barra, na mesma linha, então nada pula de lugar. */
+.txt {
+  border-radius: 0.5em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+[data-esqueleto] {
+  --base: var(--fundo);
+}
+
+[data-esqueleto] .txt {
+  box-shadow: inset 0 0 0 0.24em var(--base);
+}
+
+[data-esqueleto="sim"] .txt {
+  background-color: var(--barra);
+  color: transparent;
+}
+
+[data-esqueleto="sim"] :is(.cartao .vitrine img, .palco-cena, .cota, .cota-texto),
+[data-esqueleto="sim"] .opcoes.desliza::before {
+  opacity: 0;
+  transition: none;
+}
+
+[data-esqueleto="sim"] .opcao > span {
+  border-color: var(--barra) !important;
+  background: var(--barra) !important;
+  transition: none;
+}
+
+[data-esqueleto="sim"] .opcao .rotulo {
+  opacity: 0;
+  transition: none;
+}
+
+[data-esqueleto="sim"] .amostra {
+  border-color: transparent;
+  outline-color: transparent !important;
+  box-shadow: inset 0 0 0 20px var(--barra);
+}
+
+[data-esqueleto="saindo"] .txt {
+  transition: color 180ms linear var(--atraso, 0ms), background-color 180ms linear var(--atraso, 0ms);
+}
+
+[data-esqueleto="saindo"] .opcao > span {
+  transition: background-color 180ms linear var(--atraso, 0ms), border-color 180ms linear var(--atraso, 0ms);
+}
+
+[data-esqueleto="saindo"] .opcao .rotulo,
+[data-esqueleto="saindo"] .opcoes.desliza::before {
+  transition: opacity 180ms linear var(--atraso, 0ms), clip-path 320ms var(--curva);
+}
+
+[data-esqueleto="saindo"] .amostra {
+  transition: box-shadow 180ms linear var(--atraso, 0ms), border-color 180ms linear var(--atraso, 0ms);
+}
+
+[data-esqueleto="saindo"] :is(.cartao .vitrine img, .palco-cena, .cota, .cota-texto) {
+  transition: opacity 320ms var(--curva) var(--atraso, 0ms);
+}
+
+:is(.cartao, .escolhas > fieldset):nth-child(2) {
+  --atraso: 30ms;
+}
+
+:is(.cartao, .escolhas > fieldset):nth-child(3) {
+  --atraso: 60ms;
+}
+
+.cartao:nth-child(4) {
+  --atraso: 90ms;
+}
+
+.cartao:nth-child(5) {
+  --atraso: 120ms;
+}
+
+.cartao:nth-child(n + 6) {
+  --atraso: 150ms;
+}
+
+/* A foto do cartão aparece aos poucos quando termina de carregar. */
+.cartao .vitrine img {
+  opacity: 0;
+  transition: opacity 320ms var(--curva);
+}
+
+.cartao .vitrine img.pronta {
+  opacity: 1;
+}
+
+/* Busca. --f vai de 1 (só a lupa) a 0 (aberta). */
+.procura {
+  --f: 1;
+  --tempo: 320ms;
+  --entra: 0ms;
+  --volta: 120ms;
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 46px;
+}
+
+.procura.aberta {
+  --f: 0;
+  --tempo: 420ms;
+  --entra: 120ms;
+  --volta: 0ms;
+}
+
+.procura h2 {
+  font-size: clamp(1.125rem, 6.5vw, 1.5rem);
+  white-space: nowrap;
+  opacity: var(--f);
+  transform: translateX(calc((1 - var(--f)) * -10px));
+  transition: opacity 180ms linear var(--volta), transform 320ms var(--curva);
+}
+
+.busca {
+  position: absolute;
+  inset: 0;
+  height: 46px;
+  pointer-events: none;
+}
+
+.busca > i {
+  position: absolute;
+  transition: clip-path var(--tempo) var(--curva), opacity 180ms linear, background-color 180ms linear;
+}
+
+.busca-anel {
+  inset: -3px;
+  background: var(--foco);
+  opacity: 0;
+  clip-path: inset(0 0 0 calc((100% - 52px) * var(--f)) round 26px);
+}
+
+.busca:has(.busca-campo:focus-visible) .busca-anel {
+  opacity: 1;
+}
+
+.busca-borda {
+  inset: 0;
+  background: var(--texto-suave);
+  clip-path: inset(0 0 0 calc((100% - 46px) * var(--f)) round 23px);
+}
+
+.aberta .busca-borda {
+  background: var(--linha);
+}
+
+.busca-fundo {
+  inset: 1px;
+  background: var(--superficie);
+  clip-path: inset(0 0 0 calc((100% - 44px) * var(--f)) round 22px);
+}
+
+.busca-campo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 46px;
+  padding: 0 50px 0 47px;
+  border: 0;
+  border-radius: 23px;
+  background: none;
+  appearance: none;
+  opacity: 0;
+  clip-path: inset(0 0 0 calc((100% - 46px) * var(--f)) round 23px);
+  transition: clip-path var(--tempo) var(--curva), opacity 180ms linear var(--entra);
+}
+
+.busca-campo:focus-visible {
+  outline: none;
+}
+
+.busca-campo::placeholder {
+  color: var(--texto-suave);
+  opacity: 1;
+}
+
+.busca-campo::-webkit-search-cancel-button {
+  display: none;
+}
+
+.busca-trilho {
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc((46px - 100%) * (1 - var(--f))));
+  transition: transform var(--tempo) var(--curva);
+}
+
+.busca button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.busca button:focus-visible {
+  outline-offset: -3px;
+}
+
+.busca .busca-lupa {
+  pointer-events: auto;
+}
+
+.busca .busca-fechar {
+  opacity: 0;
+  transition: opacity 180ms linear var(--entra);
+}
+
+.aberta :is(.busca-campo, .busca-fechar) {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Botão do pedido e painel que cresce dele */
+.suspenso {
+  position: fixed;
+  right: calc(max(var(--margem), 50% - var(--largura) / 2 + var(--margem)) + 60px);
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--grafite);
+  color: var(--sobre-escuro);
+  box-shadow: 0 4px 14px rgb(22 25 27 / 28%);
+  cursor: pointer;
+}
+
+.conta {
+  min-width: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--sobre-escuro);
+  color: var(--grafite);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+}
+
+.suspenso .conta {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  box-shadow: 0 0 0 2px var(--grafite);
+}
+
+.menu .abre-pedido {
+  display: none;
+}
+
+/* A tela do pedido já mostra tudo o que o painel mostra. */
+:is([data-tela="pedido"], [data-tela="enviado"]) :is(.suspenso, .abre-pedido) {
+  display: none !important;
+}
+
+.painel {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.painel.visivel {
+  visibility: visible;
+}
+
+.painel.aberto {
+  pointer-events: auto;
+}
+
+.painel-veu,
+.painel-folha {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.painel-veu {
+  background: rgb(22 25 27 / 32%);
+  touch-action: none;
+}
+
+.painel-sombra {
+  position: absolute;
+  border-radius: var(--raio-grande);
+  box-shadow: 0 14px 40px rgb(22 25 27 / 26%), 0 2px 8px rgb(22 25 27 / 12%);
+  opacity: 0;
+}
+
+.painel-caixa {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  outline: none;
+}
+
+.painel-topo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 4px 16px;
+}
+
+.painel-topo h2 {
+  font-size: 1.0625rem;
+}
+
+.painel-topo span {
+  flex: 1;
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
+.painel-topo button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+/* A sombra no pé da lista só aparece quando há mais itens para baixo. */
+.painel .itens {
+  position: relative;
+  min-height: 0;
+  padding: 0 16px;
+  background:
+    linear-gradient(#fff, #fff) 0 100% / 100% 28px no-repeat local,
+    linear-gradient(rgb(22 25 27 / 0%), rgb(22 25 27 / 16%)) 0 100% / 100% 14px no-repeat scroll;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.painel .itens li {
+  grid-template-columns: 64px 1fr auto;
+  padding: 10px 0 6px;
+}
+
+.painel .itens .vitrine {
+  width: 64px;
+  height: 52px;
+}
+
+.painel-fim {
+  flex: none;
+  padding: 4px 16px 8px;
+}
+
+.painel-fim .total {
+  padding: 8px 0 12px;
+}
+
+.painel-fim .total b {
+  font-size: 1.5rem;
+}
+
+.painel-fim > .aviso {
+  margin: 4px 0 18px;
+}
+
+.painel-fim > .aviso + .botao {
+  margin-bottom: 8px;
+}
+
+.painel :focus-visible:not(.painel-caixa) {
+  outline-offset: -1px;
+}
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* O preço abre espaço ao lado do botão, em vez de empurrar de uma vez. */
+.fechar [data-preco] {
+  flex: none;
+  max-width: 170px;
+  margin-right: 14px;
+  overflow: hidden;
+  transition: max-width 320ms var(--curva), margin 320ms var(--curva), opacity 180ms linear;
+}
+
+.fechar [data-preco].sem-preco {
+  max-width: 0;
+  margin-right: 0;
+  opacity: 0;
+}
+
+.botao {
+  transition: background-color 180ms linear, border-color 180ms linear, color 180ms linear, transform 180ms var(--curva);
+}
+
+:is(.capa-cena, .palco-cena) canvas {
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-width: 859px) {
+  [data-tela="produto"] .topo {
+    --base: #c9ced0;
+    --barra: #b7bec1;
+  }
+
+  /* Com rodapé, o botão do pedido vai para o canto da foto, onde não cobre nenhuma opção. */
+  body:has(.rodape-fixo:not(:empty)) .suspenso {
+    position: absolute;
+    top: 64px;
+    right: var(--margem);
+    bottom: auto;
+  }
+}
+
+@media (max-width: 345px) {
+  .locais button {
+    padding-inline: 6px;
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

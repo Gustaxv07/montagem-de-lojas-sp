@@ -4,6 +4,7 @@ const ANGULO = -0.95;
 const ELEVACAO = 0.32;
 const GIRO_POR_PIXEL = 0.009;
 const ENTRADA_MS = 1300;
+const TROCA_MS = 320;
 const semMovimento = matchMedia("(prefers-reduced-motion: reduce)");
 
 let renderizador;
@@ -87,7 +88,15 @@ export function abrirEstudio(elemento, { sombraNaParede = true, margem = 0.84, g
   let quadro = 0;
 
   const tela = renderizador.domElement;
-  elemento.replaceChildren(tela);
+  const foto = elemento.firstElementChild;
+  elemento.append(tela);
+  if (foto && !semMovimento.matches) {
+    // A foto se despede enquanto o 3D aparece, em vez de trocar de uma vez.
+    tela.animate([{ opacity: 0 }, { opacity: 1 }], TROCA_MS);
+    foto.animate([{ opacity: 1 }, { opacity: 0 }], { duration: TROCA_MS, fill: "forwards" }).onfinish = () => foto.remove();
+  } else {
+    foto?.remove();
+  }
 
   function posicionarCamera() {
     const angulo = base.angulo + desvio.angulo;

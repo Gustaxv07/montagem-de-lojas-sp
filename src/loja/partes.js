@@ -1,4 +1,5 @@
 import { html } from "../comum/html.js";
+import { buscarProduto } from "../dados/catalogo.js";
 import { calcularItem, emReais } from "../servicos/precos.js";
 import { fotoDoProduto } from "./fotos.js";
 
@@ -17,10 +18,10 @@ const linkDoCartao = (produto, cor) => `#/produto/${produto.id}?${new URLSearchP
 const miolo = (produto, cor) => {
   const { valor, quantidade } = menorPreco(produto, cor);
   return html`
-    <img class="vitrine" src="${fotoDoProduto(produto, { cor })}" alt="${produto.nome}, ${cor}" width="560" height="455" loading="lazy" />
-    <strong>${produto.nome}</strong>
-    <span class="uso">${produto.uso}</span>
-    <span class="preco"><b>${emReais(valor)}</b> cada, levando ${quantidade}</span>`;
+    <span class="vitrine"><img src="${fotoDoProduto(produto, { cor })}" alt="${produto.nome}, ${cor}" width="560" height="455" loading="lazy" /></span>
+    <strong><span class="txt">${produto.nome}</span></strong>
+    <span class="uso"><span class="txt">${produto.uso}</span></span>
+    <span class="preco"><b><span class="txt">${emReais(valor)}</span></b> <span class="txt">cada, levando ${quantidade}</span></span>`;
 };
 
 export const cartaoDoProduto = (produto) => {
@@ -35,6 +36,20 @@ export const cartaoDoProduto = (produto) => {
         )}
       </div>
     </article>`;
+};
+
+export const contarItens = ({ length }) => (length === 1 ? "1 item" : `${length} itens`);
+
+export const linhaDoItem = (item, indice) => {
+  const { nome } = buscarProduto(item.produtoId);
+  return html`
+    <li>
+      <img class="vitrine" src="${fotoDoProduto(buscarProduto(item.produtoId), item)}" alt="" width="112" height="91" />
+      <span class="item-texto"><strong>${item.quantidade}x ${nome}</strong>
+        <span>${item.medida}, ${item.cor}</span></span>
+      <span class="item-lado"><b>${emReais(calcularItem(item).total)}</b>
+        <button type="button" data-tirar="${indice}" aria-label="Tirar ${nome}, ${item.medida}, ${item.cor}">Tirar</button></span>
+    </li>`;
 };
 
 export function trocarCorDoCartao(botao, produto) {

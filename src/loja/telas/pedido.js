@@ -8,7 +8,6 @@ import {
   removerItem,
   salvarCliente,
 } from "../../servicos/pedido.js";
-import { fotoDoProduto } from "../fotos.js";
 import { calcularItem, calcularTotal, emReais } from "../../servicos/precos.js";
 import {
   digitosDoTelefone,
@@ -17,20 +16,13 @@ import {
   mensagemDoPedido,
   telefoneValido,
 } from "../../servicos/whatsapp.js";
+import { recolherLinha } from "../movimento.js";
+import { linhaDoItem } from "../partes.js";
 
 const LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 
 const novoCodigo = () =>
   Array.from(crypto.getRandomValues(new Uint8Array(6)), (n) => LETRAS[n % LETRAS.length]).join("");
-
-const linhaDoItem = (item, indice) => html`
-  <li>
-    <img class="vitrine" src="${fotoDoProduto(buscarProduto(item.produtoId), item)}" alt="" width="112" height="91" />
-    <span class="item-texto"><strong>${item.quantidade}x ${buscarProduto(item.produtoId).nome}</strong>
-      <span>${item.medida}, ${item.cor}</span></span>
-    <span class="item-lado"><b>${emReais(calcularItem(item).total)}</b>
-      <button type="button" data-tirar="${indice}">Tirar</button></span>
-  </li>`;
 
 const campo = ({ nome, rotulo, valor, extra }) => html`
   <label class="campo">${rotulo}
@@ -107,10 +99,14 @@ export function telaPedido({ tela, acao }) {
     tela.querySelector(".total b").textContent = emReais(calcularTotal(itens));
   }
 
-  lista.addEventListener("click", ({ target }) => {
-    if (!target.dataset.tirar) return;
+  let tirando = false;
+  lista.addEventListener("click", async ({ target }) => {
+    if (!target.dataset.tirar || tirando) return;
+    tirando = true; // a lista encolhe: um toque duplo cairia em outro item
     removerItem(Number(target.dataset.tirar));
-    atualizarItens();
+    await recolherLinha(target.closest("li"));
+    tirando = false;
+    if (lista.isConnected) atualizarItens();
   });
   whatsapp.addEventListener("change", () => {
     whatsapp.value = formatarTelefone(whatsapp.value);
