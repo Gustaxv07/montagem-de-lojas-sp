@@ -81,8 +81,7 @@ export function telaPedido({ tela, acao }) {
       ${campo({ nome: "nome", rotulo: "Seu nome ou loja", valor: cliente.nome, extra: html`autocomplete="name"` })}
       ${campo({ nome: "whatsapp", rotulo: "Seu WhatsApp", valor: cliente.whatsapp, extra: html`type="tel" autocomplete="tel-national"` })}
       ${campo({ nome: "cidade", rotulo: "Cidade ou bairro (se quiser)", valor: cliente.cidade, extra: html`autocomplete="address-level2"` })}
-      <p class="aviso">A entrega não está incluída: a loja confirma o valor final no WhatsApp antes de você pagar. <a href="#/compra">Compra e troca</a></p>
-      <p class="aviso">Usamos seus dados só para atender este pedido. <a href="#/privacidade">Privacidade</a></p>
+      <p class="aviso">Valor sem a entrega; a loja confirma o total no WhatsApp. Seus dados servem só para este pedido. <a href="#/compra">Termos e trocas</a> e <a href="#/privacidade">privacidade</a>.</p>
     </form>`;
   acao.innerHTML = html`<button class="botao principal whatsapp" form="dados">Pedir pelo WhatsApp</button>`;
 

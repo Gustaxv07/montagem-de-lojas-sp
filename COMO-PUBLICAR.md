@@ -17,7 +17,7 @@ Sem o banco o site funciona e o pedido vai pelo WhatsApp, mas o painel fica desl
 
 Preencha `vendedor` em `src/config.js`: nome, CNPJ ou CPF, endereço e e-mail. A lei pede esses dados à vista em
 site que vende ([Decreto 7.962/2013](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm), art. 2º).
-Eles aparecem no fim da página inicial, em Privacidade e em Compra e troca.
+Eles aparecem no fim da página inicial, em Privacidade e em Termos e trocas.
 
 ## 3. Colocar no ar
 

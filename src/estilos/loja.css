@@ -473,16 +473,79 @@ section + section {
   gap: 0 24px;
 }
 
-/* Privacidade, compra e troca */
+/* Privacidade, termos e trocas: só os títulos aparecem; o texto abre no toque. */
 .texto-corrido {
   max-width: 62ch;
   padding: 12px 0 24px;
   line-height: 1.55;
 }
 
+.texto-corrido > p:first-child {
+  margin-bottom: 16px;
+}
+
+.texto-corrido details {
+  interpolate-size: allow-keywords;
+  border-top: 1px solid var(--linha-leve);
+}
+
+.texto-corrido details:last-of-type {
+  border-bottom: 1px solid var(--linha-leve);
+}
+
+.texto-corrido details[open] {
+  padding-bottom: 20px;
+}
+
+.texto-corrido summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.texto-corrido summary::-webkit-details-marker {
+  display: none;
+}
+
+.texto-corrido summary::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 200ms;
+}
+
+.texto-corrido details[open] > summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.texto-corrido details::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height 260ms cubic-bezier(0.22, 1, 0.36, 1), content-visibility 260ms allow-discrete;
+}
+
+.texto-corrido details[open]::details-content {
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .texto-corrido summary::after,
+  .texto-corrido details::details-content {
+    transition: none;
+  }
+}
+
 .texto-corrido h2 {
-  margin: 28px 0 8px;
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
 }
 
 .texto-corrido ul {
