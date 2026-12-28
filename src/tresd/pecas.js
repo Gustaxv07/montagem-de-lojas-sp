@@ -1,5 +1,5 @@
-import * as THREE from "three";
-import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import * as THREE from "../../vendor/three/three.module.min.js";
+import { RoundedBoxGeometry } from "../../vendor/three/RoundedBoxGeometry.js";
 
 // Todas as medidas em centímetros. A parede fica em z = 0 e o gancho cresce para +z.
 

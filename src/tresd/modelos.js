@@ -1,4 +1,4 @@
-import * as THREE from "three";
+import * as THREE from "../../vendor/three/three.module.min.js";
 import { material } from "./materiais.js";
 import { arame, caixa, cartaoDePreco, chapa, cilindro, esfera } from "./pecas.js";
 

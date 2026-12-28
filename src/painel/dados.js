@@ -14,7 +14,14 @@ const pedirSessao = (tipo, corpo) =>
   chamarBanco(`/auth/v1/token?grant_type=${tipo}`, { method: "POST", body: JSON.stringify(corpo) });
 
 export const estaLogado = () => Boolean(sessao);
-export const sair = () => guardarSessao(null);
+
+export function sair() {
+  // Encerra também no banco, para a sessão não valer mais nem se alguém a tiver copiado.
+  if (sessao) {
+    chamarBanco("/auth/v1/logout?scope=local", { method: "POST", token: sessao.acesso }).catch(() => {});
+  }
+  guardarSessao(null);
+}
 
 export async function entrar(email, senha) {
   guardarSessao(await pedirSessao("password", { email, password: senha }));

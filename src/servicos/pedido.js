@@ -72,3 +72,9 @@ export function concluirPedido() {
 
 export const lerCliente = () => ler(CHAVES.cliente, { nome: "", whatsapp: "", cidade: "" });
 export const salvarCliente = (cliente) => salvar(CHAVES.cliente, cliente);
+
+/** Apaga deste aparelho o contato, os itens e o último pedido. */
+export function esquecerCliente() {
+  atualizar([]);
+  for (const chave of Object.values(CHAVES)) localStorage.removeItem(chave);
+}

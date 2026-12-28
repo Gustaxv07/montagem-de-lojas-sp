@@ -10,7 +10,10 @@ HTML, CSS e JavaScript puros, sem etapa de build.
 
 | Quero mudar | Arquivo |
 |---|---|
-| WhatsApp, cidade, ligação com o banco | `src/config.js` |
+| WhatsApp, cidade, dados do vendedor, ligação com o banco | `src/config.js` |
+| Privacidade, compra e troca | `src/loja/telas/privacidade.js` e `compra.js` |
+| Proteção do site (cabeçalhos) | `vercel.json` e a linha `Content-Security-Policy` do `index.html` e do `painel.html` |
+| 3D e letra, guardados no próprio site | `vendor/three/` e `fontes/` |
 | Produtos, medidas e cores | `src/dados/catalogo.js` |
 | Descontos e diferença por cor | `src/servicos/precos.js` |
 | Texto da mensagem do WhatsApp | `src/servicos/whatsapp.js` |

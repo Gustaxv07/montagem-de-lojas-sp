@@ -78,8 +78,10 @@ const comoComprar = html`
 
 const contato = html`
   <footer class="contato"><strong class="marca">${ICONES.marca}${CONFIG.nomeLoja}</strong>
-    <p>${CONFIG.cidade}<br />${CONFIG.horario}</p>
+    <p>${Object.values(CONFIG.vendedor).filter(Boolean).map((linha) => html`${linha}<br />`)}
+      ${!CONFIG.vendedor.endereco && html`${CONFIG.cidade}<br />`}${CONFIG.horario}</p>
     <a href="${linkDoWhatsapp("Olá! Vim pelo site.")}">WhatsApp ${formatarTelefone(CONFIG.whatsapp)}</a>
+    <nav aria-label="Informações"><a href="#/compra">Compra e troca</a><a href="#/privacidade">Privacidade</a></nav>
   </footer>`;
 
 const paginaInicial = () => html`

@@ -1,4 +1,4 @@
-import * as THREE from "three";
+import * as THREE from "../../vendor/three/three.module.min.js";
 
 const plastico = (color, extra) => ({ color, roughness: 0.32, metalness: 0, clearcoat: 0.6, clearcoatRoughness: 0.25, ...extra });
 

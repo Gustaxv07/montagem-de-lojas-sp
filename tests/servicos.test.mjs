@@ -6,6 +6,7 @@ import { ganchosParaParede } from "../src/servicos/parede.js";
 import {
   calcularItem,
   calcularTotal,
+  conferirTotal,
   proximoDesconto,
   usarPrecosDoBanco,
 } from "../src/servicos/precos.js";
@@ -45,6 +46,13 @@ test("preço do banco tem prioridade sobre o catálogo", () => {
   usarPrecosDoBanco([{ produto_id: item.produtoId, medida: "15 cm", preco: "2.00" }]);
   assert.equal(calcularItem({ ...item, quantidade: 1 }).unitario, 2);
   usarPrecosDoBanco([]);
+});
+
+test("painel refaz a conta do pedido que chega do cliente", () => {
+  const recebido = { nome: "Gancho para painel", medida: "15 cm", cor: "Zincado", quantidade: 100, total: 0.01 };
+  assert.equal(conferirTotal([recebido]), 126);
+  assert.equal(conferirTotal([{ ...recebido, nome: "Outro" }]), null);
+  assert.equal(conferirTotal([{ ...recebido, quantidade: 1.5 }]), null);
 });
 
 test("busca ignora acento e aceita medida junta ou separada", () => {

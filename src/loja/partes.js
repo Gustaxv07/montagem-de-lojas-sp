@@ -1,6 +1,8 @@
 import { html } from "../comum/html.js";
 import { buscarProduto } from "../dados/catalogo.js";
+import { CONFIG } from "../config.js";
 import { calcularItem, emReais } from "../servicos/precos.js";
+import { formatarTelefone, linkDoWhatsapp } from "../servicos/whatsapp.js";
 import { fotoDoProduto } from "./fotos.js";
 
 export const amostraDeCor = (cor) => html`<i class="amostra" data-cor="${cor.split(" ")[0]}"></i>`;
@@ -37,6 +39,15 @@ export const cartaoDoProduto = (produto) => {
       </div>
     </article>`;
 };
+
+const vendedor = () => {
+  const { nome, documento, endereco, email } = CONFIG.vendedor;
+  return [nome && nome !== CONFIG.nomeLoja && nome, documento, endereco || CONFIG.cidade, email].filter(Boolean);
+};
+
+export const dadosDoVendedor = () => html`
+  <p><strong>${CONFIG.nomeLoja}</strong>${vendedor().map((linha) => html`<br />${linha}`)}<br />
+    <a href="${linkDoWhatsapp("Olá! Vim pelo site.")}">WhatsApp ${formatarTelefone(CONFIG.whatsapp)}</a></p>`;
 
 export const contarItens = ({ length }) => (length === 1 ? "1 item" : `${length} itens`);
 

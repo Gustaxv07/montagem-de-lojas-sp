@@ -1,10 +1,12 @@
 import { html } from "../comum/html.js";
 import { CONFIG } from "../config.js";
-import { emReais } from "../servicos/precos.js";
+import { buscarPrecos } from "../servicos/banco.js";
+import { conferirTotal, emReais, usarPrecosDoBanco } from "../servicos/precos.js";
 import { formatarTelefone, linkDoWhatsapp } from "../servicos/whatsapp.js";
 import { listarPedidos, mudarSituacao, removerPedido } from "./dados.js";
 
 const INTERVALO_MS = 30000;
+const UM_ANO_MS = 365 * 24 * 60 * 60 * 1000;
 const SITUACOES = { novo: "Novo", respondido: "Respondido", fechado: "Fechado" };
 
 const quando = (data) =>
@@ -21,6 +23,20 @@ const linkDeResposta = (pedido) =>
     `55${pedido.whatsapp}`,
   );
 
+// O valor vem do aparelho do cliente e pode ter sido alterado; a tabela da loja é que vale.
+function avisoDoValor(pedido) {
+  const certo = conferirTotal(pedido.itens);
+  if (certo === null) return html`<p class="alerta">Confira antes de responder: há um item que não está no catálogo.</p>`;
+  return (
+    Math.abs(certo - Number(pedido.total)) > 0.01 &&
+    html`<p class="alerta">Confira o valor: pela tabela de hoje, este pedido dá ${emReais(certo)}.</p>`
+  );
+}
+
+const avisoDeIdade = (pedido) =>
+  Date.now() - new Date(pedido.criado_em) > UM_ANO_MS &&
+  html`<p class="detalhe">Tem mais de 1 ano. Se não virou venda, remova para não guardar os dados do cliente à toa.</p>`;
+
 const cartao = (pedido) => html`
   <article class="pedido" data-id="${pedido.id}">
     <header><strong>${pedido.nome}</strong>
@@ -31,6 +47,7 @@ const cartao = (pedido) => html`
       (item) => html`<li>${item.quantidade}x ${item.nome}, ${item.medida}, ${item.cor}</li>`,
     )}</ul>
     <p class="valor">${emReais(Number(pedido.total))}</p>
+    ${avisoDoValor(pedido)}${avisoDeIdade(pedido)}
     <a class="botao principal whatsapp" href="${linkDeResposta(pedido)}" target="_blank" rel="noopener"
       ${pedido.situacao === "novo" && html`data-situacao="respondido"`}>Responder no WhatsApp</a>
     <button class="botao" type="button" data-situacao="${pedido.situacao === "fechado" ? "respondido" : "fechado"}">
@@ -73,7 +90,8 @@ export function abaPedidos({ area, avisar, falhou }) {
     const pedindoFechados = fechados;
     filtro.textContent = fechados ? "Ver pedidos abertos" : "Ver pedidos fechados";
     try {
-      const pedidos = await listarPedidos(pedindoFechados);
+      const [pedidos, precos] = await Promise.all([listarPedidos(pedindoFechados), buscarPrecos()]);
+      usarPrecosDoBanco(precos);
       if (!ativa || pedindoFechados !== fechados) return;
       const novos = pedidos.filter(({ situacao }) => situacao === "novo").length;
       if (!fechados) document.title = novos ? `(${novos}) Painel Andrexpo` : "Painel Andrexpo";

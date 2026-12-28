@@ -28,6 +28,7 @@ const ficha = (produto) => html`
       ${linhaDaFicha(produto.local === "acessorios" ? "Detalhe" : "Carga", produto.carga)}
       ${linhaDaFicha("Onde vai", LOCAIS.find(({ id }) => id === produto.local).nome)}
       ${linhaDaFicha("Cores", produto.cores.join(", "))}
+      ${linhaDaFicha("Imagem", "Ilustração em 3D")}
     </dl></section>`;
 
 const quantidadeValida = (valor) => {

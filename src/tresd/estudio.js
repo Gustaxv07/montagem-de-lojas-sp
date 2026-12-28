@@ -1,4 +1,4 @@
-import * as THREE from "three";
+import * as THREE from "../../vendor/three/three.module.min.js";
 
 const ANGULO = -0.95;
 const ELEVACAO = 0.32;

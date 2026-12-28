@@ -1,4 +1,4 @@
-import { buscarMedida, buscarProduto } from "../dados/catalogo.js";
+import { buscarMedida, buscarProduto, PRODUTOS } from "../dados/catalogo.js";
 
 const AJUSTE_POR_COR = { Branco: 1.05, Cromado: 1.14, Preto: 1.06 };
 const CORES_COM_AJUSTE = new Set(["painel", "regua", "roupas"]);
@@ -48,6 +48,19 @@ export function calcularItem({ produtoId, medida, cor, quantidade }) {
 
 export const calcularTotal = (itens) =>
   centavos(itens.reduce((soma, item) => soma + calcularItem(item).total, 0));
+
+/**
+ * Refaz a conta de um pedido recebido com a tabela atual, porque o valor chega do aparelho do cliente.
+ * Devolve null se algum item não existir no catálogo.
+ */
+export function conferirTotal(itens) {
+  const doCatalogo = itens.map(({ nome, medida, cor, quantidade }) => {
+    const produto = PRODUTOS.find((p) => p.nome === nome);
+    const existe = produto && buscarMedida(produto, medida) && Number.isInteger(quantidade) && quantidade > 0;
+    return existe && { produtoId: produto.id, medida, cor, quantidade };
+  });
+  return doCatalogo.every(Boolean) ? calcularTotal(doCatalogo) : null;
+}
 
 export const emReais = (valor) =>
   valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });

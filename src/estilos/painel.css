@@ -65,6 +65,7 @@ main {
 }
 
 .situacao {
+  flex: none;
   color: var(--texto-suave);
   font-size: 1rem;
   font-weight: 600;
@@ -87,6 +88,11 @@ main {
 
 .valor {
   font: 600 1.375rem var(--fonte);
+}
+
+.alerta {
+  color: var(--erro);
+  font-weight: 600;
 }
 
 .botao.remover {

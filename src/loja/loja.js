@@ -9,9 +9,11 @@ import { ligarPilula, passarPeloEsqueleto, surgir, tirarEsqueleto } from "./movi
 import { criarPainelDoPedido } from "./painel-pedido.js";
 import { contarItens } from "./partes.js";
 import { telaCalcular } from "./telas/calcular.js";
+import { telaCompra } from "./telas/compra.js";
 import { telaEnviado } from "./telas/enviado.js";
 import { telaInicio } from "./telas/inicio.js";
 import { telaPedido } from "./telas/pedido.js";
+import { telaPrivacidade } from "./telas/privacidade.js";
 import { telaProduto } from "./telas/produto.js";
 
 const TELAS = {
@@ -20,6 +22,8 @@ const TELAS = {
   produto: telaProduto,
   pedido: telaPedido,
   enviado: telaEnviado,
+  compra: telaCompra,
+  privacidade: telaPrivacidade,
 };
 
 const topo = document.querySelector("#topo");

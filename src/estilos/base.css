@@ -1,3 +1,10 @@
+@font-face {
+  font-family: "Instrument Sans";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../../fontes/instrument-sans.woff2") format("woff2");
+}
+
 :root {
   --fundo: #f4f5f4;
   --superficie: #ffffff;

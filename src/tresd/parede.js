@@ -1,4 +1,4 @@
-import * as THREE from "three";
+import * as THREE from "../../vendor/three/three.module.min.js";
 import { material, papelColorido } from "./materiais.js";
 import { criarModelo } from "./modelos.js";
 import { caixa, malha } from "./pecas.js";
